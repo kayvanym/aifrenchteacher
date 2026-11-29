@@ -2,13 +2,22 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 6 — 2026-11-29 — Clés perdues ! (Lost keys!)
+- **Type:** daily page
+- **Week / curriculum:** Week 1 — passé composé: irregular past participles (perdu, venu, reçu, pris, mis, fait, ouvert) + avoir/être review — numbers 100–1 250
+- **New words (10):** la serrure, la porte d'entrée, fermer à clé, ouvrir, oublier, le double (des clés), le digicode, l'interphone, le badge, le devis
+- **Reviewed (4):** le serrurier, la cave, le rez-de-chaussée, la panne
+- **Page:** days/2026-11-29.html (19 quiz questions, help language: English; 2 news items: Nice Christmas village, Nice ice rink & sledge run)
+- **Results:** imported issues #5 (Day 5: quiz 16/18, missed Q9 pris + Q10 je me suis couché) and #6 (voice lesson 2026-11-28: 9 mistakes — 3 repeated, 7 new rows in mistakes.md; l'ascenseur back to box 1; 9 voice-lesson words added to vocabulary.md). Irregular participles (3rd miss) are today's grammar focus; reflexive être practised again (Q11, Q12); perdre vs oublier (voice mistake) in Q4 and the dialogue.
+- **Notes / next time:** Day 7 = review day for week 1 (20 questions, reading mixing the whole week). Many box-1 words are due (furniture words, Day-3/4 words, voice-lesson words) — use them in the review. Week 2 starts Day 8: neighbours & copropriété, direct object pronouns.
+
 ## Day 5 — 2026-11-28 — Mon premier week-end à Antibes (My first weekend in Antibes)
 - **Type:** daily page
 - **Week / curriculum:** Week 1 — passé composé review: avoir or être, agreement, reflexive verbs + negation, sortir/rentrer/monter + object → avoir — numbers 100–1 250
 - **New words (10):** la plage, le port, la vieille ville, les remparts, le marché, se baigner, sortir, rentrer, se coucher, le coucher de soleil
 - **Reviewed (4):** se reposer, le portable, le frigo, avoir peur (de)
 - **Page:** days/2026-11-28.html (18 quiz questions, help language: English; 2 news items: Antibes Christmas lights, Antibes Christmas village + Juan-les-Pins ice rink)
-- **Results:** feedback imported from issues #3 (voice lesson 2026-11-27) and #4 (Day 4). Day 4: daily quiz 12/18, missed Q8 grammar (elles se sont installées), Q9 grammar (ne me suis pas), Q11 grammar (monter + object → avoir, 2nd time), Q12 reading, Q14 conversation, Q18 numbers (471); reading comprehension 5/5; word drill 13/14 (missed: la place); numbers 8/8. All three missed grammar points practised again today (Q5, Q6, Q7). 13 new rows / 2 repeated mistakes in mistakes.md.
+- **Results:** Day 5 (issue #5): daily quiz 16/18, missed Q9 grammar (pris, irregular participle — 3rd time) and Q10 grammar (je me suis couché); reading comprehension and word drill not done. Earlier: feedback imported from issues #3 (voice lesson 2026-11-27) and #4 (Day 4). Day 4: daily quiz 12/18, missed Q8 grammar (elles se sont installées), Q9 grammar (ne me suis pas), Q11 grammar (monter + object → avoir, 2nd time), Q12 reading, Q14 conversation, Q18 numbers (471); reading comprehension 5/5; word drill 13/14 (missed: la place); numbers 8/8. All three missed grammar points practised again today (Q5, Q6, Q7). 13 new rows / 2 repeated mistakes in mistakes.md.
 - **Notes / next time:** Day 6: last new day of week 1 — keep mixing avoir/être; tomorrow many words are due (Day-2 furniture words, Day-3 words, voice-lesson words) — pick the oldest. Day 7 = review day (20 questions).
 
 ## Day 4 — 2026-11-27 — Découvrir le quartier (Discovering the neighbourhood)

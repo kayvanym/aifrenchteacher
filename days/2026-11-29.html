@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 6,
+  "date": "2026-11-29",
+  "week": 1,
+  "lang": "en",
+  "theme": {
+    "fr": "Clés perdues !",
+    "tr": "Lost keys!"
+  },
+  "words": [
+    {
+      "fr": "la serrure",
+      "tr": "lock",
+      "example": "La serrure de la porte est cassée.",
+      "example_tr": "The lock on the door is broken."
+    },
+    {
+      "fr": "la porte d'entrée",
+      "tr": "front door",
+      "example": "J'ai fermé la porte d'entrée à clé.",
+      "example_tr": "I locked the front door."
+    },
+    {
+      "fr": "fermer à clé",
+      "tr": "to lock",
+      "example": "N'oublie pas de fermer à clé, s'il te plaît !",
+      "example_tr": "Don't forget to lock up, please!"
+    },
+    {
+      "fr": "ouvrir",
+      "tr": "to open (past participle: ouvert)",
+      "example": "Le serrurier a ouvert la porte en cinq minutes.",
+      "example_tr": "The locksmith opened the door in five minutes."
+    },
+    {
+      "fr": "oublier",
+      "tr": "to forget, to leave behind",
+      "example": "J'ai oublié mes clés dans l'appartement.",
+      "example_tr": "I left my keys in the apartment."
+    },
+    {
+      "fr": "le double (des clés)",
+      "tr": "spare key, copy of the keys",
+      "example": "La gardienne a un double des clés.",
+      "example_tr": "The caretaker has a spare key."
+    },
+    {
+      "fr": "le digicode",
+      "tr": "door code keypad",
+      "example": "Tapez le code sur le digicode pour entrer.",
+      "example_tr": "Type the code on the keypad to get in."
+    },
+    {
+      "fr": "l'interphone (m)",
+      "tr": "intercom, door phone",
+      "example": "Sonnez à l'interphone, je vous ouvre.",
+      "example_tr": "Ring the intercom, I'll let you in."
+    },
+    {
+      "fr": "le badge",
+      "tr": "key fob, access badge",
+      "example": "J'ai reçu un badge pour la porte du parking.",
+      "example_tr": "I got a key fob for the car-park door."
+    },
+    {
+      "fr": "le devis",
+      "tr": "quote (price estimate)",
+      "example": "Le serrurier m'a fait un devis de cent cinquante euros.",
+      "example_tr": "The locksmith gave me a quote of 150 euros."
+    },
+    {
+      "fr": "le serrurier",
+      "tr": "locksmith",
+      "example": "Le serrurier est venu à neuf heures du soir.",
+      "example_tr": "The locksmith came at nine in the evening.",
+      "review": true
+    },
+    {
+      "fr": "la cave",
+      "tr": "cellar, basement storage",
+      "example": "J'ai mis mon vélo à la cave.",
+      "example_tr": "I put my bike in the cellar.",
+      "review": true
+    },
+    {
+      "fr": "le rez-de-chaussée",
+      "tr": "ground floor",
+      "example": "La gardienne habite au rez-de-chaussée.",
+      "example_tr": "The caretaker lives on the ground floor.",
+      "review": true
+    },
+    {
+      "fr": "la panne",
+      "tr": "breakdown, outage",
+      "example": "Le digicode est en panne depuis ce matin.",
+      "example_tr": "The keypad has been out of order since this morning.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Les participes passés irréguliers",
+    "intro": "Many common verbs have an irregular past participle. You need them all the time to tell what happened: « j'ai perdu mes clés », « le serrurier a ouvert la porte ». Learn them in small groups by their ending.",
+    "rules": [
+      "Ending -u: perdre → perdu, venir → venu, voir → vu, recevoir → reçu, pouvoir → pu, devoir → dû. Ex.: « J'ai perdu mon badge. »",
+      "Ending -is / -it: prendre → pris, mettre → mis, dire → dit, faire → fait, écrire → écrit. Ex.: « Nous avons pris un taxi. »",
+      "Ending -ert: ouvrir → ouvert, offrir → offert. Ex.: « Il a ouvert la porte. »",
+      "The auxiliary rules don't change: most verbs take avoir (j'ai perdu); venir and other movement verbs take être (elle est venue); reflexive verbs take être (je me suis réveillé)."
+    ],
+    "table": {
+      "caption": "Irregular past participles you need every day",
+      "headers": [
+        "infinitive",
+        "participle",
+        "example"
+      ],
+      "rows": [
+        [
+          "perdre",
+          "perdu",
+          "J'ai perdu mes clés."
+        ],
+        [
+          "venir",
+          "venu (être)",
+          "Le serrurier est venu."
+        ],
+        [
+          "recevoir",
+          "reçu",
+          "J'ai reçu un devis."
+        ],
+        [
+          "prendre",
+          "pris",
+          "Nous avons pris le bus."
+        ],
+        [
+          "mettre",
+          "mis",
+          "Elle a mis le vélo à la cave."
+        ],
+        [
+          "faire",
+          "fait",
+          "Il a fait un double."
+        ],
+        [
+          "ouvrir",
+          "ouvert",
+          "Il a ouvert la porte."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Hier soir, Paul a perdu son badge.",
+        "tr": "Last night Paul lost his key fob.",
+        "note": "perdre → perdu (-re verbs often end in -u)"
+      },
+      {
+        "fr": "La gardienne a mis le double dans un tiroir.",
+        "tr": "The caretaker put the spare key in a drawer.",
+        "note": "mettre → mis, with avoir"
+      },
+      {
+        "fr": "Le serrurier est venu et il a ouvert la serrure.",
+        "tr": "The locksmith came and opened the lock.",
+        "note": "venir → être; ouvrir → ouvert, with avoir"
+      },
+      {
+        "fr": "J'ai pris le badge et j'ai fermé la porte à clé.",
+        "tr": "I took the key fob and locked the door.",
+        "note": "prendre → pris (never « prendu »)"
+      },
+      {
+        "fr": "Ce matin, je me suis réveillé tôt.",
+        "tr": "This morning I woke up early.",
+        "note": "reflexive verb → être (never « je m'ai »)"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Nous avons prendu un taxi.",
+      "right": "Nous avons pris un taxi.",
+      "why": "prendre (and apprendre, comprendre) → pris, appris, compris. There is no « prendu »."
+    }
+  },
+  "reading": {
+    "title": "Paul devant sa porte",
+    "lines": [
+      {
+        "fr": "Samedi soir, Paul est rentré du port à onze heures.",
+        "tr": "On Saturday evening Paul came home from the harbour at eleven."
+      },
+      {
+        "fr": "Devant la porte d'entrée, il a cherché ses clés, mais il n'a rien trouvé dans son sac.",
+        "tr": "In front of the front door he looked for his keys, but he found nothing in his bag."
+      },
+      {
+        "fr": "Il a compris : il a oublié ses clés dans l'appartement !",
+        "tr": "He realised: he had left his keys in the apartment!"
+      },
+      {
+        "fr": "Il a appelé un serrurier ; le serrurier est venu une heure plus tard et il a ouvert la porte.",
+        "tr": "He called a locksmith; the locksmith came an hour later and opened the door."
+      },
+      {
+        "fr": "Le lendemain, Paul a fait un double des clés pour la gardienne.",
+        "tr": "The next day Paul had a spare key made for the caretaker."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Information du syndic",
+    "kind": "Une affiche dans l'immeuble",
+    "text": [
+      "Résidence Les Mimosas — Information du syndic.",
+      "Chers résidents, le digicode de la porte d'entrée est tombé en panne la semaine dernière.",
+      "Un technicien est venu jeudi et il a installé un nouveau digicode.",
+      "Le nouveau code fonctionne à partir du lundi 7 décembre.",
+      "Vous allez recevoir le code par courrier, dans votre boîte aux lettres.",
+      "Les badges ne changent pas : ils fonctionnent toujours.",
+      "Le technicien a aussi réparé l'interphone.",
+      "Si vous avez perdu votre badge, contactez la gardienne au rez-de-chaussée.",
+      "Un nouveau badge coûte quinze euros.",
+      "Merci de bien fermer la porte du parking derrière vous."
+    ],
+    "text_tr": "Les Mimosas residence — Information from the building management. Dear residents, the keypad on the front door broke down last week. A technician came on Thursday and installed a new keypad. The new code works from Monday 7 December. You will receive the code by post, in your mailbox. The key fobs don't change: they still work. The technician also repaired the intercom. If you have lost your key fob, contact the caretaker on the ground floor. A new key fob costs fifteen euros. Please make sure you close the car-park door behind you.",
+    "questions": [
+      {
+        "q": "Qu'est-ce qui est tombé en panne ?",
+        "options": [
+          "L'interphone",
+          "Le digicode",
+          "L'ascenseur",
+          "Le badge"
+        ],
+        "answer": 1,
+        "explain": "Sentence 2: « le digicode de la porte d'entrée est tombé en panne ». The intercom was only repaired at the same time (sentence 7)."
+      },
+      {
+        "q": "Quand est-ce que le nouveau code fonctionne ?",
+        "options": [
+          "Jeudi",
+          "La semaine dernière",
+          "À partir du lundi 7 décembre",
+          "Tout de suite"
+        ],
+        "answer": 2,
+        "explain": "Sentence 4: « Le nouveau code fonctionne à partir du lundi 7 décembre. » Thursday is when the technician came."
+      },
+      {
+        "q": "Comment est-ce que les résidents vont recevoir le code ?",
+        "options": [
+          "Par courrier",
+          "Par téléphone",
+          "Par l'interphone",
+          "Par e-mail"
+        ],
+        "answer": 0,
+        "explain": "Sentence 5: « Vous allez recevoir le code par courrier, dans votre boîte aux lettres. »"
+      },
+      {
+        "q": "Qu'est-ce qu'il faut faire si on a perdu son badge ?",
+        "options": [
+          "Appeler le technicien",
+          "Changer le code",
+          "Contacter la gardienne",
+          "Rien, le badge fonctionne toujours"
+        ],
+        "answer": 2,
+        "explain": "Sentence 8: « Si vous avez perdu votre badge, contactez la gardienne au rez-de-chaussée. »"
+      },
+      {
+        "q": "Combien coûte un nouveau badge ?",
+        "options": [
+          "Cinq euros",
+          "Cinquante euros",
+          "Quinze euros",
+          "Rien, il est gratuit"
+        ],
+        "answer": 2,
+        "explain": "Sentence 9: « Un nouveau badge coûte quinze euros. » Careful: quinze = 15, cinquante = 50."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Le village de Noël de Nice est ouvert",
+      "title_tr": "Nice's Christmas village is open",
+      "place": "Nice",
+      "date": "2026-11-27",
+      "lines": [
+        {
+          "fr": "À Nice, le village de Noël est sur la place Masséna et dans le jardin Albert-Ier.",
+          "tr": "In Nice, the Christmas village is on Place Masséna and in the Jardin Albert-Ier."
+        },
+        {
+          "fr": "Il y a des artisans, des cadeaux, des décorations, des ateliers et des choses à manger.",
+          "tr": "There are craftspeople, gifts, decorations, workshops and things to eat."
+        },
+        {
+          "fr": "Il est ouvert de midi à vingt-trois heures, jusqu'au 3 janvier 2027. L'entrée est gratuite.",
+          "tr": "It is open from noon to 11 p.m. until 3 January 2027. Entry is free."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/actualites/nice/que-faire-a-nice-le-week-end-du-27-28-et-29-novembre-2026/"
+      }
+    },
+    {
+      "title": "Patinoire et luge à l'espace Jacques-Médecin",
+      "title_tr": "Ice rink and sledge run at Espace Jacques-Médecin",
+      "place": "Nice",
+      "date": "2026-11-27",
+      "lines": [
+        {
+          "fr": "À Nice, « Le Miroir des Glaces » propose une patinoire et une piste de luge.",
+          "tr": "In Nice, « Le Miroir des Glaces » offers an ice rink and a sledge run."
+        },
+        {
+          "fr": "Ce dimanche 29 novembre, c'est ouvert de onze heures à vingt-deux heures.",
+          "tr": "This Sunday, 29 November, it is open from 11 a.m. to 10 p.m."
+        },
+        {
+          "fr": "La patinoire coûte de six à huit euros, et la luge cinq euros pour deux descentes.",
+          "tr": "The ice rink costs six to eight euros, and the sledge five euros for two runs."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/actualites/nice/que-faire-a-nice-le-week-end-du-27-28-et-29-novembre-2026/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Un appel au serrurier",
+    "situation": "It is late on Saturday evening. Paul is standing outside his apartment without his keys and phones a locksmith, Monsieur Blanc.",
+    "lines": [
+      {
+        "speaker": "Paul",
+        "fr": "Allô, bonjour. J'ai un problème : je suis devant ma porte et je n'ai pas mes clés.",
+        "tr": "Hello, good evening. I have a problem: I'm outside my door and I don't have my keys."
+      },
+      {
+        "speaker": "M. Blanc",
+        "fr": "Bonsoir, monsieur. Vous avez perdu vos clés ?",
+        "tr": "Good evening, sir. Have you lost your keys?"
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Non, j'ai oublié mes clés à l'intérieur, et la porte est fermée.",
+        "tr": "No, I left my keys inside, and the door is shut."
+      },
+      {
+        "speaker": "M. Blanc",
+        "fr": "D'accord. Quelle est votre adresse ?",
+        "tr": "All right. What's your address?"
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Douze, rue de la République, à Antibes. J'habite au rez-de-chaussée.",
+        "tr": "12 rue de la République, in Antibes. I live on the ground floor."
+      },
+      {
+        "speaker": "M. Blanc",
+        "fr": "Je peux venir dans quarante minutes. L'ouverture de la porte coûte cent vingt euros.",
+        "tr": "I can come in forty minutes. Opening the door costs 120 euros."
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Cent vingt euros ? Pourriez-vous m'envoyer un devis par SMS, s'il vous plaît ?",
+        "tr": "120 euros? Could you send me a quote by text message, please?"
+      },
+      {
+        "speaker": "M. Blanc",
+        "fr": "Bien sûr. Je vous envoie le devis tout de suite.",
+        "tr": "Of course. I'll send you the quote right away."
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Merci beaucoup. Je vous attends devant l'immeuble.",
+        "tr": "Thank you very much. I'll wait for you in front of the building."
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 120,
+      "fr": "cent vingt",
+      "hint": "sahn VAN"
+    },
+    {
+      "n": 150,
+      "fr": "cent cinquante",
+      "hint": "sahn san-KAHNT"
+    },
+    {
+      "n": 180,
+      "fr": "cent quatre-vingts",
+      "hint": "sahn KA-truh VAN — 4 × 20"
+    },
+    {
+      "n": 199,
+      "fr": "cent quatre-vingt-dix-neuf",
+      "hint": "sahn KA-truh van deez-NUHF — 4 × 20 + 19"
+    },
+    {
+      "n": 270,
+      "fr": "deux cent soixante-dix",
+      "hint": "duh sahn swa-sahnt DEESS — 60 + 10"
+    },
+    {
+      "n": 385,
+      "fr": "trois cent quatre-vingt-cinq",
+      "hint": "trwah sahn KA-truh van SANK — 4 × 20 + 5"
+    },
+    {
+      "n": 475,
+      "fr": "quatre cent soixante-quinze",
+      "hint": "KA-truh sahn swa-sahnt KANZ — 60 + 15"
+    },
+    {
+      "n": 590,
+      "fr": "cinq cent quatre-vingt-dix",
+      "hint": "sank sahn KA-truh van DEESS — 4 × 20 + 10"
+    },
+    {
+      "n": 861,
+      "fr": "huit cent soixante et un",
+      "hint": "wee sahn swa-sahnt ay UHN — 60 + 1, with « et »"
+    },
+    {
+      "n": 1080,
+      "fr": "mille quatre-vingts",
+      "hint": "MEEL KA-truh VAN — no « un » before mille"
+    },
+    {
+      "n": 1250,
+      "fr": "mille deux cent cinquante",
+      "hint": "meel duh sahn san-KAHNT — no -s on cent when a number follows"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What does « la serrure » mean?",
+      "options": [
+        "the key",
+        "the lock",
+        "the doorbell",
+        "the front door"
+      ],
+      "answer": 1,
+      "explain": "la serrure = the lock (the key goes into it). The locksmith is le serrurier — same word family."
+    },
+    {
+      "type": "vocab",
+      "q": "How do you say « a spare key » in French?",
+      "options": [
+        "un badge",
+        "une serrure",
+        "un double des clés",
+        "un digicode"
+      ],
+      "answer": 2,
+      "explain": "un double (des clés) = a copy of the keys. Give one to a neighbour or the caretaker!"
+    },
+    {
+      "type": "vocab",
+      "q": "A visitor rings downstairs. You talk to them through…",
+      "options": [
+        "l'interphone",
+        "le compteur",
+        "la boîte aux lettres",
+        "le devis"
+      ],
+      "answer": 0,
+      "explain": "l'interphone = the intercom. The keypad where you type a code is le digicode."
+    },
+    {
+      "type": "vocab",
+      "q": "Your keys are gone and you don't know where they are. Which sentence is right?",
+      "options": [
+        "J'ai oublié mes clés.",
+        "J'ai fermé mes clés.",
+        "J'ai perdu mes clés.",
+        "J'ai ouvert mes clés."
+      ],
+      "answer": 2,
+      "explain": "perdre = to lose (you don't know where they are). oublier = to forget / leave behind (you know where they are, e.g. inside the apartment)."
+    },
+    {
+      "type": "vocab",
+      "q": "Before the work, the locksmith gives you a price on paper. That is…",
+      "options": [
+        "une facture",
+        "un devis",
+        "un contrat",
+        "un abonnement"
+      ],
+      "answer": 1,
+      "explain": "le devis = the quote, BEFORE the work. la facture = the bill, AFTER the work."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct participle.",
+      "fr": "Le serrurier a ___ la porte en cinq minutes.",
+      "options": [
+        "ouvri",
+        "ouvré",
+        "ouvert",
+        "ouvrit"
+      ],
+      "answer": 2,
+      "explain": "ouvrir → ouvert (like offrir → offert). It takes avoir: il a ouvert."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct participle.",
+      "fr": "Hier, j'ai ___ mes clés dans le bus.",
+      "options": [
+        "perdu",
+        "perdé",
+        "perdi",
+        "perdis"
+      ],
+      "answer": 0,
+      "explain": "perdre → perdu. Many -re verbs make their participle in -u: perdre → perdu, attendre → attendu, vendre → vendu."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct sentence (review: irregular participle).",
+      "options": [
+        "Nous avons prendu un taxi.",
+        "Nous sommes pris un taxi.",
+        "Nous avons pris un taxi.",
+        "Nous avons prit un taxi."
+      ],
+      "answer": 2,
+      "explain": "prendre → pris, with avoir (it is not a movement verb). « prendu » does not exist."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct form.",
+      "fr": "Elle a ___ le vélo à la cave.",
+      "options": [
+        "mettu",
+        "mis",
+        "mise",
+        "met"
+      ],
+      "answer": 1,
+      "explain": "mettre → mis. With avoir the participle doesn't agree with the subject, so: elle a mis (not « mise »)."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct auxiliary.",
+      "fr": "Le serrurier ___ venu à neuf heures.",
+      "options": [
+        "a",
+        "est",
+        "été",
+        "as"
+      ],
+      "answer": 1,
+      "explain": "venir is a movement verb → être: il est venu, elle est venue."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct beginning (review: reflexive verbs).",
+      "fr": "Ce matin, ___ réveillé à sept heures.",
+      "options": [
+        "je m'ai",
+        "j'ai",
+        "je me suis",
+        "je suis me"
+      ],
+      "answer": 2,
+      "explain": "se réveiller is reflexive → always être: je me suis réveillé(e). Never « je m'ai »."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the correct negative sentence (review).",
+      "options": [
+        "Je ne suis pas me couché tard.",
+        "Je me ne suis pas couché tard.",
+        "Je ne me suis pas couché tard.",
+        "Je ne me pas suis couché tard."
+      ],
+      "answer": 2,
+      "explain": "Word order: ne + reflexive pronoun + être + pas + participle → je ne me suis pas couché."
+    },
+    {
+      "type": "reading",
+      "q": "Why couldn't Paul open the door?",
+      "options": [
+        "The lock was broken.",
+        "He had left his keys inside.",
+        "He had lost his keys at the harbour.",
+        "The keypad was out of order."
+      ],
+      "answer": 1,
+      "explain": "Line 3: « il a oublié ses clés dans l'appartement ». He didn't lose them — they were inside."
+    },
+    {
+      "type": "reading",
+      "q": "What did Paul do the next day?",
+      "options": [
+        "He changed the lock.",
+        "He bought a new bag.",
+        "He had a spare key made for the caretaker.",
+        "He called the syndic."
+      ],
+      "answer": 2,
+      "explain": "Line 5: « Paul a fait un double des clés pour la gardienne. » (faire → fait)"
+    },
+    {
+      "type": "conversation",
+      "q": "How much does opening the door cost?",
+      "options": [
+        "20 €",
+        "102 €",
+        "220 €",
+        "120 €"
+      ],
+      "answer": 3,
+      "explain": "« cent vingt euros » = 100 + 20 = 120 €."
+    },
+    {
+      "type": "conversation",
+      "q": "What does Paul ask the locksmith for?",
+      "options": [
+        "A quote by text message",
+        "A spare key",
+        "The caretaker's number",
+        "A discount"
+      ],
+      "answer": 0,
+      "explain": "« Pourriez-vous m'envoyer un devis par SMS ? » — pourriez-vous = could you (very polite)."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen. Which number do you hear?",
+      "fr": "cent quatre-vingts",
+      "listen": true,
+      "options": [
+        "108",
+        "118",
+        "180",
+        "800"
+      ],
+      "answer": 2,
+      "explain": "cent quatre-vingts = 100 + 4 × 20 = 180."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen. Which number do you hear?",
+      "fr": "mille quatre-vingts",
+      "listen": true,
+      "options": [
+        "1 800",
+        "1 080",
+        "1 020",
+        "1 480"
+      ],
+      "answer": 1,
+      "explain": "mille quatre-vingts = 1 000 + 80 = 1 080. 1 800 would be « mille huit cents »."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you say 475?",
+      "options": [
+        "quatre cent soixante-cinq",
+        "quatre cent cinquante-sept",
+        "quatre cent quatre-vingt-quinze",
+        "quatre cent soixante-quinze"
+      ],
+      "answer": 3,
+      "explain": "75 = soixante-quinze (60 + 15). So 475 = quatre cent soixante-quinze."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

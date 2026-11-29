@@ -9,7 +9,7 @@ e.g. "too easy", "reading text was too long", "please more words about the apart
 
 The teacher processes everything below the last `--- processed ---` line.
 
-Imported issues: #1, #2, #3, #4
+Imported issues: #1, #2, #3, #4, #5, #6
 
 --- processed ---
 
@@ -50,5 +50,25 @@ Used well: je vais me coucher tôt, la boulangerie est à côté de la pharmacie
 
 ### Feedback: Day 4 (2026-11-27) — issue #4
 2026-11-27 — Day 4 (Découvrir le quartier): daily quiz 12/18; missed questions: Q8 grammar, Q9 grammar, Q11 grammar, Q12 reading, Q14 conversation, Q18 numbers; reading comprehension 5/5; word drill 13/14; missed words: la place; numbers 8/8; missed numbers: none.
+
+--- processed ---
+
+### Feedback: Day 5 (2026-11-28) — issue #5
+2026-11-28 — Day 5 (Mon premier week-end à Antibes): daily quiz 16/18; missed questions: Q9 grammar, Q10 grammar; reading comprehension 0/5; word drill 0/0 (not finished); missed words: none; numbers 0/0; missed numbers: none.
+
+### Feedback: Voice lesson 2026-11-28 — issue #6
+Topic: sentence review - neighbours, building, syndic, keys, shops
+New words: depuis cinq ans, l'ascenseur, les poubelles, la cour, lentement, le voisin du dessus, du bruit, pourriez-vous, perdu, un serrurier, fermée, le supermarché, un billet de bus
+Mistakes:
+- ton nouvel voisin -> votre nouveau voisin
+- j'ai habité / j'habitais ici depuis cinq heures -> j'habite ici depuis cinq ans
+- le ascenseur -> l'ascenseur
+- je vais m'appeler le syndic -> je vais appeler le syndic
+- parler plus longtemps -> parler plus lentement
+- j'ai oublié mes clés (lost) -> j'ai perdu mes clés
+- tu sais un bon locksmith -> vous connaissez un bon serrurier
+- quand ouvrir le marché -> à quelle heure ouvre le supermarché
+- il ouvre huit trente -> il ouvre à huit heures trente
+Used well: vous habitez ici depuis longtemps, les poubelles sont dans la cour, oui bien sûr désolé, la pharmacie est fermée le dimanche, je voudrais acheter un billet de bus
 
 --- processed ---

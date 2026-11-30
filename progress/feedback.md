@@ -9,7 +9,7 @@ e.g. "too easy", "reading text was too long", "please more words about the apart
 
 The teacher processes everything below the last `--- processed ---` line.
 
-Imported issues: #1, #2, #3, #4, #5, #6
+Imported issues: #1, #2, #3, #4, #5, #6, #7
 
 --- processed ---
 
@@ -70,5 +70,23 @@ Mistakes:
 - quand ouvrir le marché -> à quelle heure ouvre le supermarché
 - il ouvre huit trente -> il ouvre à huit heures trente
 Used well: vous habitez ici depuis longtemps, les poubelles sont dans la cour, oui bien sûr désolé, la pharmacie est fermée le dimanche, je voudrais acheter un billet de bus
+
+--- processed ---
+
+### Feedback: Voice lesson 2026-11-29 — issue #7
+Topic: sentence review - keys, shops, bus, meeting people, weather, Antibes
+New words: l'arrêt de bus, devant, la banque, combien coûte, ça coûte, libre, asseyez-vous, gentil, d'où, apprendre, comment dit-on, encore, il y a du soleil, il fait froid/chaud, au bord de la mer, du premier coup
+Mistakes:
+- le pharmacie -> la pharmacie
+- quelle heure est le supermarché ouvrir -> à quelle heure ouvre le supermarché
+- devant des banques -> devant la banque
+- aujourd'hui est dimanche -> aujourd'hui c'est dimanche
+- je me reposer à home -> je me repose à la maison
+- cette place est gratuite -> cette place est libre
+- je venir Iran, j'habitais à Suède -> je viens d'Iran, j'habite en Suède
+- c'est de soleil -> il y a du soleil
+- je voudrais se promener à bord de la mer -> j'aime me promener au bord de la mer
+- qu'est-ce que vous dire -> qu'est-ce que veut dire
+Used well: où est l'arrêt de bus, il ouvre à huit heures et demie, je voudrais acheter un billet de bus, asseyez-vous s'il vous plaît, bientôt je vais habiter en France, j'apprends le français parce que je déménage à Antibes, il fait froid à Borås mais il fait chaud à Antibes
 
 --- processed ---

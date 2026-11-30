@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 7 — 2026-11-30 — Révision : ma première semaine à Antibes (Review: my first week in Antibes)
+- **Type:** review day
+- **Week / curriculum:** Week 1 — passé composé review: avoir/être, agreement, reflexive verbs, negation, monter + object → avoir, irregular participles (+ depuis + present) — numbers 100–1 250
+- **New words (0):** — (review day; 14 words from the voice lesson of 2026-11-29 added to vocabulary.md)
+- **Reviewed (14):** le meuble, l'armoire, la machine à laver, la livraison, le compteur, la facture, l'abonnement, la clé, l'étage, la place, se promener, la serrure, le double des clés, le devis
+- **Page:** days/2026-11-30.html (20 quiz questions, help language: Swedish; 1 news item: OGC Nice 4-1 Troyes, Wahi hat-trick)
+- **Results:** imported issue #7 (voice lesson 2026-11-29): 10 mistakes — 3 repeated (vouloir dire ×3, "à quelle heure ouvre" ×2, past tense for a still-true situation ×3), 8 new rows in mistakes.md; la pharmacie, se reposer, se promener → box 1; l'arrêt de bus, le billet de bus → box 2; 14 new words added. No Day 6 results received yet. Today's quiz practises "depuis + present" (Q11), libre vs gratuit (Q5), and all week-1 passé composé points.
+- **Notes / next time:** Week 2 starts Day 8: Les voisins et la copropriété — direct object pronouns (le, la, les), ordinals and dates. Many box-1 words are due (furniture, Day-3/4/5 words, voice-lesson words) — keep reviewing the oldest. Watch: depuis + present, la/le gender, en + country.
+
 ## Day 6 — 2026-11-29 — Clés perdues ! (Lost keys!)
 - **Type:** daily page
 - **Week / curriculum:** Week 1 — passé composé: irregular past participles (perdu, venu, reçu, pris, mis, fait, ouvert) + avoir/être review — numbers 100–1 250

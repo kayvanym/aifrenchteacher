@@ -5,32 +5,20 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| le meuble | piece of furniture | möbel | مبل، اثاثیه | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | le canapé | sofa | soffa | کاناپه | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | le lit | bed | säng | تخت‌خواب | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| l'armoire (f) | wardrobe | garderob, klädskåp | کمد لباس | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| la machine à laver | washing machine | tvättmaskin | ماشین لباس‌شویی | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| la livraison | delivery | leverans | تحویل (کالا) | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | le livreur / la livreuse | delivery person | bud, leveransperson | مأمور تحویل، پیک | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | ennuyeux / ennuyeuse | boring | tråkig | خسته‌کننده | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | l'actualité (f) | the news, current events | nyheterna, aktuella händelser | اخبار، رویدادهای روز | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | l'électricité (f) | electricity | el | برق | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| le compteur | meter (electricity, water) | mätare | کنتور | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| l'abonnement (m) | subscription | abonnemang | اشتراک | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| la facture | bill, invoice | faktura, räkning | صورت‌حساب، قبض | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le contrat | contract | avtal, kontrakt | قرارداد | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | la box (internet) | internet router | router, modem | مودم اینترنت | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le technicien / la technicienne | technician | tekniker | تکنسین | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le carton | cardboard box | kartong | کارتن | 2 | 2026-11-24 | 2026-11-25 | 2026-11-28 |
-| la clé | key | nyckel | کلید | 2 | 2026-11-24 | 2026-11-25 | 2026-11-28 |
-| l'étage (m) | floor (storey) | våning | طبقه | 1 | 2026-11-24 | 2026-11-27 | 2026-11-28 |
 | le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| la place | square (in a town) | torg | میدان | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | la rue | street | gata | خیابان | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | au coin de | at the corner of | i hörnet av | سرِ نبشِ | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| l'arrêt de bus (m) | bus stop | busshållplats | ایستگاه اتوبوس | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| se promener | to go for a walk | promenera | قدم زدن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | se perdre | to get lost | gå vilse | گم شدن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | se renseigner | to ask for information, find out | ta reda på, fråga om information | پرس‌وجو کردن، اطلاعات گرفتن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | suivant / suivante | next, following | nästa, följande | بعدی | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
@@ -43,6 +31,7 @@ Keep the table sorted by *Next review* (earliest first).
 | le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
+| l'ascenseur (m) | lift / elevator | hiss | آسانسور | 1 | 2026-11-24 | 2026-11-28 | 2026-11-29 |
 | la plage | beach | strand | ساحل | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le port | harbour, port | hamn | بندر، اسکله | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
@@ -53,7 +42,6 @@ Keep the table sorted by *Next review* (earliest first).
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| l'ascenseur (m) | lift / elevator | hiss | آسانسور | 1 | 2026-11-24 | 2026-11-28 | 2026-11-29 |
 | les poubelles (f) | bins, rubbish | soptunnor, sopor | سطل‌های زباله | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | la cour | courtyard | gård, innergård | حیاط | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | lentement | slowly | långsamt | آهسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
@@ -61,29 +49,55 @@ Keep the table sorted by *Next review* (earliest first).
 | le bruit | noise | oväsen, buller | سروصدا | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | fermé(e) | closed | stängd | بسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le billet de bus | bus ticket | bussbiljett | بلیت اتوبوس | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | s'installer | to settle in | installera sig | مستقر شدن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | le gardien / la gardienne | caretaker | fastighetsskötare | سرایدار | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
+| se reposer | to rest | vila sig | استراحت کردن | 1 | 2026-11-25 | 2026-11-29 | 2026-11-30 |
 | le rendez-vous | appointment | tid, möte | وقت (ملاقات)، قرار | 2 | 2026-11-26 | 2026-11-27 | 2026-11-30 |
 | la boulangerie | bakery | bageri | نانوایی | 2 | 2026-11-27 | 2026-11-27 | 2026-11-30 |
-| la pharmacie | pharmacy | apotek | داروخانه | 2 | 2026-11-27 | 2026-11-27 | 2026-11-30 |
-| la serrure | lock | lås | قفل | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| la pharmacie | pharmacy | apotek | داروخانه | 1 | 2026-11-27 | 2026-11-29 | 2026-11-30 |
 | la porte d'entrée | front door | ytterdörr, entrédörr | در ورودی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | fermer à clé | to lock | låsa | قفل کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | ouvrir | to open (p.p. ouvert) | öppna | باز کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | oublier | to forget, leave behind | glömma | فراموش کردن، جا گذاشتن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| le double (des clés) | spare key | extranyckel | کلید یدک | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le digicode | door code keypad | portkodlås | صفحه‌کلید رمز در | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | l'interphone (m) | intercom | porttelefon | آیفون | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le badge | key fob, access badge | tagg, passerbricka | کارت یا جاکلیدی ورود | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| le devis | quote (price estimate) | offert, kostnadsförslag | پیش‌فاکتور، برآورد هزینه | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| devant | in front of | framför | جلوی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| la banque | bank | bank | بانک | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| combien coûte… ? / ça coûte… | how much does … cost? / it costs… | hur mycket kostar…? / det kostar… | … چند است؟ / قیمتش … است | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| libre | free (available, not taken) | ledig | آزاد، خالی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| asseyez-vous | sit down (polite) | sätt er | بفرمایید بنشینید | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| gentil / gentille | kind, nice | snäll | مهربان | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| d'où | from where | varifrån | از کجا | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| apprendre | to learn | lära sig | یاد گرفتن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| comment dit-on… ? | how do you say…? | hur säger man…? | … را چطور می‌گویند؟ | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| encore | again; still | igen; fortfarande | دوباره؛ هنوز | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| il y a du soleil | it's sunny | det är soligt | هوا آفتابی است | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| il fait froid / il fait chaud | it's cold / it's hot | det är kallt / det är varmt | هوا سرد است / هوا گرم است | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| au bord de la mer | by the sea, at the seaside | vid havet | کنار دریا | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
+| du premier coup | at the first try | på första försöket | همان بار اول | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le frigo | fridge | kylskåp | یخچال | 2 | 2026-11-25 | 2026-11-28 | 2026-12-01 |
-| se reposer | to rest | vila sig | استراحت کردن | 2 | 2026-11-25 | 2026-11-28 | 2026-12-01 |
 | avoir peur (de) | to be afraid (of) | vara rädd (för) | ترسیدن | 2 | 2026-11-25 | 2026-11-28 | 2026-12-01 |
 | le portable | mobile phone | mobiltelefon | تلفن همراه | 2 | 2026-11-25 | 2026-11-28 | 2026-12-01 |
+| se promener | to go for a walk | promenera | قدم زدن | 1 | 2026-11-27 | 2026-11-30 | 2026-12-01 |
 | la cave | cellar, basement storage | källare, källarförråd | انباری زیرزمین | 2 | 2026-11-25 | 2026-11-29 | 2026-12-02 |
 | le rez-de-chaussée | ground floor | bottenvåning | طبقهٔ همکف | 2 | 2026-11-25 | 2026-11-29 | 2026-12-02 |
 | la panne | breakdown, outage | fel, avbrott | خرابی، قطعی | 2 | 2026-11-26 | 2026-11-29 | 2026-12-02 |
+| l'arrêt de bus (m) | bus stop | busshållplats | ایستگاه اتوبوس | 2 | 2026-11-27 | 2026-11-29 | 2026-12-02 |
+| le billet de bus | bus ticket | bussbiljett | بلیت اتوبوس | 2 | 2026-11-28 | 2026-11-29 | 2026-12-02 |
 | le serrurier | locksmith | låssmed | قفل‌ساز | 2 | 2026-11-28 | 2026-11-29 | 2026-12-02 |
+| l'étage (m) | floor (storey) | våning | طبقه | 2 | 2026-11-24 | 2026-11-30 | 2026-12-03 |
+| le meuble | piece of furniture | möbel | مبل، اثاثیه | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
+| l'armoire (f) | wardrobe | garderob, klädskåp | کمد لباس | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
+| la machine à laver | washing machine | tvättmaskin | ماشین لباس‌شویی | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
+| la livraison | delivery | leverans | تحویل (کالا) | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
+| le compteur | meter (electricity, water) | mätare | کنتور | 2 | 2026-11-26 | 2026-11-30 | 2026-12-03 |
+| l'abonnement (m) | subscription | abonnemang | اشتراک | 2 | 2026-11-26 | 2026-11-30 | 2026-12-03 |
+| la facture | bill, invoice | faktura, räkning | صورت‌حساب، قبض | 2 | 2026-11-26 | 2026-11-30 | 2026-12-03 |
+| la place | square (in a town) | torg | میدان | 2 | 2026-11-27 | 2026-11-30 | 2026-12-03 |
+| la serrure | lock | lås | قفل | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
+| le double (des clés) | spare key | extranyckel | کلید یدک | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
+| le devis | quote (price estimate) | offert, kostnadsförslag | پیش‌فاکتور، برآورد هزینه | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
+| la clé | key | nyckel | کلید | 3 | 2026-11-24 | 2026-11-30 | 2026-12-07 |

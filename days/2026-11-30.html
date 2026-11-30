@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 7,
+  "date": "2026-11-30",
+  "week": 1,
+  "lang": "sv",
+  "theme": {
+    "fr": "Révision : ma première semaine à Antibes",
+    "tr": "Repetition: min första vecka i Antibes"
+  },
+  "words": [
+    {
+      "fr": "le meuble",
+      "tr": "möbel",
+      "example": "Les livreurs ont monté les meubles au troisième étage.",
+      "example_tr": "Budbärarna bar upp möblerna till tredje våningen.",
+      "review": true
+    },
+    {
+      "fr": "l'armoire (f)",
+      "tr": "garderob, klädskåp",
+      "example": "L'armoire n'est pas passée dans l'ascenseur.",
+      "example_tr": "Garderoben fick inte plats i hissen.",
+      "review": true
+    },
+    {
+      "fr": "la machine à laver",
+      "tr": "tvättmaskin",
+      "example": "Le technicien a installé la machine à laver hier.",
+      "example_tr": "Teknikern installerade tvättmaskinen i går.",
+      "review": true
+    },
+    {
+      "fr": "la livraison",
+      "tr": "leverans",
+      "example": "La livraison est arrivée à dix heures.",
+      "example_tr": "Leveransen kom klockan tio.",
+      "review": true
+    },
+    {
+      "fr": "le compteur",
+      "tr": "mätare (el, vatten)",
+      "example": "J'ai pris une photo du compteur d'électricité.",
+      "example_tr": "Jag tog ett foto av elmätaren.",
+      "review": true
+    },
+    {
+      "fr": "la facture",
+      "tr": "räkning, faktura",
+      "example": "Nous avons reçu la première facture d'eau.",
+      "example_tr": "Vi fick den första vattenräkningen.",
+      "review": true
+    },
+    {
+      "fr": "l'abonnement (m)",
+      "tr": "abonnemang",
+      "example": "J'ai pris un abonnement internet.",
+      "example_tr": "Jag har tecknat ett internetabonnemang.",
+      "review": true
+    },
+    {
+      "fr": "la clé",
+      "tr": "nyckel",
+      "example": "Je n'ai pas trouvé la clé de la cave.",
+      "example_tr": "Jag hittade inte nyckeln till källaren.",
+      "review": true
+    },
+    {
+      "fr": "l'étage (m)",
+      "tr": "våning",
+      "example": "Nous sommes montés au quatrième étage à pied.",
+      "example_tr": "Vi gick upp till fjärde våningen till fots.",
+      "review": true
+    },
+    {
+      "fr": "la place",
+      "tr": "torg",
+      "example": "Nous nous sommes promenés sur la place Nationale.",
+      "example_tr": "Vi promenerade på Place Nationale.",
+      "review": true
+    },
+    {
+      "fr": "se promener",
+      "tr": "promenera, ta en promenad",
+      "example": "Hier, elle s'est promenée sur les remparts.",
+      "example_tr": "I går promenerade hon på stadsmuren.",
+      "review": true
+    },
+    {
+      "fr": "la serrure",
+      "tr": "lås",
+      "example": "Le serrurier a changé la serrure.",
+      "example_tr": "Låssmeden bytte låset.",
+      "review": true
+    },
+    {
+      "fr": "le double (des clés)",
+      "tr": "extranyckel",
+      "example": "J'ai laissé le double des clés chez la gardienne.",
+      "example_tr": "Jag lämnade extranyckeln hos fastighetsskötaren.",
+      "review": true
+    },
+    {
+      "fr": "le devis",
+      "tr": "kostnadsförslag, offert",
+      "example": "Le serrurier m'a envoyé un devis de cent quatre-vingts euros.",
+      "example_tr": "Låssmeden skickade ett kostnadsförslag på 180 euro till mig.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Le passé composé : le bilan de la semaine",
+    "intro": "Repetition av veckans grammatik. Passé composé används för något som hände och är avslutat. Det bildas med « avoir » eller « être » + perfekt particip.",
+    "rules": [
+      "De flesta verb tar « avoir » : j'ai payé la facture.",
+      "Rörelseverb (aller, venir, arriver, partir, sortir, rentrer, monter, descendre, rester…) och alla reflexiva verb tar « être ». Då böjs participet efter subjektet : elle est venue, nous nous sommes promenés.",
+      "Men sortir, rentrer, monter och descendre + objekt tar « avoir » : il a monté les cartons.",
+      "Nekande : « ne … pas » står runt hjälpverbet (och reflexivpronomenet) : je n'ai pas reçu la facture, elle ne s'est pas perdue.",
+      "Lär dig de oregelbundna participen : pris, mis, fait, dit, reçu, venu, perdu, ouvert, eu."
+    ],
+    "table": {
+      "caption": "Veckans sex mönster",
+      "headers": [
+        "typ",
+        "auxiliaire",
+        "exemple"
+      ],
+      "rows": [
+        [
+          "vanligt verb",
+          "avoir",
+          "J'ai payé la facture."
+        ],
+        [
+          "rörelseverb",
+          "être",
+          "Elle est arrivée à midi."
+        ],
+        [
+          "reflexivt verb",
+          "être",
+          "Nous nous sommes installés."
+        ],
+        [
+          "monter + objekt",
+          "avoir",
+          "Il a monté l'armoire."
+        ],
+        [
+          "nekande",
+          "ne … pas",
+          "Je ne suis pas sorti."
+        ],
+        [
+          "oregelbundet particip",
+          "avoir",
+          "Nous avons pris le bus."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Le technicien n'est pas venu mardi.",
+        "tr": "Teknikern kom inte i tisdags.",
+        "note": "venir → être · « ne … pas » runt « est »"
+      },
+      {
+        "fr": "Les livreurs ont descendu le vieux canapé à la cave.",
+        "tr": "Budbärarna bar ner den gamla soffan till källaren.",
+        "note": "descendre + objekt (le canapé) → avoir"
+      },
+      {
+        "fr": "Marie s'est perdue dans la vieille ville.",
+        "tr": "Marie gick vilse i gamla stan.",
+        "note": "reflexivt → être · Marie är en kvinna → -e"
+      },
+      {
+        "fr": "J'ai reçu le devis et j'ai pris rendez-vous.",
+        "tr": "Jag fick offerten och bokade en tid.",
+        "note": "recevoir → reçu, prendre → pris"
+      },
+      {
+        "fr": "J'habite à Antibes depuis une semaine.",
+        "tr": "Jag har bott i Antibes i en vecka (och bor kvar).",
+        "note": "fortfarande sant + depuis → presens, inte passé composé"
+      }
+    ],
+    "watch_out": {
+      "wrong": "J'ai habité ici depuis cinq ans.",
+      "right": "J'habite ici depuis cinq ans.",
+      "why": "Om det fortfarande är sant nu, använd presens med « depuis ». På svenska säger man « har bott », men på franska « j'habite »."
+    }
+  },
+  "reading": {
+    "title": "Ma première semaine",
+    "lines": [
+      {
+        "fr": "Lundi, je suis arrivé à Antibes avec tous mes cartons.",
+        "tr": "I måndags kom jag till Antibes med alla mina kartonger."
+      },
+      {
+        "fr": "Mardi, les livreurs ont monté l'armoire et la machine à laver au troisième étage.",
+        "tr": "I tisdags bar budbärarna upp garderoben och tvättmaskinen till tredje våningen."
+      },
+      {
+        "fr": "Mercredi, le technicien n'est pas venu, alors je n'ai pas eu internet.",
+        "tr": "I onsdags kom inte teknikern, så jag hade inget internet."
+      },
+      {
+        "fr": "Samedi, je me suis promené dans la vieille ville et je ne me suis pas perdu !",
+        "tr": "I lördags promenerade jag i gamla stan, och jag gick inte vilse!"
+      },
+      {
+        "fr": "Dimanche, j'ai perdu mes clés, mais le serrurier a ouvert la porte et il a fait un double.",
+        "tr": "I söndags tappade jag bort mina nycklar, men låssmeden öppnade dörren och gjorde en extranyckel."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Bons baisers d'Antibes !",
+    "kind": "Une carte postale",
+    "text": [
+      "Chère Lena, je suis à Antibes depuis une semaine !",
+      "L'appartement est petit, mais il est près de la mer.",
+      "Lundi, les livreurs ont apporté le canapé et le lit.",
+      "Mardi, j'ai reçu la première facture d'électricité : quatre-vingt-cinq euros.",
+      "Jeudi, je suis allée au marché provençal avec ma voisine, Mme Rossi.",
+      "Elle habite au cinquième étage depuis vingt ans.",
+      "Samedi soir, nous avons regardé le coucher de soleil sur la plage de la Gravette.",
+      "Je ne suis pas encore allée à Nice, mais je vais visiter la ville la semaine prochaine.",
+      "Je t'embrasse, Sophie."
+    ],
+    "text_tr": "Kära Lena, jag har bott i Antibes i en vecka! Lägenheten är liten, men den ligger nära havet. I måndags kom budbärarna med soffan och sängen. I tisdags fick jag den första elräkningen: åttiofem euro. I torsdags gick jag till den provensalska marknaden med min granne, fru Rossi. Hon har bott på femte våningen i tjugo år. I lördags kväll tittade vi på solnedgången på stranden La Gravette. Jag har inte åkt till Nice än, men jag ska besöka staden nästa vecka. Kram, Sophie.",
+    "questions": [
+      {
+        "q": "Depuis quand Sophie est-elle à Antibes ?",
+        "options": [
+          "depuis un jour",
+          "depuis une semaine",
+          "depuis un mois",
+          "depuis vingt ans"
+        ],
+        "answer": 1,
+        "explain": "Första meningen: « je suis à Antibes depuis une semaine ». (Det är Mme Rossi som har bott där i tjugo år.)"
+      },
+      {
+        "q": "Qu'est-ce que Sophie a reçu mardi ?",
+        "options": [
+          "un canapé",
+          "un devis",
+          "une clé",
+          "une facture d'électricité"
+        ],
+        "answer": 3,
+        "explain": "« Mardi, j'ai reçu la première facture d'électricité » – reçu är participet av recevoir."
+      },
+      {
+        "q": "Qui est Mme Rossi ?",
+        "options": [
+          "la voisine de Sophie",
+          "la gardienne",
+          "une amie de Suède",
+          "la livreuse"
+        ],
+        "answer": 0,
+        "explain": "« avec ma voisine, Mme Rossi » – hon är Sophies granne."
+      },
+      {
+        "q": "Où est-ce que Sophie a regardé le coucher de soleil ?",
+        "options": [
+          "au marché",
+          "sur les remparts",
+          "sur la plage",
+          "au cinquième étage"
+        ],
+        "answer": 2,
+        "explain": "« nous avons regardé le coucher de soleil sur la plage de la Gravette »."
+      },
+      {
+        "q": "Pourquoi est-ce qu'on écrit « je suis allée » avec -e ?",
+        "options": [
+          "parce que la phrase est négative",
+          "parce que Sophie est une femme",
+          "parce que c'est au pluriel",
+          "parce que le verbe prend « avoir »"
+        ],
+        "answer": 1,
+        "explain": "Med « être » böjs participet efter subjektet. Sophie är en kvinna → allée."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Football : Nice gagne 4-1 contre Troyes",
+      "title_tr": "Fotboll: Nice vinner med 4–1 mot Troyes",
+      "place": "Nice",
+      "date": "2026-11-28",
+      "lines": [
+        {
+          "fr": "Samedi soir, l'OGC Nice a joué contre Troyes au stade Allianz Riviera.",
+          "tr": "I lördags kväll spelade OGC Nice mot Troyes på arenan Allianz Riviera."
+        },
+        {
+          "fr": "Nice a gagné quatre à un.",
+          "tr": "Nice vann med 4–1."
+        },
+        {
+          "fr": "L'attaquant Elye Wahi a marqué trois buts : en français, on appelle ça un « triplé ».",
+          "tr": "Anfallaren Elye Wahi gjorde tre mål: på franska kallas det ett « triplé » (hattrick)."
+        },
+        {
+          "fr": "Avec cette victoire, Nice est maintenant sixième en Ligue 1.",
+          "tr": "Med den här segern ligger Nice nu på sjätte plats i Ligue 1."
+        }
+      ],
+      "source": {
+        "name": "Orange Sports — Ligue 1 (J12) : un triplé d'Elye Wahi porte Nice",
+        "url": "https://sports.orange.fr/football/ligue-1/debrief/ligue-1-j12-un-triple-d-elye-wahi-porte-nice-exclu-CNT000002u6h5b.html"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Une semaine plus tard",
+    "situation": "Paul träffar sin granne, fru Rossi, vid brevlådorna. Hon frågar hur hans första vecka i huset har varit.",
+    "lines": [
+      {
+        "speaker": "Mme Rossi",
+        "fr": "Bonjour, monsieur ! Alors, cette première semaine à Antibes ?",
+        "tr": "Hej! Nå, hur har första veckan i Antibes varit?"
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Très bien, merci ! Je me suis bien installé.",
+        "tr": "Mycket bra, tack! Jag har kommit i ordning."
+      },
+      {
+        "speaker": "Mme Rossi",
+        "fr": "Les livreurs ont monté vos meubles ?",
+        "tr": "Bar budbärarna upp era möbler?"
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Oui, mais l'armoire n'est pas passée dans l'ascenseur. Ils ont pris l'escalier.",
+        "tr": "Ja, men garderoben fick inte plats i hissen. De tog trappan."
+      },
+      {
+        "speaker": "Mme Rossi",
+        "fr": "Oh là là ! Et internet, ça marche ?",
+        "tr": "Oj då! Och internet, fungerar det?"
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Pas encore. Le technicien n'est pas venu mercredi. Il vient jeudi prochain.",
+        "tr": "Inte än. Teknikern kom inte i onsdags. Han kommer nästa torsdag."
+      },
+      {
+        "speaker": "Mme Rossi",
+        "fr": "Vous avez reçu la facture d'eau ? Elle arrive dans la boîte aux lettres.",
+        "tr": "Har ni fått vattenräkningen? Den kommer i brevlådan."
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Oui, hier : cent vingt euros pour trois mois.",
+        "tr": "Ja, i går: hundratjugo euro för tre månader."
+      },
+      {
+        "speaker": "Mme Rossi",
+        "fr": "C'est normal ici. Bienvenue dans la résidence !",
+        "tr": "Det är normalt här. Välkommen till huset!"
+      },
+      {
+        "speaker": "Paul",
+        "fr": "Merci beaucoup, madame, vous êtes très gentille.",
+        "tr": "Tack så mycket, ni är väldigt snäll."
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 101,
+      "fr": "cent un",
+      "hint": "san ön (inget « et » efter cent)"
+    },
+    {
+      "n": 160,
+      "fr": "cent soixante",
+      "hint": "san swasant"
+    },
+    {
+      "n": 185,
+      "fr": "cent quatre-vingt-cinq",
+      "hint": "san katr-vä-säŋk (4 × 20 + 5)"
+    },
+    {
+      "n": 216,
+      "fr": "deux cent seize",
+      "hint": "dö san säz"
+    },
+    {
+      "n": 330,
+      "fr": "trois cent trente",
+      "hint": "trwa san trant"
+    },
+    {
+      "n": 444,
+      "fr": "quatre cent quarante-quatre",
+      "hint": "katr san karant-katr"
+    },
+    {
+      "n": 575,
+      "fr": "cinq cent soixante-quinze",
+      "hint": "säŋk san swasant-käz (60 + 15)"
+    },
+    {
+      "n": 681,
+      "fr": "six cent quatre-vingt-un",
+      "hint": "si san katr-vä-ön (4 × 20 + 1, inget « et »)"
+    },
+    {
+      "n": 797,
+      "fr": "sept cent quatre-vingt-dix-sept",
+      "hint": "sätt san katr-vä-dis-sätt (4 × 20 + 17)"
+    },
+    {
+      "n": 888,
+      "fr": "huit cent quatre-vingt-huit",
+      "hint": "ui san katr-vä-uitt"
+    },
+    {
+      "n": 1001,
+      "fr": "mille un",
+      "hint": "mil ön (mille har aldrig -s)"
+    },
+    {
+      "n": 1170,
+      "fr": "mille cent soixante-dix",
+      "hint": "mil san swasant-diss (60 + 10)"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad betyder « le devis » ?",
+      "options": [
+        "räkningen",
+        "kostnadsförslaget",
+        "kontraktet",
+        "nyckeln"
+      ],
+      "answer": 1,
+      "explain": "le devis = kostnadsförslag (före arbetet). la facture = räkningen (efter arbetet)."
+    },
+    {
+      "type": "vocab",
+      "q": "Hur säger man « elmätaren » på franska?",
+      "options": [
+        "l'abonnement d'électricité",
+        "la facture d'électricité",
+        "le fournisseur d'électricité",
+        "le compteur d'électricité"
+      ],
+      "answer": 3,
+      "explain": "le compteur = mätaren. l'abonnement = abonnemanget, la facture = räkningen, le fournisseur = leverantören."
+    },
+    {
+      "type": "vocab",
+      "q": "Du tappar ofta bort nycklarna. Vad är bra att lämna hos grannen?",
+      "options": [
+        "un double des clés",
+        "un devis",
+        "une serrure",
+        "un compteur"
+      ],
+      "answer": 0,
+      "explain": "un double (des clés) = en extranyckel. la serrure = låset."
+    },
+    {
+      "type": "vocab",
+      "q": "Vilket ord betyder « torg »?",
+      "options": [
+        "la rue",
+        "le quartier",
+        "la place",
+        "le coin"
+      ],
+      "answer": 2,
+      "explain": "la place = torg (t.ex. place Nationale i Antibes). la rue = gata, le quartier = område, le coin = hörn."
+    },
+    {
+      "type": "vocab",
+      "q": "På ett café: du vill fråga om stolen är ledig. Vad säger du?",
+      "options": [
+        "Cette place est gratuite ?",
+        "Cette place est libre ?",
+        "Cette place est ouverte ?"
+      ],
+      "answer": 1,
+      "explain": "libre = ledig (en plats, ett bord). gratuit = gratis (kostar inget). Det var ett misstag i röstlektionen."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt hjälpverb.",
+      "fr": "Les livreurs ___ monté l'armoire.",
+      "options": [
+        "ont",
+        "sont",
+        "est"
+      ],
+      "answer": 0,
+      "explain": "monter + objekt (l'armoire) → avoir: ils ont monté l'armoire. Utan objekt: ils sont montés."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt particip.",
+      "fr": "Elle s'est ___ dans la vieille ville.",
+      "options": [
+        "perdu",
+        "perdus",
+        "perdue",
+        "perdre"
+      ],
+      "answer": 2,
+      "explain": "Reflexivt verb → être → participet böjs efter subjektet: elle → perdue."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt particip.",
+      "fr": "Hier, j'ai ___ le bus pour aller à Nice.",
+      "options": [
+        "prendu",
+        "prit",
+        "prendre",
+        "pris"
+      ],
+      "answer": 3,
+      "explain": "prendre → pris (oregelbundet). « prendu » finns inte."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt particip.",
+      "fr": "Le serrurier a ___ la porte.",
+      "options": [
+        "ouvri",
+        "ouvert",
+        "ouvrit",
+        "ouvré"
+      ],
+      "answer": 1,
+      "explain": "ouvrir → ouvert (som offrir → offert)."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj den rätta nekande meningen.",
+      "options": [
+        "Je ne me suis pas perdu.",
+        "Je ne suis pas me perdu.",
+        "Je me ne suis pas perdu.",
+        "Je ne me pas suis perdu."
+      ],
+      "answer": 0,
+      "explain": "ne + reflexivpronomen + être + pas + particip: je ne me suis pas perdu."
+    },
+    {
+      "type": "grammar",
+      "q": "Det är fortfarande sant. Välj rätt form.",
+      "fr": "___ à Borås depuis dix ans.",
+      "options": [
+        "J'ai habité",
+        "J'habitais",
+        "J'habite",
+        "Je suis habité"
+      ],
+      "answer": 2,
+      "explain": "Fortfarande sant nu + depuis → presens: j'habite ici depuis dix ans (= jag har bott här i tio år)."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt hjälpverb.",
+      "fr": "Nous ___ rentrés tard après le coucher de soleil.",
+      "options": [
+        "sommes",
+        "avons",
+        "êtes"
+      ],
+      "answer": 0,
+      "explain": "rentrer utan objekt → être: nous sommes rentrés (participet får -s i plural)."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: vad hände i onsdags?",
+      "options": [
+        "Budbärarna kom.",
+        "Han tappade bort nycklarna.",
+        "Han gick vilse.",
+        "Teknikern kom inte."
+      ],
+      "answer": 3,
+      "explain": "« Mercredi, le technicien n'est pas venu » – teknikern kom inte."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: vem öppnade dörren i söndags?",
+      "options": [
+        "grannen",
+        "låssmeden",
+        "fastighetsskötaren",
+        "teknikern"
+      ],
+      "answer": 1,
+      "explain": "« le serrurier a ouvert la porte » – le serrurier = låssmeden."
+    },
+    {
+      "type": "reading",
+      "q": "Nyheter: hur många mål gjorde Elye Wahi mot Troyes?",
+      "options": [
+        "ett",
+        "två",
+        "tre",
+        "fyra"
+      ],
+      "answer": 2,
+      "explain": "« Elye Wahi a marqué trois buts » – ett « triplé » (hattrick)."
+    },
+    {
+      "type": "conversation",
+      "q": "Varför tog budbärarna trappan?",
+      "options": [
+        "Garderoben fick inte plats i hissen.",
+        "Hissen var trasig.",
+        "Det fanns ingen hiss.",
+        "Paul ville det."
+      ],
+      "answer": 0,
+      "explain": "« l'armoire n'est pas passée dans l'ascenseur » – garderoben fick inte plats."
+    },
+    {
+      "type": "conversation",
+      "q": "När kommer teknikern?",
+      "options": [
+        "i morgon",
+        "på onsdag",
+        "i dag",
+        "nästa torsdag"
+      ],
+      "answer": 3,
+      "explain": "« Il vient jeudi prochain » – jeudi prochain = nästa torsdag."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna. Vilket tal hör du?",
+      "fr": "cent quatre-vingt-cinq",
+      "listen": true,
+      "options": [
+        "165",
+        "195",
+        "185",
+        "1085"
+      ],
+      "answer": 2,
+      "explain": "cent + quatre-vingt-cinq (4 × 20 + 5) = 185."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna. Vilket tal hör du?",
+      "fr": "quatre cent quarante-quatre",
+      "listen": true,
+      "options": [
+        "444",
+        "404",
+        "424",
+        "4044"
+      ],
+      "answer": 0,
+      "explain": "quatre cent (400) + quarante-quatre (44) = 444."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur säger man 1 170?",
+      "options": [
+        "mille cent dix-sept",
+        "mille cent soixante-dix",
+        "mille sept cents",
+        "mille cent sept"
+      ],
+      "answer": 1,
+      "explain": "1 170 = mille + cent + soixante-dix (60 + 10). dix-sept = 17, sept cents = 700."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

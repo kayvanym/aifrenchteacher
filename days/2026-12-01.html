@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 8,
+  "date": "2026-12-01",
+  "week": 2,
+  "lang": "en",
+  "theme": {
+    "fr": "Faire connaissance avec les voisins",
+    "tr": "Getting to know the neighbours"
+  },
+  "words": [
+    {
+      "fr": "l'immeuble (m)",
+      "tr": "apartment building",
+      "example": "Notre immeuble a six étages.",
+      "example_tr": "Our building has six floors."
+    },
+    {
+      "fr": "le palier",
+      "tr": "landing (the space outside the flats on each floor)",
+      "example": "Il y a deux appartements sur mon palier.",
+      "example_tr": "There are two flats on my landing."
+    },
+    {
+      "fr": "le voisin / la voisine",
+      "tr": "neighbour (man / woman)",
+      "example": "Ma voisine s'appelle Hélène.",
+      "example_tr": "My neighbour is called Hélène."
+    },
+    {
+      "fr": "en face (de)",
+      "tr": "opposite, across (from)",
+      "example": "Le voisin d'en face est très gentil.",
+      "example_tr": "The neighbour across the landing is very kind."
+    },
+    {
+      "fr": "se présenter",
+      "tr": "to introduce oneself",
+      "example": "Je me présente : je suis votre nouveau voisin.",
+      "example_tr": "Let me introduce myself: I'm your new neighbour."
+    },
+    {
+      "fr": "frapper (à la porte)",
+      "tr": "to knock (on the door)",
+      "example": "Quelqu'un frappe à la porte.",
+      "example_tr": "Someone is knocking on the door."
+    },
+    {
+      "fr": "le colis",
+      "tr": "parcel, package",
+      "example": "J'attends un colis aujourd'hui.",
+      "example_tr": "I'm expecting a parcel today."
+    },
+    {
+      "fr": "garder",
+      "tr": "to keep; to look after",
+      "example": "Je peux garder vos clés pendant les vacances.",
+      "example_tr": "I can keep your keys during the holidays."
+    },
+    {
+      "fr": "prêter",
+      "tr": "to lend",
+      "example": "Je prête mon vélo à ma voisine.",
+      "example_tr": "I lend my bike to my neighbour."
+    },
+    {
+      "fr": "sympa",
+      "tr": "nice, friendly (informal)",
+      "example": "Les gens de l'immeuble sont très sympas.",
+      "example_tr": "The people in the building are very nice."
+    },
+    {
+      "fr": "le livreur / la livreuse",
+      "tr": "delivery person",
+      "example": "Le livreur sonne à l'interphone.",
+      "example_tr": "The delivery man rings the intercom.",
+      "review": true
+    },
+    {
+      "fr": "le canapé",
+      "tr": "sofa",
+      "example": "Mon voisin m'aide à porter le canapé.",
+      "example_tr": "My neighbour helps me carry the sofa.",
+      "review": true
+    },
+    {
+      "fr": "le lit",
+      "tr": "bed",
+      "example": "Le lit est trop grand pour l'ascenseur.",
+      "example_tr": "The bed is too big for the lift.",
+      "review": true
+    },
+    {
+      "fr": "ennuyeux / ennuyeuse",
+      "tr": "boring",
+      "example": "La réunion de copropriété est souvent ennuyeuse.",
+      "example_tr": "The owners' meeting is often boring.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Les pronoms COD : le, la, l', les",
+    "intro": "A direct object pronoun replaces a person or thing you have already mentioned, so you don't repeat the noun. It answers the question « qui ? / quoi ? » directly after the verb (no preposition).",
+    "rules": [
+      "le = him / it (masculine), la = her / it (feminine), les = them: Tu connais la gardienne ? — Oui, je la connais.",
+      "The pronoun goes BEFORE the conjugated verb, not after it: Je garde le colis → Je le garde.",
+      "le and la become l' before a vowel or a silent h: L'immeuble ? Je l'aime beaucoup.",
+      "In a negative sentence, ne … pas goes around the pronoun + verb: Je ne le connais pas.",
+      "With aller + infinitive (near future), the pronoun goes before the infinitive: Hélène ? Je vais l'inviter."
+    ],
+    "table": {
+      "caption": "Direct object pronouns (present tense)",
+      "headers": [
+        "Noun",
+        "Pronoun",
+        "Example"
+      ],
+      "rows": [
+        [
+          "le colis (m)",
+          "le / l'",
+          "Je le garde. — Je l'attends."
+        ],
+        [
+          "la voisine (f)",
+          "la / l'",
+          "Je la connais. — Je l'invite."
+        ],
+        [
+          "les clés (pl)",
+          "les",
+          "Je les ai dans mon sac."
+        ],
+        [
+          "(negative)",
+          "ne + pronoun + verb + pas",
+          "Je ne les trouve pas."
+        ],
+        [
+          "(aller + infinitive)",
+          "aller + pronoun + infinitive",
+          "Je vais le prendre ce soir."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Le colis ? Je le prends tout de suite.",
+        "tr": "The parcel? I'll take it right away.",
+        "note": "colis is masculine → le, placed before prends"
+      },
+      {
+        "fr": "Vous connaissez Mme Martin ? — Oui, je la vois tous les jours.",
+        "tr": "Do you know Mrs Martin? — Yes, I see her every day.",
+        "note": "a woman → la"
+      },
+      {
+        "fr": "Mes clés ? Ma voisine les garde.",
+        "tr": "My keys? My neighbour is keeping them.",
+        "note": "plural → les (same for m and f)"
+      },
+      {
+        "fr": "L'interphone ? Je ne l'entends pas.",
+        "tr": "The intercom? I can't hear it.",
+        "note": "le → l' before a vowel; ne … pas around l'entends"
+      },
+      {
+        "fr": "Le canapé ? On va le monter ensemble.",
+        "tr": "The sofa? We're going to carry it up together.",
+        "note": "aller + pronoun + infinitive"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Je connais la.",
+      "right": "Je la connais.",
+      "why": "In French the object pronoun comes before the verb, not after it like in English (\"I know her\")."
+    }
+  },
+  "reading": {
+    "title": "Ma voisine d'en face",
+    "lines": [
+      {
+        "fr": "Samedi matin, je frappe à la porte de ma voisine d'en face.",
+        "tr": "On Saturday morning, I knock on the door of my neighbour across the landing."
+      },
+      {
+        "fr": "Elle s'appelle Hélène et elle habite dans l'immeuble depuis dix ans.",
+        "tr": "Her name is Hélène and she has lived in the building for ten years."
+      },
+      {
+        "fr": "Je me présente : « Bonjour, je suis votre nouveau voisin du troisième étage. »",
+        "tr": "I introduce myself: \"Hello, I'm your new neighbour on the third floor.\""
+      },
+      {
+        "fr": "Hélène a un colis pour moi : elle le garde depuis hier.",
+        "tr": "Hélène has a parcel for me: she has been keeping it since yesterday."
+      },
+      {
+        "fr": "Elle est très sympa, et je l'invite à prendre un café chez moi dimanche.",
+        "tr": "She is very nice, and I invite her for a coffee at my place on Sunday."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "La Fête des voisins",
+    "kind": "Le saviez-vous ?",
+    "text": [
+      "Le saviez-vous ? En France, il y a une fête pour les voisins : la Fête des voisins.",
+      "Elle a commencé à Paris en 1999.",
+      "Elle a lieu chaque année, à la fin du mois de mai ou au début du mois de juin.",
+      "Ce jour-là, les voisins se retrouvent dans la cour, dans le hall ou dans le jardin de l'immeuble.",
+      "Chaque personne apporte quelque chose : une salade, un gâteau, des boissons…",
+      "On mange ensemble, on discute et on fait connaissance.",
+      "Pour les nouveaux habitants, c'est une très bonne occasion de rencontrer les gens de l'immeuble.",
+      "Aujourd'hui, la fête existe aussi dans beaucoup d'autres pays d'Europe."
+    ],
+    "text_tr": "Did you know? In France there is a party for neighbours: the Neighbours' Day (Fête des voisins). It started in Paris in 1999. It takes place every year, at the end of May or the beginning of June. On that day, neighbours meet in the courtyard, in the entrance hall or in the garden of the building. Everyone brings something: a salad, a cake, drinks… People eat together, chat and get to know each other. For new residents, it is a very good opportunity to meet the people in the building. Today the party also exists in many other European countries.",
+    "questions": [
+      {
+        "q": "Où a commencé la Fête des voisins ?",
+        "options": [
+          "À Nice",
+          "À Paris",
+          "À Lyon"
+        ],
+        "answer": 1,
+        "explain": "Sentence 2: « Elle a commencé à Paris en 1999. »"
+      },
+      {
+        "q": "Quand a lieu la fête ?",
+        "options": [
+          "En décembre, avant Noël",
+          "En septembre, après les vacances",
+          "À la fin du mois de mai ou au début du mois de juin"
+        ],
+        "answer": 2,
+        "explain": "Sentence 3: « à la fin du mois de mai ou au début du mois de juin »."
+      },
+      {
+        "q": "Où est-ce que les voisins se retrouvent ?",
+        "options": [
+          "Dans la cour, le hall ou le jardin de l'immeuble",
+          "Dans un restaurant du quartier",
+          "À la mairie"
+        ],
+        "answer": 0,
+        "explain": "Sentence 4: « dans la cour, dans le hall ou dans le jardin de l'immeuble »."
+      },
+      {
+        "q": "Qu'est-ce que chaque personne apporte ?",
+        "options": [
+          "Un cadeau pour le gardien",
+          "Quelque chose à manger ou à boire",
+          "De l'argent pour le syndic"
+        ],
+        "answer": 1,
+        "explain": "Sentence 5: « une salade, un gâteau, des boissons… » — things to eat or drink."
+      },
+      {
+        "q": "Pour qui est-ce une très bonne occasion ?",
+        "options": [
+          "Pour les touristes",
+          "Pour le syndic",
+          "Pour les nouveaux habitants"
+        ],
+        "answer": 2,
+        "explain": "Sentence 7: « Pour les nouveaux habitants, c'est une très bonne occasion de rencontrer les gens de l'immeuble. »"
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Antibes : un nouveau site internet pour les familles",
+      "title_tr": "Antibes: a new website for families",
+      "place": "Antibes",
+      "date": "2026-12-01",
+      "lines": [
+        {
+          "fr": "Depuis le 1er décembre, la ville d'Antibes a un nouveau portail en ligne : « Mon Espace Famille ».",
+          "tr": "Since 1 December, the town of Antibes has a new online portal: \"Mon Espace Famille\" (My Family Space)."
+        },
+        {
+          "fr": "Sur ce site, les parents font les démarches pour leurs enfants : crèche, école, sport et loisirs.",
+          "tr": "On this site, parents do the paperwork for their children: nursery, school, sport and leisure activities."
+        },
+        {
+          "fr": "La ville demande aux familles d'activer leur compte entre le 1er et le 11 décembre.",
+          "tr": "The town asks families to activate their account between 1 and 11 December."
+        },
+        {
+          "fr": "Pour payer les factures de 2026, on utilise encore les anciens portails.",
+          "tr": "To pay the 2026 bills, people still use the old portals."
+        }
+      ],
+      "source": {
+        "name": "Économie Matin",
+        "url": "https://www.economiematin.fr/antibes-nouveau-portail-famille-decembre-2026"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Sur le palier",
+    "situation": "Kayvan meets his neighbour Hélène on the landing of his new building in Antibes.",
+    "lines": [
+      {
+        "speaker": "Hélène",
+        "fr": "Bonjour monsieur ! Vous êtes le nouveau voisin du troisième ?",
+        "tr": "Hello! Are you the new neighbour on the third floor?"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Oui, bonjour madame. Je me présente : Kayvan. J'ai emménagé la semaine dernière.",
+        "tr": "Yes, hello. Let me introduce myself: Kayvan. I moved in last week."
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Enchantée ! Moi, c'est Hélène. J'habite en face, depuis douze ans.",
+        "tr": "Nice to meet you! I'm Hélène. I live opposite — for twelve years now."
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Alors vous connaissez bien l'immeuble. Vous connaissez la gardienne ?",
+        "tr": "So you know the building well. Do you know the caretaker?"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Oui, je la connais bien, elle est très gentille. Ah, j'ai un colis pour vous : le livreur l'a laissé chez moi.",
+        "tr": "Yes, I know her well, she's very kind. Oh, I have a parcel for you: the delivery man left it at my place."
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Merci beaucoup ! Je le prends maintenant ?",
+        "tr": "Thank you very much! Shall I take it now?"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Oui, bien sûr. Et si vous partez en vacances, je peux garder vos clés.",
+        "tr": "Yes, of course. And if you go on holiday, I can keep your keys."
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "C'est très gentil. Je vous invite à prendre un café un jour ?",
+        "tr": "That's very kind. May I invite you for a coffee one day?"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Avec plaisir ! Samedi, ça vous va ?",
+        "tr": "With pleasure! Does Saturday suit you?"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 1,
+      "fr": "premier / première",
+      "hint": "1er / 1re — pruh-MYAY / pruh-MYAIR (the only special one)"
+    },
+    {
+      "n": 2,
+      "fr": "deuxième",
+      "hint": "2e — duh-ZYEM"
+    },
+    {
+      "n": 3,
+      "fr": "troisième",
+      "hint": "3e — trwa-ZYEM"
+    },
+    {
+      "n": 4,
+      "fr": "quatrième",
+      "hint": "4e — ka-tree-YEM (drop the final e of quatre)"
+    },
+    {
+      "n": 5,
+      "fr": "cinquième",
+      "hint": "5e — sank-YEM (add u: cinq → cinquième)"
+    },
+    {
+      "n": 6,
+      "fr": "sixième",
+      "hint": "6e — see-ZYEM (x sounds like z)"
+    },
+    {
+      "n": 9,
+      "fr": "neuvième",
+      "hint": "9e — nuh-VYEM (f → v: neuf → neuvième)"
+    },
+    {
+      "n": 10,
+      "fr": "dixième",
+      "hint": "10e — dee-ZYEM"
+    },
+    {
+      "n": 11,
+      "fr": "onzième",
+      "hint": "11e — on-ZYEM (no elision: le onzième)"
+    },
+    {
+      "n": 20,
+      "fr": "vingtième",
+      "hint": "20e — van-TYEM (t is pronounced)"
+    },
+    {
+      "n": 21,
+      "fr": "vingt et unième",
+      "hint": "21e — van-tay-u-NYEM (not « vingt et premier »)"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What is « le palier »?",
+      "options": [
+        "the ground floor",
+        "the landing outside the flats on each floor",
+        "the cellar",
+        "the lift"
+      ],
+      "answer": 1,
+      "explain": "Le palier is the landing: « Il y a deux appartements sur mon palier. » The ground floor is le rez-de-chaussée, the cellar la cave, the lift l'ascenseur."
+    },
+    {
+      "type": "vocab",
+      "q": "Your neighbour asks: « Vous pouvez me prêter votre échelle ? » What does she want?",
+      "options": [
+        "She wants to lend you her ladder.",
+        "She wants you to keep her ladder.",
+        "She wants to buy your ladder.",
+        "She wants to borrow your ladder (you lend it to her)."
+      ],
+      "answer": 3,
+      "explain": "prêter = to lend. « Vous pouvez me prêter… ? » = Can you lend me…? So she wants to borrow it from you."
+    },
+    {
+      "type": "vocab",
+      "q": "Choose the right word: « C'est un film très ___ : je dors ! »",
+      "fr": "C'est un film très ___ : je dors !",
+      "options": [
+        "sympa",
+        "ennuyeux",
+        "gentil",
+        "libre"
+      ],
+      "answer": 1,
+      "explain": "ennuyeux / ennuyeuse = boring. sympa and gentil = nice; libre = free (not taken)."
+    },
+    {
+      "type": "vocab",
+      "q": "You don't understand the word « colis ». What do you ask?",
+      "options": [
+        "Qu'est-ce que colis means ?",
+        "Qu'est-ce que vous dire « colis » ?",
+        "Qu'est-ce que ça veut dire, « colis » ?",
+        "Qu'est-ce que « colis » dit ?"
+      ],
+      "answer": 2,
+      "explain": "\"To mean\" = vouloir dire: « Qu'est-ce que ça veut dire ? » or « Que veut dire colis ? » (This is one of your recurring mistakes — practise it!)"
+    },
+    {
+      "type": "grammar",
+      "q": "Complete with the right pronoun.",
+      "fr": "Tu connais la voisine ? — Oui, je ___ connais.",
+      "options": [
+        "le",
+        "la",
+        "les",
+        "l'"
+      ],
+      "answer": 1,
+      "explain": "la voisine is feminine singular → la. It goes before the verb: je la connais."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete with the right pronoun.",
+      "fr": "Tu as les clés de la cave ? — Oui, je ___ ai.",
+      "options": [
+        "la",
+        "le",
+        "les",
+        "l'"
+      ],
+      "answer": 2,
+      "explain": "les clés is plural → les. Before a vowel, les does not change: je les ai (pronounced lé-z-ai)."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete with the right pronoun.",
+      "fr": "Le colis ? Ma voisine ___ garde chez elle.",
+      "options": [
+        "le",
+        "la",
+        "l'",
+        "les"
+      ],
+      "answer": 0,
+      "explain": "le colis is masculine → le. garde starts with a consonant, so no elision: elle le garde."
+    },
+    {
+      "type": "grammar",
+      "q": "\"The building? I like it a lot.\" Which sentence is correct?",
+      "options": [
+        "J'aime le beaucoup.",
+        "Je le aime beaucoup.",
+        "Je l'aime beaucoup.",
+        "Je aime l' beaucoup."
+      ],
+      "answer": 2,
+      "explain": "le → l' before a vowel (aime), and the pronoun goes before the verb: Je l'aime."
+    },
+    {
+      "type": "grammar",
+      "q": "\"I don't know him.\" Which sentence is correct?",
+      "options": [
+        "Je ne connais le pas.",
+        "Je le ne connais pas.",
+        "Je ne connais pas le.",
+        "Je ne le connais pas."
+      ],
+      "answer": 3,
+      "explain": "ne + pronoun + verb + pas: Je ne le connais pas. The pronoun stays glued to the verb, inside ne … pas."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete with the right pronoun.",
+      "fr": "Hélène ? Je vais ___ inviter dimanche.",
+      "options": [
+        "la",
+        "l'",
+        "le",
+        "les"
+      ],
+      "answer": 1,
+      "explain": "With aller + infinitive, the pronoun goes before the infinitive. Hélène → la, and la → l' before a vowel (inviter): je vais l'inviter."
+    },
+    {
+      "type": "grammar",
+      "q": "You meet a neighbour you don't know yet. What do you say?",
+      "options": [
+        "Bonjour, je suis ton nouvel voisin.",
+        "Bonjour, je suis votre nouveau voisin.",
+        "Bonjour, je suis tes nouvelles voisins.",
+        "Bonjour, je suis votre nouvel voisin."
+      ],
+      "answer": 1,
+      "explain": "Use vous with neighbours you don't know → votre. nouveau (masculine singular); nouvel only before a vowel (un nouvel appartement)."
+    },
+    {
+      "type": "grammar",
+      "q": "Hélène still lives in the building. Complete the sentence.",
+      "fr": "Hélène ___ dans l'immeuble depuis douze ans.",
+      "options": [
+        "a habité",
+        "habitait",
+        "habite"
+      ],
+      "answer": 2,
+      "explain": "Something that started in the past and is still true now → present tense + depuis: elle habite ici depuis douze ans."
+    },
+    {
+      "type": "reading",
+      "q": "Reading text: since when has Hélène been keeping the parcel?",
+      "options": [
+        "since Saturday",
+        "since yesterday",
+        "for ten years"
+      ],
+      "answer": 1,
+      "explain": "« elle le garde depuis hier » — le = the parcel. (Ten years is how long she has lived in the building.)"
+    },
+    {
+      "type": "conversation",
+      "q": "Conversation: how long has Hélène lived in the building?",
+      "options": [
+        "twelve years",
+        "two years",
+        "one week",
+        "ten years"
+      ],
+      "answer": 0,
+      "explain": "« J'habite en face, depuis douze ans. » Kayvan moved in last week (« la semaine dernière »)."
+    },
+    {
+      "type": "conversation",
+      "q": "Conversation: what does Hélène offer to do?",
+      "options": [
+        "to lend him her bike",
+        "to call the caretaker",
+        "to keep his keys when he goes on holiday",
+        "to carry his sofa"
+      ],
+      "answer": 2,
+      "explain": "« si vous partez en vacances, je peux garder vos clés » — garder = to keep / look after."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen: which floor does the person live on?",
+      "fr": "J'habite au quatrième étage.",
+      "listen": true,
+      "options": [
+        "3rd",
+        "14th",
+        "4th",
+        "5th"
+      ],
+      "answer": 2,
+      "explain": "quatrième = 4th (quatre → quatr- + ième). Floors: au + ordinal + étage."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you say \"the 21st floor\"?",
+      "options": [
+        "le vingt et premier étage",
+        "le vingt-unième étage",
+        "le vingt et unième étage"
+      ],
+      "answer": 2,
+      "explain": "Only 1st is special (premier). 21st = vingt et unième — keep « et » like in vingt et un."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you say the date \"1 December\"?",
+      "options": [
+        "le premier décembre",
+        "le un décembre",
+        "le unième décembre",
+        "le une décembre"
+      ],
+      "answer": 0,
+      "explain": "The 1st of the month uses the ordinal: le premier décembre (le 1er décembre). All other dates use normal numbers: le deux décembre, le onze décembre."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

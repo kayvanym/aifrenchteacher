@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 8 — 2026-12-01 — Faire connaissance avec les voisins (Getting to know the neighbours)
+- **Type:** daily page
+- **Week / curriculum:** Week 2 — direct object pronouns *le, la, l', les* (step 1: present tense, position before the verb, negation, aller + infinitive) — numbers: ordinals (étage) + « le premier décembre »
+- **New words (10):** l'immeuble, le palier, le voisin / la voisine, en face (de), se présenter, frapper (à la porte), le colis, garder, prêter, sympa
+- **Reviewed (4):** le livreur / la livreuse, le canapé, le lit, ennuyeux / ennuyeuse
+- **Page:** days/2026-12-01.html (18 quiz questions, help language: English; comprehension: « Le saviez-vous ? » Fête des voisins; 1 news item: Antibes « Mon Espace Famille » portal)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). Day 6 and Day 7 results not received yet. Quiz also practises recurring mistakes: vouloir dire (Q4), votre nouveau voisin (Q11), depuis + present (Q12).
+- **Notes / next time:** Day 9: next step with COD pronouns (more verbs, people: me/te/nous/vous); dates (le 1er, le 15 mars). Many box-1 words are overdue (l'actualité, Day-3/4/5 words, voice-lesson words) — review the oldest.
+
 ## Day 7 — 2026-11-30 — Révision : ma première semaine à Antibes (Review: my first week in Antibes)
 - **Type:** review day
 - **Week / curriculum:** Week 1 — passé composé review: avoir/être, agreement, reflexive verbs, negation, monter + object → avoir, irregular participles (+ depuis + present) — numbers 100–1 250

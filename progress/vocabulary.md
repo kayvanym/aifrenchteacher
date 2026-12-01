@@ -5,10 +5,6 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| le canapé | sofa | soffa | کاناپه | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| le lit | bed | säng | تخت‌خواب | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| le livreur / la livreuse | delivery person | bud, leveransperson | مأمور تحویل، پیک | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| ennuyeux / ennuyeuse | boring | tråkig | خسته‌کننده | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | l'actualité (f) | the news, current events | nyheterna, aktuella händelser | اخبار، رویدادهای روز | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
 | l'électricité (f) | electricity | el | برق | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
@@ -88,6 +84,16 @@ Keep the table sorted by *Next review* (earliest first).
 | l'arrêt de bus (m) | bus stop | busshållplats | ایستگاه اتوبوس | 2 | 2026-11-27 | 2026-11-29 | 2026-12-02 |
 | le billet de bus | bus ticket | bussbiljett | بلیت اتوبوس | 2 | 2026-11-28 | 2026-11-29 | 2026-12-02 |
 | le serrurier | locksmith | låssmed | قفل‌ساز | 2 | 2026-11-28 | 2026-11-29 | 2026-12-02 |
+| l'immeuble (m) | apartment building | flerbostadshus | ساختمان آپارتمانی | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| le palier | landing (outside the flats on each floor) | trapphusplan | پاگرد، راهروی جلوی واحدها | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| le voisin / la voisine | neighbour | granne | همسایه | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| en face (de) | opposite, across (from) | mittemot | روبه‌روی | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| se présenter | to introduce oneself | presentera sig | خود را معرفی کردن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| frapper (à la porte) | to knock (on the door) | knacka (på dörren) | در زدن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| le colis | parcel, package | paket | بسته (پستی) | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| garder | to keep; to look after | behålla; ta hand om, passa | نگه داشتن؛ مراقبت کردن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| prêter | to lend | låna ut | قرض دادن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
+| sympa | nice, friendly (informal) | trevlig, schysst | خوش‌برخورد، دوست‌داشتنی | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | l'étage (m) | floor (storey) | våning | طبقه | 2 | 2026-11-24 | 2026-11-30 | 2026-12-03 |
 | le meuble | piece of furniture | möbel | مبل، اثاثیه | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
 | l'armoire (f) | wardrobe | garderob, klädskåp | کمد لباس | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
@@ -100,4 +106,8 @@ Keep the table sorted by *Next review* (earliest first).
 | la serrure | lock | lås | قفل | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
 | le double (des clés) | spare key | extranyckel | کلید یدک | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
 | le devis | quote (price estimate) | offert, kostnadsförslag | پیش‌فاکتور، برآورد هزینه | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
+| le canapé | sofa | soffa | کاناپه | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
+| le lit | bed | säng | تخت‌خواب | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
+| le livreur / la livreuse | delivery person | bud, leveransperson | مأمور تحویل، پیک | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
+| ennuyeux / ennuyeuse | boring | tråkig | خسته‌کننده | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
 | la clé | key | nyckel | کلید | 3 | 2026-11-24 | 2026-11-30 | 2026-12-07 |

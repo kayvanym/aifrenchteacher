@@ -5,12 +5,8 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| l'actualité (f) | the news, current events | nyheterna, aktuella händelser | اخبار، رویدادهای روز | 1 | 2026-11-25 | 2026-11-25 | 2026-11-26 |
-| l'électricité (f) | electricity | el | برق | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| le contrat | contract | avtal, kontrakt | قرارداد | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | la box (internet) | internet router | router, modem | مودم اینترنت | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| le technicien / la technicienne | technician | tekniker | تکنسین | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
 | le carton | cardboard box | kartong | کارتن | 2 | 2026-11-24 | 2026-11-25 | 2026-11-28 |
 | le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | la rue | street | gata | خیابان | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
@@ -106,8 +102,22 @@ Keep the table sorted by *Next review* (earliest first).
 | la serrure | lock | lås | قفل | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
 | le double (des clés) | spare key | extranyckel | کلید یدک | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
 | le devis | quote (price estimate) | offert, kostnadsförslag | پیش‌فاکتور، برآورد هزینه | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
+| rendre service (à qn) | to do (someone) a favour, to help | göra (någon) en tjänst | به کسی کمک کردن، لطفی کردن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| aider | to help | hjälpa | کمک کردن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| arroser | to water (plants) | vattna | آب دادن (به گیاه) | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| la plante | plant | växt, krukväxt | گیاه، گلدان | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| nourrir | to feed | mata | غذا دادن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| le chat | cat | katt | گربه | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| le courrier | mail, post (letters) | post (brev) | نامه‌ها، پست | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| absent / absente | away, not at home | borta, inte hemma | غایب، نبودن در خانه | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| remercier | to thank | tacka | تشکر کردن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
+| compter sur (qn) | to count on, rely on (someone) | lita på, räkna med | روی کسی حساب کردن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
 | le canapé | sofa | soffa | کاناپه | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
 | le lit | bed | säng | تخت‌خواب | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
 | le livreur / la livreuse | delivery person | bud, leveransperson | مأمور تحویل، پیک | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
 | ennuyeux / ennuyeuse | boring | tråkig | خسته‌کننده | 2 | 2026-11-25 | 2026-12-01 | 2026-12-04 |
+| l'actualité (f) | the news, current events | nyheterna, aktuella händelser | اخبار، رویدادهای روز | 2 | 2026-11-25 | 2026-12-02 | 2026-12-05 |
+| l'électricité (f) | electricity | el | برق | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
+| le contrat | contract | avtal, kontrakt | قرارداد | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
+| le technicien / la technicienne | technician | tekniker | تکنسین | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
 | la clé | key | nyckel | کلید | 3 | 2026-11-24 | 2026-11-30 | 2026-12-07 |

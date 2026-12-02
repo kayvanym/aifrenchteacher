@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 9,
+  "date": "2026-12-02",
+  "week": 2,
+  "lang": "sv",
+  "theme": {
+    "fr": "Rendre service entre voisins",
+    "tr": "Att hjälpa varandra som grannar"
+  },
+  "words": [
+    {
+      "fr": "rendre service (à qn)",
+      "tr": "göra (någon) en tjänst, hjälpa till",
+      "example": "Hélène aime rendre service à ses voisins.",
+      "example_tr": "Hélène gillar att hjälpa sina grannar."
+    },
+    {
+      "fr": "aider",
+      "tr": "hjälpa",
+      "example": "Vous pouvez m'aider à porter ce carton ?",
+      "example_tr": "Kan ni hjälpa mig att bära den här kartongen?"
+    },
+    {
+      "fr": "arroser",
+      "tr": "vattna",
+      "example": "J'arrose les plantes tous les deux jours.",
+      "example_tr": "Jag vattnar växterna varannan dag."
+    },
+    {
+      "fr": "la plante",
+      "tr": "växt, krukväxt",
+      "example": "Les plantes du balcon ont besoin de soleil.",
+      "example_tr": "Växterna på balkongen behöver sol."
+    },
+    {
+      "fr": "nourrir",
+      "tr": "mata, ge mat",
+      "example": "Qui va nourrir le chat pendant les vacances ?",
+      "example_tr": "Vem ska mata katten under semestern?"
+    },
+    {
+      "fr": "le chat",
+      "tr": "katt",
+      "example": "Le chat de ma voisine dort sur le palier.",
+      "example_tr": "Min grannes katt sover i trapphuset."
+    },
+    {
+      "fr": "le courrier",
+      "tr": "posten (brev man får)",
+      "example": "Je prends le courrier dans la boîte aux lettres.",
+      "example_tr": "Jag tar posten ur brevlådan."
+    },
+    {
+      "fr": "absent / absente",
+      "tr": "borta, inte hemma",
+      "example": "Je suis absent du 19 au 28 décembre.",
+      "example_tr": "Jag är borta från den 19 till den 28 december."
+    },
+    {
+      "fr": "remercier",
+      "tr": "tacka",
+      "example": "Je vous remercie pour votre aide.",
+      "example_tr": "Tack för er hjälp."
+    },
+    {
+      "fr": "compter sur (qn)",
+      "tr": "lita på, räkna med (någon)",
+      "example": "Vous pouvez compter sur moi !",
+      "example_tr": "Ni kan lita på mig!"
+    },
+    {
+      "fr": "l'actualité (f)",
+      "tr": "nyheterna, aktuella händelser",
+      "example": "Le soir, je regarde l'actualité de la Côte d'Azur.",
+      "example_tr": "På kvällen tittar jag på nyheterna från Côte d'Azur.",
+      "review": true
+    },
+    {
+      "fr": "l'électricité (f)",
+      "tr": "el, elektricitet",
+      "example": "Il n'y a pas d'électricité dans la cave.",
+      "example_tr": "Det finns ingen el i källaren.",
+      "review": true
+    },
+    {
+      "fr": "le technicien / la technicienne",
+      "tr": "tekniker",
+      "example": "Le technicien vient le 22 décembre pour le compteur.",
+      "example_tr": "Teknikern kommer den 22 december för mätaren.",
+      "review": true
+    },
+    {
+      "fr": "le contrat",
+      "tr": "avtal, kontrakt",
+      "example": "J'ai signé le contrat d'électricité hier.",
+      "example_tr": "Jag skrev under elavtalet i går.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Les pronoms COD : me, te, nous, vous",
+    "intro": "I går lärde du dig le, la, les (honom, henne, den, dem). I dag kommer resten: me (mig), te (dig), nous (oss) och vous (er / Ni). De ersätter ett direkt objekt och står också FÖRE verbet.",
+    "rules": [
+      "me = mig, te = dig, nous = oss, vous = er eller artigt ”Ni”: Tu m'aides ? — Oui, je t'aide.",
+      "me och te blir m' och t' före vokal eller stumt h: Elle m'appelle. Je t'attends.",
+      "Pronomenet står före det böjda verbet: Ma voisine nous invite. Je vous remercie.",
+      "Nekande: ne + pronomen + verb + pas: Le chat ne me connaît pas.",
+      "Verb + infinitiv (pouvoir, vouloir, aller): pronomenet står före infinitiven: Vous pouvez m'aider ? Je vais vous appeler."
+    ],
+    "table": {
+      "caption": "Alla direkta objektspronomen",
+      "headers": [
+        "Subjekt",
+        "Objekt (COD)",
+        "Exempel"
+      ],
+      "rows": [
+        [
+          "je",
+          "me / m'",
+          "Hélène me remercie. — Elle m'aide."
+        ],
+        [
+          "tu",
+          "te / t'",
+          "Je te remercie. — Je t'attends."
+        ],
+        [
+          "il / elle",
+          "le / la / l'",
+          "Je le connais. — Je l'invite."
+        ],
+        [
+          "nous",
+          "nous",
+          "Le syndic nous informe."
+        ],
+        [
+          "vous",
+          "vous",
+          "Je vous remercie."
+        ],
+        [
+          "ils / elles",
+          "les",
+          "Je les aide."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Vous pouvez m'aider, s'il vous plaît ?",
+        "tr": "Kan ni hjälpa mig, tack?",
+        "note": "pouvoir + m' + infinitiv; me → m' före vokal (aider)"
+      },
+      {
+        "fr": "Je vous remercie pour votre aide.",
+        "tr": "Tack för er hjälp.",
+        "note": "vous står före verbet remercier"
+      },
+      {
+        "fr": "Hélène nous invite à dîner samedi.",
+        "tr": "Hélène bjuder oss på middag på lördag.",
+        "note": "nous = oss, före verbet"
+      },
+      {
+        "fr": "Je t'appelle ce soir.",
+        "tr": "Jag ringer dig i kväll.",
+        "note": "te → t' före vokal (appelle)"
+      },
+      {
+        "fr": "Le chat ne me connaît pas encore.",
+        "tr": "Katten känner inte mig än.",
+        "note": "ne … pas runt me + verb"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Vous pouvez aider moi ?",
+      "right": "Vous pouvez m'aider ?",
+      "why": "« moi » kan inte stå efter verbet som objekt. Använd « me / m' » och ställ det före infinitiven."
+    }
+  },
+  "reading": {
+    "title": "Avant les vacances de Noël",
+    "lines": [
+      {
+        "fr": "Du 19 au 28 décembre, Kayvan part en Suède pour Noël.",
+        "tr": "Från den 19 till den 28 december åker Kayvan till Sverige över julen."
+      },
+      {
+        "fr": "Il frappe à la porte d'Hélène et demande : « Vous pouvez m'aider pendant mes vacances ? »",
+        "tr": "Han knackar på hos Hélène och frågar: ”Kan ni hjälpa mig medan jag är bortrest?”"
+      },
+      {
+        "fr": "Hélène aime rendre service : elle va arroser les plantes de Kayvan.",
+        "tr": "Hélène gillar att hjälpa till: hon ska vattna Kayvans växter."
+      },
+      {
+        "fr": "Le courrier ? Elle va le garder chez elle jusqu'au 28 décembre.",
+        "tr": "Posten? Den ska hon ha hemma hos sig till den 28 december."
+      },
+      {
+        "fr": "Kayvan la remercie : « Je sais que je peux compter sur vous ! »",
+        "tr": "Kayvan tackar henne: ”Jag vet att jag kan lita på er!”"
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Coupure d'électricité",
+    "kind": "Une note dans le hall",
+    "text": [
+      "Avis aux résidents de la résidence Les Mimosas.",
+      "Le jeudi 10 décembre, un technicien va contrôler l'électricité de l'immeuble.",
+      "Il y aura une coupure d'électricité de neuf heures à midi.",
+      "Pendant la coupure, l'ascenseur et l'interphone ne vont pas fonctionner.",
+      "Le technicien doit aussi entrer dans les caves : merci de ne pas fermer à clé la porte des caves.",
+      "Si vous travaillez à la maison, pensez à charger votre ordinateur et votre portable avant neuf heures.",
+      "Nous vous remercions de votre compréhension.",
+      "Pour toute question, vous pouvez nous contacter par courriel. — Le syndic, Azur Gestion"
+    ],
+    "text_tr": "Meddelande till de boende i bostadsområdet Les Mimosas. Torsdagen den 10 december ska en tekniker kontrollera elen i huset. Det blir ett elavbrott från klockan nio till klockan tolv. Under avbrottet fungerar inte hissen och porttelefonen. Teknikern måste också komma in i källarförråden: lås alltså inte dörren till källaren. Om ni arbetar hemma, kom ihåg att ladda datorn och mobilen före klockan nio. Vi tackar för er förståelse. Om ni har frågor kan ni kontakta oss via mejl. — Förvaltaren, Azur Gestion",
+    "questions": [
+      {
+        "q": "Quand est la coupure d'électricité ?",
+        "options": [
+          "Le jeudi 10 décembre, l'après-midi",
+          "Le jeudi 10 décembre, le matin",
+          "Le mardi 10 décembre, le soir"
+        ],
+        "answer": 1,
+        "explain": "Mening 2 och 3: « Le jeudi 10 décembre … de neuf heures à midi » – alltså på förmiddagen."
+      },
+      {
+        "q": "Qu'est-ce qui ne va pas fonctionner ?",
+        "options": [
+          "Les portes des caves",
+          "Le parking",
+          "L'ascenseur et l'interphone"
+        ],
+        "answer": 2,
+        "explain": "Mening 4: « l'ascenseur et l'interphone ne vont pas fonctionner »."
+      },
+      {
+        "q": "Qu'est-ce que le syndic demande pour les caves ?",
+        "options": [
+          "Ne pas fermer à clé la porte des caves",
+          "Nettoyer les caves",
+          "Donner la clé de la cave à la gardienne"
+        ],
+        "answer": 0,
+        "explain": "Mening 5: « merci de ne pas fermer à clé la porte des caves » – teknikern måste komma in."
+      },
+      {
+        "q": "Qu'est-ce qu'on fait avant neuf heures si on travaille à la maison ?",
+        "options": [
+          "On appelle le technicien",
+          "On charge son ordinateur et son portable",
+          "On descend au rez-de-chaussée"
+        ],
+        "answer": 1,
+        "explain": "Mening 6: « pensez à charger votre ordinateur et votre portable avant neuf heures »."
+      },
+      {
+        "q": "Comment est-ce qu'on peut contacter le syndic ?",
+        "options": [
+          "Par téléphone",
+          "Chez la gardienne",
+          "Par courriel"
+        ],
+        "answer": 2,
+        "explain": "Sista meningen: « vous pouvez nous contacter par courriel » (= via mejl). Lägg märke till « nous » = oss, före verbet."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Nice et Cannes : un exercice d'alerte tsunami",
+      "title_tr": "Nice och Cannes: en övning med tsunamilarm",
+      "place": "Nice, Cannes",
+      "date": "2026-11-30",
+      "lines": [
+        {
+          "fr": "La préfecture des Alpes-Maritimes a prévu un exercice d'alerte tsunami à Nice et à Cannes, le lundi 30 novembre, de 14 heures à 16 heures.",
+          "tr": "Prefekturen i Alpes-Maritimes planerade en övning med tsunamilarm i Nice och Cannes måndagen den 30 november, mellan klockan 14 och 16."
+        },
+        {
+          "fr": "Dans les zones de l'exercice, les sirènes sonnent et les téléphones reçoivent un message « FR-Alert ».",
+          "tr": "I övningsområdena tjuter sirenerna och mobiltelefonerna får ett meddelande från ”FR-Alert”."
+        },
+        {
+          "fr": "Le message dit que c'est un exercice. Il est en français et en anglais.",
+          "tr": "Meddelandet säger att det är en övning. Det är på franska och engelska."
+        },
+        {
+          "fr": "Pendant un exercice, il ne faut pas appeler les numéros d'urgence comme le 112.",
+          "tr": "Under en övning ska man inte ringa larmnummer som 112."
+        }
+      ],
+      "source": {
+        "name": "TBM06",
+        "url": "https://www.tbm06.fr/exercice-tsunami-nice-cannes-30-novembre-2026/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Un petit service",
+    "situation": "Kayvan ska åka till Sverige över julen. På kvällen knackar han på hos sin granne Hélène.",
+    "lines": [
+      {
+        "speaker": "Kayvan",
+        "fr": "Bonsoir Hélène ! Je peux vous demander un petit service ?",
+        "tr": "God kväll, Hélène! Får jag be er om en liten tjänst?"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Bien sûr, Kayvan. Qu'est-ce que je peux faire pour vous ?",
+        "tr": "Självklart, Kayvan. Vad kan jag göra för er?"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Je pars en Suède pour Noël, du 19 au 28 décembre. Vous pouvez arroser mes plantes ?",
+        "tr": "Jag åker till Sverige över julen, från den 19 till den 28 december. Kan ni vattna mina växter?"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Oui, pas de problème. Et le courrier ? Je le garde chez moi ?",
+        "tr": "Ja, inga problem. Och posten? Ska jag ha den hemma hos mig?"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Oui, merci. Ah, et un technicien doit venir le 22 décembre pour le compteur d'électricité.",
+        "tr": "Ja, tack. Just det, och en tekniker ska komma den 22 december för elmätaren."
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "D'accord, je l'attends et j'ouvre la porte. Vous me donnez les clés ?",
+        "tr": "Okej, jag väntar på honom och öppnar dörren. Ger ni mig nycklarna?"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Oui, voilà les clés. Je vous remercie beaucoup, vous êtes très gentille !",
+        "tr": "Ja, här är nycklarna. Tack så mycket, ni är väldigt snäll!"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Mais de rien ! Entre voisins, on s'aide. Vous m'appelez si vous avez un problème ?",
+        "tr": "Ingen orsak! Grannar hjälper varandra. Ringer ni mig om ni har något problem?"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Promis. Et quand je rentre, je vous invite à dîner !",
+        "tr": "Jag lovar. Och när jag kommer hem bjuder jag er på middag!"
+      },
+      {
+        "speaker": "Hélène",
+        "fr": "Avec plaisir ! Bon voyage et joyeux Noël !",
+        "tr": "Gärna! Trevlig resa och god jul!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 1,
+      "fr": "le premier janvier",
+      "hint": "lö prömjé schanvjé — 1 januari; bara den 1:a säger man « premier »"
+    },
+    {
+      "n": 2,
+      "fr": "le deux décembre",
+      "hint": "lö dö desambr — i dag (vanliga tal för alla andra dagar)"
+    },
+    {
+      "n": 10,
+      "fr": "le dix décembre",
+      "hint": "lö di desambr — x:et hörs inte före konsonant"
+    },
+    {
+      "n": 11,
+      "fr": "le onze novembre",
+      "hint": "lö ånz nåvambr — OBS: « le onze », inte « l'onze »"
+    },
+    {
+      "n": 14,
+      "fr": "le quatorze juillet",
+      "hint": "lö katårz schyijé — Frankrikes nationaldag"
+    },
+    {
+      "n": 19,
+      "fr": "le dix-neuf décembre",
+      "hint": "lö diz-nöf desambr"
+    },
+    {
+      "n": 20,
+      "fr": "le vingt décembre",
+      "hint": "lö ven desambr — t:et hörs inte"
+    },
+    {
+      "n": 21,
+      "fr": "le vingt et un mars",
+      "hint": "lö vent-é-öŋ mars — « et un » vid 21, 31"
+    },
+    {
+      "n": 24,
+      "fr": "le vingt-quatre décembre",
+      "hint": "lö vent-katr desambr — julafton"
+    },
+    {
+      "n": 28,
+      "fr": "le vingt-huit décembre",
+      "hint": "lö vent-yit desambr — t:et hörs här"
+    },
+    {
+      "n": 31,
+      "fr": "le trente et un décembre",
+      "hint": "lö trant-é-öŋ desambr — nyårsafton"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad betyder « arroser » ?",
+      "options": [
+        "mata",
+        "vattna",
+        "städa",
+        "tacka"
+      ],
+      "answer": 1,
+      "explain": "« Arroser » = vattna (växter). Mata = « nourrir », tacka = « remercier »."
+    },
+    {
+      "type": "vocab",
+      "q": "Fyll i meningen:",
+      "fr": "Pendant mes vacances, ma voisine va ___ le chat.",
+      "options": [
+        "arroser",
+        "remercier",
+        "nourrir",
+        "frapper"
+      ],
+      "answer": 2,
+      "explain": "Man matar en katt: « nourrir le chat ». Växter vattnar man: « arroser les plantes »."
+    },
+    {
+      "type": "vocab",
+      "q": "« Le courrier » är…",
+      "options": [
+        "kuriren",
+        "kusinen",
+        "posten (breven man får)",
+        "kortet"
+      ],
+      "answer": 2,
+      "explain": "« Le courrier » = posten, breven i brevlådan. Ett bud heter « le livreur »."
+    },
+    {
+      "type": "vocab",
+      "q": "Fyll i meningen (repetition):",
+      "fr": "Le technicien vient pour le compteur d'___.",
+      "options": [
+        "actualité",
+        "électricité",
+        "appartement"
+      ],
+      "answer": 1,
+      "explain": "« Le compteur d'électricité » = elmätaren. « L'actualité » = nyheterna."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt pronomen (= Kan ni hjälpa mig?):",
+      "fr": "Hélène, vous pouvez ___ aider ?",
+      "options": [
+        "me",
+        "moi",
+        "m'",
+        "je"
+      ],
+      "answer": 2,
+      "explain": "Mig = me, men före vokal blir det m' : m'aider. « Moi » kan inte vara objekt efter verbet."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt pronomen (= Mina grannar känner mig väl):",
+      "fr": "Mes voisins ___ connaissent bien.",
+      "options": [
+        "moi",
+        "me",
+        "m'",
+        "je"
+      ],
+      "answer": 1,
+      "explain": "Mig = me, före verbet. « connaissent » börjar med konsonant, så me behåller sitt e (jämför: ils m'aident)."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt pronomen (= Kayvan, jag väntar på dig framför huset):",
+      "fr": "Kayvan, je ___ attends devant l'immeuble.",
+      "options": [
+        "te",
+        "t'",
+        "toi",
+        "tu"
+      ],
+      "answer": 1,
+      "explain": "Dig = te, men före vokal blir det t' : je t'attends."
+    },
+    {
+      "type": "grammar",
+      "q": "Hur säger man ”Jag tackar er”?",
+      "options": [
+        "Je remercie vous.",
+        "Je remercie à vous.",
+        "Je vous remercie.",
+        "Vous je remercie."
+      ],
+      "answer": 2,
+      "explain": "Objektspronomenet står FÖRE verbet: je vous remercie. « Remercier » tar direkt objekt (inget « à »)."
+    },
+    {
+      "type": "grammar",
+      "q": "Hur säger man ”Katten känner inte mig”?",
+      "options": [
+        "Le chat ne connaît pas me.",
+        "Le chat me ne connaît pas.",
+        "Le chat ne me connaît pas.",
+        "Le chat ne connaît me pas."
+      ],
+      "answer": 2,
+      "explain": "Nekande: ne + pronomen + verb + pas → ne me connaît pas."
+    },
+    {
+      "type": "grammar",
+      "q": "Hur säger man ”Kan du ringa oss i kväll?”",
+      "options": [
+        "Tu nous peux appeler ce soir ?",
+        "Tu peux nous appeler ce soir ?",
+        "Tu peux appeler nous ce soir ?"
+      ],
+      "answer": 1,
+      "explain": "Med pouvoir + infinitiv står pronomenet före infinitiven: tu peux nous appeler."
+    },
+    {
+      "type": "grammar",
+      "q": "Repetition – välj rätt pronomen:",
+      "fr": "Le courrier ? Hélène va ___ garder chez elle.",
+      "options": [
+        "la",
+        "les",
+        "le",
+        "lui"
+      ],
+      "answer": 2,
+      "explain": "« Le courrier » är maskulinum singular → le. Pronomenet står före infinitiven: va le garder."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt form (Kayvan bor fortfarande i Borås):",
+      "fr": "J'___ à Borås depuis cinq ans.",
+      "options": [
+        "ai habité",
+        "habite",
+        "habitais"
+      ],
+      "answer": 1,
+      "explain": "Något som fortfarande är sant + depuis → presens: j'habite ici depuis cinq ans. (Ett av dina vanliga fel!)"
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: Vad ska Hélène göra med posten?",
+      "options": [
+        "Skicka den till Sverige",
+        "Ha den hemma hos sig",
+        "Lägga den i källaren"
+      ],
+      "answer": 1,
+      "explain": "Rad 4: « Elle va le garder chez elle » – le = le courrier."
+    },
+    {
+      "type": "conversation",
+      "q": "Dialogen: När kommer teknikern?",
+      "options": [
+        "den 22 december",
+        "den 12 december",
+        "den 28 december"
+      ],
+      "answer": 0,
+      "explain": "Kayvan: « un technicien doit venir le 22 décembre »."
+    },
+    {
+      "type": "conversation",
+      "q": "Dialogen: Vad ger Kayvan till Hélène?",
+      "options": [
+        "sin katt",
+        "sina nycklar",
+        "ett brev"
+      ],
+      "answer": 1,
+      "explain": "Hélène: « Vous me donnez les clés ? » – Kayvan: « Oui, voilà les clés. »"
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna och välj datumet du hör.",
+      "fr": "le vingt-quatre décembre",
+      "listen": true,
+      "options": [
+        "4/12",
+        "24/12",
+        "20/12",
+        "14/12"
+      ],
+      "answer": 1,
+      "explain": "vingt-quatre = 24 → den 24 december (julafton)."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur säger man ”1 januari”?",
+      "options": [
+        "le un janvier",
+        "le premier janvier",
+        "le première janvier"
+      ],
+      "answer": 1,
+      "explain": "Bara den första dagen i månaden säger man med ordningstal: le premier (maskulinum, eftersom « le jour »). Alla andra: le deux, le trois…"
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna och välj datumet du hör.",
+      "fr": "le trente et un décembre",
+      "listen": true,
+      "options": [
+        "30/12",
+        "21/12",
+        "31/12",
+        "13/12"
+      ],
+      "answer": 2,
+      "explain": "trente et un = 31 → den 31 december (nyårsafton)."
+    },
+    {
+      "type": "reading",
+      "q": "Nyheten: Vad var planerat i Nice och Cannes den 30 november?",
+      "options": [
+        "En riktig tsunami",
+        "En övning med tsunamilarm",
+        "En julparad"
+      ],
+      "answer": 1,
+      "explain": "Nyheten: « un exercice d'alerte tsunami » – en övning. Meddelandet säger att det är en övning."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

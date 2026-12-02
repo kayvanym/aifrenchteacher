@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 9 — 2026-12-02 — Rendre service entre voisins (Helping each other as neighbours)
+- **Type:** daily page
+- **Week / curriculum:** Week 2 — direct object pronouns step 2: *me, te, nous, vous* (+ m'/t', negation, pouvoir/aller + infinitive; review of le/la/les) — numbers: dates (le premier janvier, le vingt-quatre décembre…)
+- **New words (10):** rendre service, aider, arroser, la plante, nourrir, le chat, le courrier, absent(e), remercier, compter sur
+- **Reviewed (4):** l'actualité, l'électricité, le technicien / la technicienne, le contrat
+- **Page:** days/2026-12-02.html (19 quiz questions, help language: Swedish; comprehension: « Une note dans le hall » — power cut notice from the syndic; 1 news item: tsunami alert exercise in Nice and Cannes, 30 Nov)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). Day 6, 7 and 8 results not received yet. Quiz also practises a recurring mistake: depuis + present for a situation that is still true (Q12).
+- **Notes / next time:** Day 10: COD pronouns in the passé composé (je l'ai vu, agreement: je l'ai vue) or a copropriété letter; more dates. Many box-1 words are still overdue (Day-3/4/5 words, voice-lesson words) — keep reviewing the oldest.
+
 ## Day 8 — 2026-12-01 — Faire connaissance avec les voisins (Getting to know the neighbours)
 - **Type:** daily page
 - **Week / curriculum:** Week 2 — direct object pronouns *le, la, l', les* (step 1: present tense, position before the verb, negation, aller + infinitive) — numbers: ordinals (étage) + « le premier décembre »

@@ -9,7 +9,7 @@ e.g. "too easy", "reading text was too long", "please more words about the apart
 
 The teacher processes everything below the last `--- processed ---` line.
 
-Imported issues: #1, #2, #3, #4, #5, #6, #7
+Imported issues: #1, #2, #3, #4, #5, #6, #7, #8
 
 --- processed ---
 
@@ -88,5 +88,10 @@ Mistakes:
 - je voudrais se promener à bord de la mer -> j'aime me promener au bord de la mer
 - qu'est-ce que vous dire -> qu'est-ce que veut dire
 Used well: où est l'arrêt de bus, il ouvre à huit heures et demie, je voudrais acheter un billet de bus, asseyez-vous s'il vous plaît, bientôt je vais habiter en France, j'apprends le français parce que je déménage à Antibes, il fait froid à Borås mais il fait chaud à Antibes
+
+--- processed ---
+
+### Feedback: Day 6 (2026-11-29) — issue #8
+2026-11-29 — Day 6 (Clés perdues !): daily quiz 17/19; missed questions: Q11 grammar, Q14 reading; reading comprehension 4/5 (missed Q5); word drill 0/0 (not finished); missed words: none; numbers 10/10; missed numbers: none.
 
 --- processed ---

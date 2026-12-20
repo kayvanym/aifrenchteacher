@@ -14,7 +14,7 @@ When a mistake has not appeared for 3 weeks, move it to "Fixed".
 | *à la main mobile* | **sur mon portable** | mobile phone = le portable; "on my phone" = sur mon portable | 1 | 2026-11-25 | 2026-11-25 |
 | *comment marche de l'IA* | comment marche **l'IA** | No partitive (de) before the subject of a verb | 1 | 2026-11-25 | 2026-11-25 |
 | *des réunions inouïes* (for "boring") | des réunions **ennuyeuses** | ennuyeux/ennuyeuse = boring; inouï = unheard-of | 1 | 2026-11-25 | 2026-11-25 |
-| Reflexive verbs in the passé composé: *elles se sont installé* (Day 4 Q8); *je m'ai couché* (Day 5 Q10) | elles se sont **installées**, je **me suis** couché | Reflexive → always être → participle agrees with subject (+e, +s, +es) | 2 | 2026-11-27 | 2026-11-28 |
+| Reflexive verbs in the passé composé: *elles se sont installé* (Day 4 Q8); *je m'ai couché* (Day 5 Q10); *je me suis réveillé* missed (Day 6 Q11) | elles se sont **installées**, je **me suis** couché | Reflexive → always être → participle agrees with subject (+e, +s, +es) | 3 | 2026-11-27 | 2026-11-29 |
 | Negation with reflexive verbs in the passé composé (Day 4 Q9) | je **ne me suis pas** perdu | ne + pronoun + être + pas + participle | 1 | 2026-11-27 | 2026-11-27 |
 | Reflexive pronoun missing: *je ne sens pas bien* | je ne **me** sens pas bien | se sentir is reflexive: je me sens | 1 | 2026-11-27 | 2026-11-27 |
 | *j'ai mal la tête* | j'ai mal **à** la tête | avoir mal à + body part (à la tête, au dos, aux dents) | 1 | 2026-11-27 | 2026-11-27 |

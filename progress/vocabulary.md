@@ -5,9 +5,6 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| la box (internet) | internet router | router, modem | مودم اینترنت | 1 | 2026-11-26 | 2026-11-26 | 2026-11-27 |
-| le carton | cardboard box | kartong | کارتن | 2 | 2026-11-24 | 2026-11-25 | 2026-11-28 |
 | le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | la rue | street | gata | خیابان | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | au coin de | at the corner of | i hörnet av | سرِ نبشِ | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
@@ -19,7 +16,6 @@ Keep the table sorted by *Next review* (earliest first).
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | enchanté(e) | pleased to meet you | trevligt att träffas | از آشنایی‌تان خوشوقتم | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | depuis longtemps | for a long time | sedan länge | از مدت‌ها پیش | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| la boîte aux lettres | mailbox | brevlåda | صندوق پست | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
@@ -121,3 +117,17 @@ Keep the table sorted by *Next review* (earliest first).
 | le contrat | contract | avtal, kontrakt | قرارداد | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
 | le technicien / la technicienne | technician | tekniker | تکنسین | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
 | la clé | key | nyckel | کلید | 3 | 2026-11-24 | 2026-11-30 | 2026-12-07 |
+| les parties communes (f) | common areas (hall, stairs, courtyard…) | gemensamma utrymmen | مشاعات ساختمان (راهرو، پله، حیاط…) | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| le hall (d'entrée) | entrance hall, lobby | entréhall, entré | لابی، سرسرای ورودی | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| l'escalier (m) | stairs, staircase | trappa, trapphus | پله‌ها، راه‌پله | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| le local à vélos | bike room | cykelrum | اتاق دوچرخه | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| le vélo | bike, bicycle | cykel | دوچرخه | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| la poussette | pushchair, stroller | barnvagn, sittvagn | کالسکهٔ بچه | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| ranger | to put away, tidy up | ställa undan, plocka i ordning | جمع‌وجور کردن، سر جایش گذاشتن | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| laisser | to leave (something somewhere) | lämna, låta stå kvar | گذاشتن، جا گذاشتن | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| interdit / interdite | forbidden, not allowed | förbjuden | ممنوع | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| le règlement (de copropriété) | building rules, co-ownership regulations | ordningsregler, föreningens regler | آیین‌نامهٔ ساختمان | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
+| la box (internet) | internet router | router, modem | مودم اینترنت | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
+| le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
+| la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |

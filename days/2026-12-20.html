@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 10,
+  "date": "2026-12-20",
+  "week": 2,
+  "lang": "sv",
+  "theme": {
+    "fr": "Les parties communes",
+    "tr": "De gemensamma utrymmena i huset"
+  },
+  "words": [
+    {
+      "fr": "les parties communes (f)",
+      "tr": "de gemensamma utrymmena (trapphus, entré, gård…)",
+      "example": "Les parties communes sont nettoyées le lundi.",
+      "example_tr": "De gemensamma utrymmena städas på måndagar."
+    },
+    {
+      "fr": "le hall (d'entrée)",
+      "tr": "entréhall, entré",
+      "example": "Les boîtes aux lettres sont dans le hall.",
+      "example_tr": "Brevlådorna finns i entréhallen."
+    },
+    {
+      "fr": "l'escalier (m)",
+      "tr": "trappa, trapphus",
+      "example": "Je prends l'escalier, l'ascenseur est en panne.",
+      "example_tr": "Jag tar trappan, hissen är trasig."
+    },
+    {
+      "fr": "le local à vélos",
+      "tr": "cykelrum",
+      "example": "Le local à vélos est à côté des caves.",
+      "example_tr": "Cykelrummet ligger bredvid källarförråden."
+    },
+    {
+      "fr": "le vélo",
+      "tr": "cykel",
+      "example": "Je vais au marché à vélo.",
+      "example_tr": "Jag cyklar till marknaden."
+    },
+    {
+      "fr": "la poussette",
+      "tr": "barnvagn, sittvagn",
+      "example": "La voisine du troisième a une poussette bleue.",
+      "example_tr": "Grannen på tredje våningen har en blå barnvagn."
+    },
+    {
+      "fr": "ranger",
+      "tr": "ställa undan, plocka i ordning",
+      "example": "J'ai rangé mon vélo dans le local.",
+      "example_tr": "Jag ställde in min cykel i cykelrummet."
+    },
+    {
+      "fr": "laisser",
+      "tr": "lämna, låta (något) stå kvar",
+      "example": "Ne laissez pas vos chaussures sur le palier, s'il vous plaît.",
+      "example_tr": "Lämna inte era skor i trapphuset, tack."
+    },
+    {
+      "fr": "interdit / interdite",
+      "tr": "förbjuden",
+      "example": "Il est interdit de fumer dans l'escalier.",
+      "example_tr": "Det är förbjudet att röka i trapphuset."
+    },
+    {
+      "fr": "le règlement (de copropriété)",
+      "tr": "ordningsregler, föreningens regler",
+      "example": "Le règlement est affiché dans le hall.",
+      "example_tr": "Ordningsreglerna sitter uppsatta i entrén."
+    },
+    {
+      "fr": "le carton",
+      "tr": "kartong, flyttkartong",
+      "review": true,
+      "example": "Il y a trois cartons près de l'escalier.",
+      "example_tr": "Det står tre kartonger vid trappan."
+    },
+    {
+      "fr": "la box (internet)",
+      "tr": "router, internetbox",
+      "review": true,
+      "example": "La nouvelle box est arrivée ce matin.",
+      "example_tr": "Den nya routern kom i morse."
+    },
+    {
+      "fr": "le fournisseur",
+      "tr": "leverantör (t.ex. av internet eller el)",
+      "review": true,
+      "example": "J'ai appelé mon fournisseur internet.",
+      "example_tr": "Jag ringde min internetleverantör."
+    },
+    {
+      "fr": "la boîte aux lettres",
+      "tr": "brevlåda",
+      "review": true,
+      "example": "J'ai mis un mot dans la boîte aux lettres du gardien.",
+      "example_tr": "Jag lade en lapp i fastighetsskötarens brevlåda."
+    }
+  ],
+  "grammar": {
+    "title": "Les pronoms COD au passé composé : je l'ai vu, je l'ai vue",
+    "intro": "I passé composé står objektspronomenet (le, la, l', les, me, te, nous, vous) före hjälpverbet avoir. Particip böjs då efter pronomenet: det får -e (femininum) eller -s (plural).",
+    "rules": [
+      "Pronomenet står före « avoir » : J'ai rangé le vélo. → Je l'ai rangé.",
+      "« le » och « la » blir « l' » framför avoir : je l'ai vu, tu l'as pris, elle l'a trouvé.",
+      "Particip böjs efter pronomenet : la poussette → je l'ai rangée ; les cartons → je les ai rangés ; les boîtes → je les ai rangées.",
+      "Ibland hörs böjningen : le carton → je l'ai mis ; la box → je l'ai mise (s:et hörs). Samma sak med pris/prise, fait/faite, ouvert/ouverte.",
+      "Negation : ne + pronomen + avoir + pas + particip : Je ne l'ai pas vu. Je ne les ai pas mis là."
+    ],
+    "table": {
+      "caption": "ranger och mettre med objektspronomen",
+      "headers": [
+        "Objekt",
+        "ranger",
+        "mettre"
+      ],
+      "rows": [
+        [
+          "le vélo (m)",
+          "je l'ai rangé",
+          "je l'ai mis"
+        ],
+        [
+          "la poussette (f)",
+          "je l'ai rangée",
+          "je l'ai mise"
+        ],
+        [
+          "les cartons (m pl)",
+          "je les ai rangés",
+          "je les ai mis"
+        ],
+        [
+          "les boîtes (f pl)",
+          "je les ai rangées",
+          "je les ai mises"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Le colis ? La gardienne l'a gardé.",
+        "tr": "Paketet? Fastighetsskötaren har tagit hand om det.",
+        "note": "le colis (m) → l'a gardé"
+      },
+      {
+        "fr": "La poussette ? Je l'ai laissée dans le hall.",
+        "tr": "Barnvagnen? Jag lämnade den i entrén.",
+        "note": "la poussette (f) → laissée"
+      },
+      {
+        "fr": "Les cartons ? Nous les avons descendus à la cave.",
+        "tr": "Kartongerna? Vi bar ner dem till källaren.",
+        "note": "descendre + objekt → avoir ; les cartons (m pl) → descendus"
+      },
+      {
+        "fr": "Ta clé ? Non, je ne l'ai pas vue.",
+        "tr": "Din nyckel? Nej, jag har inte sett den.",
+        "note": "negation runt « l'ai » ; la clé (f) → vue"
+      },
+      {
+        "fr": "Madame Rossi ? Je l'ai remerciée hier.",
+        "tr": "Madame Rossi? Jag tackade henne i går.",
+        "note": "l' = Madame Rossi (f) → remerciée"
+      }
+    ],
+    "watch_out": {
+      "wrong": "La box ? J'ai la mise dans le salon.",
+      "right": "La box ? Je l'ai mise dans le salon.",
+      "why": "Pronomenet står alltid före hjälpverbet avoir, aldrig efter. Och la box (f) → mise."
+    }
+  },
+  "reading": {
+    "title": "Un carton dans le hall",
+    "lines": [
+      {
+        "fr": "Hier, mon fournisseur internet m'a livré une nouvelle box dans un grand carton.",
+        "tr": "I går levererade min internetleverantör en ny router i en stor kartong."
+      },
+      {
+        "fr": "Je l'ai ouvert dans le hall et j'ai laissé le carton près de l'escalier.",
+        "tr": "Jag öppnade den i entrén och lät kartongen stå kvar vid trappan."
+      },
+      {
+        "fr": "Ce matin, la gardienne l'a vu et elle m'a appelé.",
+        "tr": "I morse såg fastighetsskötaren den och ringde mig."
+      },
+      {
+        "fr": "« Il est interdit de laisser des cartons dans les parties communes ! »",
+        "tr": "”Det är förbjudet att lämna kartonger i de gemensamma utrymmena!”"
+      },
+      {
+        "fr": "Je l'ai remerciée, j'ai pris le carton et je l'ai rangé dans ma cave.",
+        "tr": "Jag tackade henne, tog kartongen och ställde in den i mitt källarförråd."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Le règlement de la résidence Les Mimosas",
+    "kind": "Un extrait du règlement",
+    "text": [
+      "Résidence Les Mimosas : quelques règles pour bien vivre ensemble.",
+      "On range les vélos dans le local à vélos, à côté des caves.",
+      "Les poussettes peuvent rester dans le hall, mais pas devant l'ascenseur.",
+      "Il est interdit de laisser des cartons ou des meubles dans les parties communes.",
+      "Les poubelles sont dans la cour : on les sort le mardi soir et le vendredi soir.",
+      "Merci de ne pas faire de bruit après vingt-deux heures.",
+      "Le gardien est là du lundi au vendredi, de huit heures à midi.",
+      "Pour une question, écrivez au syndic ou mettez un mot dans la boîte aux lettres du gardien."
+    ],
+    "text_tr": "Bostadsområdet Les Mimosas: några regler för att leva bra tillsammans. Cyklar ställs i cykelrummet, bredvid källarförråden. Barnvagnar får stå i entrén, men inte framför hissen. Det är förbjudet att lämna kartonger eller möbler i de gemensamma utrymmena. Soptunnorna står på gården: man ställer ut dem på tisdagskvällen och fredagskvällen. Var snälla och väsnas inte efter klockan tjugotvå. Fastighetsskötaren är på plats måndag till fredag, från klockan åtta till tolv. Har du en fråga, skriv till förvaltaren eller lägg en lapp i fastighetsskötarens brevlåda.",
+    "questions": [
+      {
+        "q": "Où est-ce qu'on range les vélos ?",
+        "options": [
+          "Dans le hall",
+          "Dans le local à vélos",
+          "Dans la cour",
+          "Devant l'ascenseur"
+        ],
+        "answer": 1,
+        "explain": "Mening 2: « On range les vélos dans le local à vélos, à côté des caves. »"
+      },
+      {
+        "q": "Les poussettes peuvent rester…",
+        "options": [
+          "devant l'ascenseur.",
+          "dans l'escalier.",
+          "dans le hall.",
+          "dans la cour."
+        ],
+        "answer": 2,
+        "explain": "Mening 3: barnvagnar får stå i entrén (« dans le hall »), men inte framför hissen."
+      },
+      {
+        "q": "Quand est-ce qu'on sort les poubelles ?",
+        "options": [
+          "Le mardi soir et le vendredi soir",
+          "Le lundi et le jeudi",
+          "Tous les matins",
+          "Le samedi matin"
+        ],
+        "answer": 0,
+        "explain": "Mening 5: « on les sort le mardi soir et le vendredi soir ». « les » = les poubelles."
+      },
+      {
+        "q": "Après vingt-deux heures, il faut…",
+        "options": [
+          "sortir les poubelles.",
+          "appeler le gardien.",
+          "ranger les vélos.",
+          "ne pas faire de bruit."
+        ],
+        "answer": 3,
+        "explain": "Mening 6: « Merci de ne pas faire de bruit après vingt-deux heures. »"
+      },
+      {
+        "q": "Quand est-ce que le gardien est là ?",
+        "options": [
+          "Le samedi et le dimanche",
+          "Du lundi au vendredi, le matin",
+          "Tous les jours, l'après-midi",
+          "Seulement le mardi"
+        ],
+        "answer": 1,
+        "explain": "Mening 7: « du lundi au vendredi, de huit heures à midi » – alltså på förmiddagen."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Nice : le 80e Bain de Noël",
+      "title_tr": "Nice: det 80:e julbadet",
+      "place": "Nice",
+      "date": "2026-12-20",
+      "lines": [
+        {
+          "fr": "Ce dimanche 20 décembre, c'est le 80e Bain de Noël sur la plage du Ruhl, à Nice.",
+          "tr": "I dag, söndagen den 20 december, är det det 80:e julbadet på stranden Ruhl i Nice."
+        },
+        {
+          "fr": "Il y a des animations de 10 heures à 17 heures, et le grand bain commence à 11 h 45.",
+          "tr": "Det finns aktiviteter från klockan 10 till 17, och det stora badet börjar klockan 11.45."
+        },
+        {
+          "fr": "L'entrée est gratuite. La FSGT organise la fête avec la Ville de Nice.",
+          "tr": "Inträdet är gratis. Idrottsförbundet FSGT ordnar festen tillsammans med Nice stad."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/actualites/nice/que-faire-a-nice-le-week-end-des-18-19-et-20-decembre-2026/"
+      }
+    },
+    {
+      "title": "Une crèche de Noël dans le Vieux-Nice",
+      "title_tr": "En julkrubba i gamla stan i Nice",
+      "place": "Nice",
+      "date": "2026-12-18",
+      "lines": [
+        {
+          "fr": "Sur la place Rossetti, dans le Vieux-Nice, on peut voir une crèche de Noël : « Lou Presèpi Nissart ».",
+          "tr": "På torget Place Rossetti i gamla stan i Nice kan man se en julkrubba: ”Lou Presèpi Nissart”."
+        },
+        {
+          "fr": "Les personnages de la crèche bougent : ce sont des automates.",
+          "tr": "Figurerna i julkrubban rör sig: de är automater."
+        },
+        {
+          "fr": "Elle est en plein air et gratuite, jusqu'au 27 décembre.",
+          "tr": "Den står utomhus och är gratis, fram till den 27 december."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/actualites/nice/que-faire-a-nice-le-week-end-des-18-19-et-20-decembre-2026/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Un vélo dans le hall",
+    "situation": "Ali har bott några veckor i huset. På morgonen träffar han fastighetsskötaren, Monsieur Rossi, i entrén.",
+    "lines": [
+      {
+        "speaker": "M. Rossi",
+        "fr": "Bonjour monsieur ! C'est votre vélo, dans le hall ?",
+        "tr": "God morgon! Är det er cykel som står i entrén?"
+      },
+      {
+        "speaker": "Ali",
+        "fr": "Oui, c'est mon vélo. Je l'ai laissé là hier soir, désolé.",
+        "tr": "Ja, det är min cykel. Jag lät den stå där i går kväll, förlåt."
+      },
+      {
+        "speaker": "M. Rossi",
+        "fr": "Ce n'est pas grave, mais c'est interdit. Il y a un local à vélos, à côté des caves.",
+        "tr": "Det gör inget, men det är förbjudet. Det finns ett cykelrum bredvid källarförråden."
+      },
+      {
+        "speaker": "Ali",
+        "fr": "Ah bon ? Je ne l'ai pas vu ! Il est où exactement ?",
+        "tr": "Jaså? Det har jag inte sett! Var ligger det exakt?"
+      },
+      {
+        "speaker": "M. Rossi",
+        "fr": "Prenez l'escalier, à droite de l'ascenseur. Vous avez votre badge ?",
+        "tr": "Ta trappan till höger om hissen. Har ni er tagg?"
+      },
+      {
+        "speaker": "Ali",
+        "fr": "Oui, je l'ai reçu le premier décembre.",
+        "tr": "Ja, jag fick den den första december."
+      },
+      {
+        "speaker": "M. Rossi",
+        "fr": "Parfait, le badge ouvre aussi le local. Et les cartons près de l'escalier, ils sont à vous ?",
+        "tr": "Perfekt, taggen öppnar också cykelrummet. Och kartongerna vid trappan, är de era?"
+      },
+      {
+        "speaker": "Ali",
+        "fr": "Non, je ne les ai pas mis là ! Ce sont peut-être les cartons du voisin du dessus.",
+        "tr": "Nej, de har inte jag ställt där! Det är kanske grannen ovanpås kartonger."
+      },
+      {
+        "speaker": "M. Rossi",
+        "fr": "D'accord, je vais demander au voisin.",
+        "tr": "Okej, jag ska fråga grannen."
+      },
+      {
+        "speaker": "Ali",
+        "fr": "Merci, monsieur Rossi. Je range mon vélo tout de suite !",
+        "tr": "Tack, Monsieur Rossi. Jag ställer undan min cykel på en gång!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 20,
+      "fr": "le vingt décembre",
+      "hint": "lö vän desambr — i dag; t:et i vingt hörs inte"
+    },
+    {
+      "n": 1,
+      "fr": "le premier mai",
+      "hint": "lö prömjé mä — 1 maj; bara den 1:a säger man « premier »"
+    },
+    {
+      "n": 21,
+      "fr": "le vingt et un juin",
+      "hint": "lö vänt-e-än schyän — musikens dag (Fête de la musique)"
+    },
+    {
+      "n": 24,
+      "fr": "le vingt-quatre décembre",
+      "hint": "lö vänt-katr desambr — julafton; här hörs t:et"
+    },
+    {
+      "n": 25,
+      "fr": "le vingt-cinq décembre",
+      "hint": "lö vänt-sänk desambr — juldagen (Noël)"
+    },
+    {
+      "n": 31,
+      "fr": "le trente et un décembre",
+      "hint": "lö trant-e-än desambr — nyårsafton (la Saint-Sylvestre)"
+    },
+    {
+      "n": 14,
+      "fr": "le quatorze juillet",
+      "hint": "lö katårz schyijé — nationaldagen"
+    },
+    {
+      "n": 15,
+      "fr": "le quinze août",
+      "hint": "lö känz ut — « août » uttalas ofta bara « ut »"
+    },
+    {
+      "n": 8,
+      "fr": "le huit mars",
+      "hint": "lö yit mars — OBS: « le huit », inte « l'huit »"
+    },
+    {
+      "n": 11,
+      "fr": "le onze novembre",
+      "hint": "lö ånz nåvambr — « le onze », inte « l'onze »"
+    },
+    {
+      "n": 2027,
+      "fr": "deux mille vingt-sept",
+      "hint": "dö mil vänt-sett — nästa år; « mille » får aldrig -s"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad betyder « la poussette » ?",
+      "options": [
+        "cykel",
+        "barnvagn",
+        "soptunna",
+        "kartong"
+      ],
+      "answer": 1,
+      "explain": "la poussette = barnvagn. Cykel = le vélo, kartong = le carton."
+    },
+    {
+      "type": "vocab",
+      "q": "Var ställer man sin cykel i ett franskt hyreshus?",
+      "options": [
+        "dans le hall",
+        "sur le palier",
+        "dans l'escalier",
+        "dans le local à vélos"
+      ],
+      "answer": 3,
+      "explain": "le local à vélos = cykelrummet. Hallen, trappan och trapphusplanet är gemensamma utrymmen där man inte får lämna saker."
+    },
+    {
+      "type": "vocab",
+      "q": "« Det är förbjudet att röka i trapphuset. » Välj rätt ord.",
+      "fr": "Il est ___ de fumer dans l'escalier.",
+      "options": [
+        "interdit",
+        "libre",
+        "fermé",
+        "gratuit"
+      ],
+      "answer": 0,
+      "explain": "Il est interdit de + infinitiv = det är förbjudet att… (libre = ledig, gratuit = gratis)."
+    },
+    {
+      "type": "vocab",
+      "q": "Vad betyder « ranger » ?",
+      "options": [
+        "lämna",
+        "låna ut",
+        "ställa undan, plocka i ordning",
+        "bära ner"
+      ],
+      "answer": 2,
+      "explain": "ranger = ställa undan / plocka i ordning: J'ai rangé mon vélo. Lämna = laisser, låna ut = prêter."
+    },
+    {
+      "type": "vocab",
+      "q": "Repetition: vad är « le fournisseur » ?",
+      "options": [
+        "fastighetsskötare",
+        "leverantör",
+        "budet",
+        "förvaltare"
+      ],
+      "answer": 1,
+      "explain": "le fournisseur (internet, électricité) = leverantören. Fastighetsskötare = le gardien, budet = le livreur, förvaltare = le syndic."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt form. (la poussette)",
+      "fr": "La poussette ? Je ___ dans le hall.",
+      "options": [
+        "l'ai laissé",
+        "l'ai laissée",
+        "ai la laissée",
+        "la ai laissée"
+      ],
+      "answer": 1,
+      "explain": "Pronomenet står före avoir, och la → l'. La poussette är feminin → particip + e: je l'ai laissée."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt form. (les cartons)",
+      "fr": "Les cartons ? Nous ___ à la cave.",
+      "options": [
+        "avons les descendus",
+        "les avons descendu",
+        "les avons descendus",
+        "les sommes descendus"
+      ],
+      "answer": 2,
+      "explain": "Pronomenet före avoir: nous les avons… Les cartons är maskulinum plural → descendus. Descendre + objekt tar avoir, inte être."
+    },
+    {
+      "type": "grammar",
+      "q": "Vilken mening är rätt? (la box)",
+      "options": [
+        "Je l'ai mis dans le salon.",
+        "Je l'ai mise dans le salon.",
+        "J'ai la mise dans le salon.",
+        "Je la ai mise dans le salon."
+      ],
+      "answer": 1,
+      "explain": "La box är feminin → mise (s:et hörs!). Pronomenet står före hjälpverbet, och la blir l' framför ai."
+    },
+    {
+      "type": "grammar",
+      "q": "Sätt meningen i negation: « Je l'ai vu. »",
+      "options": [
+        "Je ne l'ai pas vu.",
+        "Je l'ai ne pas vu.",
+        "Je n'ai pas le vu.",
+        "Je ne l'ai vu pas."
+      ],
+      "answer": 0,
+      "explain": "ne + pronomen + avoir + pas + particip: Je ne l'ai pas vu. Pronomenet står kvar före avoir."
+    },
+    {
+      "type": "grammar",
+      "q": "Repetition (reflexiva verb): välj rätt början.",
+      "fr": "Ce matin, ___ levé à six heures.",
+      "options": [
+        "je m'ai",
+        "j'ai",
+        "je suis me",
+        "je me suis"
+      ],
+      "answer": 3,
+      "explain": "Reflexiva verb (se lever) tar alltid être: je me suis levé(e). Aldrig « je m'ai »."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: vad kom i den stora kartongen?",
+      "options": [
+        "en cykel",
+        "en ny router (box)",
+        "en barnvagn",
+        "ett brev från förvaltaren"
+      ],
+      "answer": 1,
+      "explain": "Mening 1: « mon fournisseur internet m'a livré une nouvelle box dans un grand carton »."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: var ställde han kartongen till slut?",
+      "options": [
+        "i entrén",
+        "vid trappan",
+        "i sitt källarförråd",
+        "på gården"
+      ],
+      "answer": 2,
+      "explain": "Mening 5: « je l'ai rangé dans ma cave ». l' = le carton."
+    },
+    {
+      "type": "conversation",
+      "q": "Varför pratar Monsieur Rossi med Ali?",
+      "options": [
+        "Alis cykel står i entrén.",
+        "Ali har tappat sin tagg.",
+        "Hissen är trasig.",
+        "Ali har fått ett paket."
+      ],
+      "answer": 0,
+      "explain": "« C'est votre vélo, dans le hall ? » – det är förbjudet att lämna cykeln där."
+    },
+    {
+      "type": "conversation",
+      "q": "Vad säger Ali om kartongerna vid trappan?",
+      "fr": "Non, je ne les ai pas mis là !",
+      "options": [
+        "Han har ställt dem där.",
+        "Han ska bära ner dem.",
+        "Han har inte ställt dem där.",
+        "Han vet inte vad kartonger är."
+      ],
+      "answer": 2,
+      "explain": "« je ne les ai pas mis là » = jag har inte ställt dem där. les = les cartons (m pl) → mis."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna. Vilket datum hör du?",
+      "fr": "le vingt-quatre décembre",
+      "listen": true,
+      "options": [
+        "4 december",
+        "20 december",
+        "24 december",
+        "14 december"
+      ],
+      "answer": 2,
+      "explain": "vingt-quatre = 24. Le vingt-quatre décembre = julafton."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur säger man « 1 maj » på franska?",
+      "options": [
+        "le un mai",
+        "le premier mai",
+        "l'un mai",
+        "le première mai"
+      ],
+      "answer": 1,
+      "explain": "Bara den första dagen i månaden är ett ordningstal: le premier (m, för « le jour »). Alla andra: le deux, le trois…"
+    },
+    {
+      "type": "reading",
+      "q": "Nyheterna: när börjar det stora julbadet i Nice?",
+      "options": [
+        "klockan 10.00",
+        "klockan 11.45",
+        "klockan 17.00",
+        "klockan 20.00"
+      ],
+      "answer": 1,
+      "explain": "« le grand bain commence à 11 h 45 ». Aktiviteterna pågår från 10 till 17."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

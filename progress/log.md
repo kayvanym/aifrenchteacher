@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 10 — 2026-12-20 — Les parties communes (The common areas of the building)
+- **Type:** daily page
+- **Week / curriculum:** Week 2 — direct object pronouns step 3: COD pronouns in the passé composé (*je l'ai vu*, position before avoir, agreement *je l'ai rangée / je les ai mis*, negation *je ne l'ai pas vu*) — numbers: dates (holidays, le premier mai, 2027)
+- **New words (10):** les parties communes, le hall (d'entrée), l'escalier, le local à vélos, le vélo, la poussette, ranger, laisser, interdit(e), le règlement (de copropriété)
+- **Reviewed (4):** le carton, la box (internet), le fournisseur, la boîte aux lettres
+- **Page:** days/2026-12-20.html (17 quiz questions, help language: Swedish; comprehension: « Le règlement de la résidence Les Mimosas » — building rules; 2 news items: 80th Bain de Noël in Nice (20 Dec), « Lou Presèpi Nissart » Christmas crib in Vieux-Nice)
+- **Results:** imported issue #8 (Day 6: daily quiz 17/19, missed Q11 grammar — je me suis réveillé, reflexive → être, 3rd time — and Q14 reading; reading comprehension 4/5, missed Q5; numbers 10/10; word drill not done). Reflexive row in mistakes.md → count 3; practised again today (Q10). No results yet for Days 7, 8, 9. Note: 18-day gap since Day 9 (no pages 3–19 Dec).
+- **Notes / next time:** Day 11: COD pronouns with infinitives/imperatives (*rangez-le*, *je vais le ranger*) or a letter from the syndic; more dates. Many box-1 words are long overdue after the break (Day-3/4/5 words, voice-lesson words, Day 8/9 words) — review the oldest; consider an extra review day.
+
 ## Day 9 — 2026-12-02 — Rendre service entre voisins (Helping each other as neighbours)
 - **Type:** daily page
 - **Week / curriculum:** Week 2 — direct object pronouns step 2: *me, te, nous, vous* (+ m'/t', negation, pouvoir/aller + infinitive; review of le/la/les) — numbers: dates (le premier janvier, le vingt-quatre décembre…)
@@ -36,6 +45,7 @@ Newest entry first. Format: see CLAUDE.md §4.
 - **Reviewed (4):** le serrurier, la cave, le rez-de-chaussée, la panne
 - **Page:** days/2026-11-29.html (19 quiz questions, help language: English; 2 news items: Nice Christmas village, Nice ice rink & sledge run)
 - **Results:** imported issues #5 (Day 5: quiz 16/18, missed Q9 pris + Q10 je me suis couché) and #6 (voice lesson 2026-11-28: 9 mistakes — 3 repeated, 7 new rows in mistakes.md; l'ascenseur back to box 1; 9 voice-lesson words added to vocabulary.md). Irregular participles (3rd miss) are today's grammar focus; reflexive être practised again (Q11, Q12); perdre vs oublier (voice mistake) in Q4 and the dialogue.
+- **Results (received 2026-12-20, issue #8):** daily quiz 17/19, missed Q11 grammar (je me suis réveillé) and Q14 reading; reading comprehension 4/5 (missed Q5); numbers 10/10; word drill not done.
 - **Notes / next time:** Day 7 = review day for week 1 (20 questions, reading mixing the whole week). Many box-1 words are due (furniture words, Day-3/4 words, voice-lesson words) — use them in the review. Week 2 starts Day 8: neighbours & copropriété, direct object pronouns.
 
 ## Day 5 — 2026-11-28 — Mon premier week-end à Antibes (My first weekend in Antibes)

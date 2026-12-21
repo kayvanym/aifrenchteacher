@@ -5,15 +5,11 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | la rue | street | gata | خیابان | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | au coin de | at the corner of | i hörnet av | سرِ نبشِ | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | se perdre | to get lost | gå vilse | گم شدن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| se renseigner | to ask for information, find out | ta reda på, fråga om information | پرس‌وجو کردن، اطلاعات گرفتن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| suivant / suivante | next, following | nästa, följande | بعدی | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | en espèces | in cash | kontant | نقدی | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | enchanté(e) | pleased to meet you | trevligt att träffas | از آشنایی‌تان خوشوقتم | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | depuis longtemps | for a long time | sedan länge | از مدت‌ها پیش | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
@@ -127,7 +123,21 @@ Keep the table sorted by *Next review* (earliest first).
 | laisser | to leave (something somewhere) | lämna, låta stå kvar | گذاشتن، جا گذاشتن | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | interdit / interdite | forbidden, not allowed | förbjuden | ممنوع | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | le règlement (de copropriété) | building rules, co-ownership regulations | ordningsregler, föreningens regler | آیین‌نامهٔ ساختمان | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
+| l'avis (m) | notice (official information) | meddelande, anslag | اطلاعیه | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| les travaux (m) | building work, repairs | byggarbeten, renovering | کارهای ساختمانی، تعمیرات | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| la coupure (d'eau, d'électricité) | cut, outage (water, power) | avbrott (vatten, el) | قطعی (آب، برق) | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| prévenir | to let (someone) know, to warn | meddela, varna | خبر دادن، هشدار دادن | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| signer | to sign | skriva under | امضا کردن | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| renvoyer | to send back, return | skicka tillbaka | پس فرستادن، برگرداندن | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| ci-joint / ci-jointe | enclosed, attached | bifogad | پیوست، ضمیمه | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| l'assemblée générale (f) | general meeting (of the owners), AG | årsstämma, föreningsstämma | مجمع عمومی (مالکان) | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| le pouvoir | proxy form (someone votes for you) | fullmakt | وکالت‌نامه (برای رأی دادن) | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
+| la date limite | deadline | sista datum | آخرین مهلت | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
 | la box (internet) | internet router | router, modem | مودم اینترنت | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
+| le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
+| se renseigner | to ask for information, find out | ta reda på, fråga om information | پرس‌وجو کردن، اطلاعات گرفتن | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
+| suivant / suivante | next, following | nästa, följande | بعدی | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
+| la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
 | la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |

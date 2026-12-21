@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 11 — 2026-12-21 — Une lettre du syndic (A letter from the building manager)
+- **Type:** daily page
+- **Week / curriculum:** Week 2 — direct object pronouns step 4: position with infinitives (*je dois le signer*, *je ne peux pas le signer*) and imperatives (*signez-le*, *ne le signez pas*, *appelez-moi*) — numbers: dates + one year (1998)
+- **New words (10):** l'avis, les travaux, la coupure, prévenir, signer, renvoyer, ci-joint(e), l'assemblée générale, le pouvoir, la date limite
+- **Reviewed (4):** la semaine prochaine, se renseigner, suivant(e), le bureau de tabac
+- **Page:** days/2026-12-21.html (18 quiz questions, help language: English; comprehension: letter from the syndic, invitation to the general meeting; 2 news items: Juan-les-Pins ice rink, New Year's Day parade and fireworks in Juan-les-Pins)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7, 8, 9, 10. Quiz also practises a recurring mistake: appeler vs s'appeler (Q12), and yesterday's agreement point (Q11).
+- **Notes / next time:** Day 12: last grammar step before the review — mix all COD positions (present, passé composé, infinitive, imperative), e.g. noise / a problem between neighbours; more dates. Day 14 = review day. Many words are still overdue after the break — keep reviewing the oldest. mistakes.md: nothing moved to "Fixed", because there have been no results to judge from since 29 Nov.
+
 ## Day 10 — 2026-12-20 — Les parties communes (The common areas of the building)
 - **Type:** daily page
 - **Week / curriculum:** Week 2 — direct object pronouns step 3: COD pronouns in the passé composé (*je l'ai vu*, position before avoir, agreement *je l'ai rangée / je les ai mis*, negation *je ne l'ai pas vu*) — numbers: dates (holidays, le premier mai, 2027)

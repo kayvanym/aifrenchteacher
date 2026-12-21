@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 11,
+  "date": "2026-12-21",
+  "week": 2,
+  "lang": "en",
+  "theme": {
+    "fr": "Une lettre du syndic",
+    "tr": "A letter from the building manager"
+  },
+  "words": [
+    {
+      "fr": "l'avis (m)",
+      "tr": "notice (official information)",
+      "example": "Il y a un avis du syndic dans le hall.",
+      "example_tr": "There is a notice from the building manager in the entrance hall."
+    },
+    {
+      "fr": "les travaux (m)",
+      "tr": "building work, repairs",
+      "example": "Les travaux dans l'escalier commencent lundi.",
+      "example_tr": "The work in the stairwell starts on Monday."
+    },
+    {
+      "fr": "la coupure (d'eau, d'électricité)",
+      "tr": "cut, outage (water, power)",
+      "example": "Demain matin, il y a une coupure d'eau.",
+      "example_tr": "Tomorrow morning the water will be cut off."
+    },
+    {
+      "fr": "prévenir",
+      "tr": "to let (someone) know, to warn",
+      "example": "Il y a du bruit ce soir : je vais prévenir les voisins.",
+      "example_tr": "There will be noise tonight: I'm going to let the neighbours know."
+    },
+    {
+      "fr": "signer",
+      "tr": "to sign",
+      "example": "Lisez le contrat avant de le signer.",
+      "example_tr": "Read the contract before you sign it."
+    },
+    {
+      "fr": "renvoyer",
+      "tr": "to send back, return",
+      "example": "Vous devez renvoyer le document avant vendredi.",
+      "example_tr": "You have to send the document back before Friday."
+    },
+    {
+      "fr": "ci-joint / ci-jointe",
+      "tr": "enclosed, attached",
+      "example": "Vous trouverez le devis ci-joint.",
+      "example_tr": "Please find the quote enclosed."
+    },
+    {
+      "fr": "l'assemblée générale (f)",
+      "tr": "general meeting (of the owners), « l'AG »",
+      "example": "L'assemblée générale a lieu une fois par an.",
+      "example_tr": "The general meeting takes place once a year."
+    },
+    {
+      "fr": "le pouvoir",
+      "tr": "proxy form (someone votes for you)",
+      "example": "Je ne peux pas venir, alors je donne un pouvoir à ma voisine.",
+      "example_tr": "I can't come, so I'm giving my neighbour a proxy."
+    },
+    {
+      "fr": "la date limite",
+      "tr": "deadline",
+      "example": "La date limite est le quinze janvier.",
+      "example_tr": "The deadline is the fifteenth of January."
+    },
+    {
+      "fr": "la semaine prochaine",
+      "tr": "next week",
+      "review": true,
+      "example": "La semaine prochaine, je suis en vacances.",
+      "example_tr": "Next week I'm on holiday."
+    },
+    {
+      "fr": "se renseigner",
+      "tr": "to ask for information, find out",
+      "review": true,
+      "example": "Je me renseigne à la mairie.",
+      "example_tr": "I'm asking for information at the town hall."
+    },
+    {
+      "fr": "suivant / suivante",
+      "tr": "next, following",
+      "review": true,
+      "example": "Lisez la page suivante, s'il vous plaît.",
+      "example_tr": "Read the next page, please."
+    },
+    {
+      "fr": "le bureau de tabac",
+      "tr": "tobacconist (also sells stamps)",
+      "review": true,
+      "example": "J'achète des timbres au bureau de tabac.",
+      "example_tr": "I buy stamps at the tobacconist's."
+    }
+  ],
+  "grammar": {
+    "title": "Signez-le ! Je dois le signer : la place du pronom",
+    "intro": "You already know le, la, les before the verb (je le signe, je l'ai signé). Today: where the pronoun goes with two verbs (I must sign it) and in instructions (Sign it!) — very common in official letters.",
+    "rules": [
+      "Verb + infinitive (devoir, pouvoir, vouloir, aller): the pronoun goes before the infinitive. Je dois signer le pouvoir. → Je dois le signer.",
+      "Negative with two verbs: ne … pas goes around the first verb, and the pronoun stays before the infinitive. Je ne peux pas le signer.",
+      "Instruction (imperative): the pronoun goes AFTER the verb, with a hyphen. Signez-le ! Renvoyez-la ! Lisez-les !",
+      "Negative instruction: the pronoun goes back BEFORE the verb, without a hyphen. Ne le signez pas !",
+      "After the verb, me becomes moi: Appelez-moi ! But: Ne m'appelez pas !"
+    ],
+    "table": {
+      "caption": "Where does the pronoun go?",
+      "headers": [
+        "",
+        "le document (m)",
+        "la lettre (f)",
+        "les papiers (pl)"
+      ],
+      "rows": [
+        [
+          "present",
+          "je le signe",
+          "je la signe",
+          "je les signe"
+        ],
+        [
+          "with an infinitive",
+          "je dois le signer",
+          "je dois la signer",
+          "je dois les signer"
+        ],
+        [
+          "instruction +",
+          "Signez-le !",
+          "Signez-la !",
+          "Signez-les !"
+        ],
+        [
+          "instruction −",
+          "Ne le signez pas !",
+          "Ne la signez pas !",
+          "Ne les signez pas !"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Le pouvoir ? Vous devez le renvoyer avant le quinze janvier.",
+        "tr": "The proxy form? You have to send it back before 15 January.",
+        "note": "devoir + infinitive → le before renvoyer"
+      },
+      {
+        "fr": "Cette lettre est importante : gardez-la !",
+        "tr": "This letter is important: keep it!",
+        "note": "la lettre (f) → verb + -la"
+      },
+      {
+        "fr": "Les cartons ? Ne les laissez pas dans le hall !",
+        "tr": "The boxes? Don't leave them in the entrance hall!",
+        "note": "negative instruction → les before the verb"
+      },
+      {
+        "fr": "Les voisins ? Je ne peux pas les prévenir, ils sont absents.",
+        "tr": "The neighbours? I can't let them know, they are away.",
+        "note": "ne … pas around peux; les before prévenir"
+      },
+      {
+        "fr": "Vous avez une question ? Appelez-moi demain.",
+        "tr": "Do you have a question? Call me tomorrow.",
+        "note": "me → moi after the verb"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Je le dois signer.",
+      "right": "Je dois le signer.",
+      "why": "The pronoun belongs to « signer » (sign it), so it goes directly before the infinitive, not before « dois »."
+    }
+  },
+  "reading": {
+    "title": "Une lettre importante",
+    "lines": [
+      {
+        "fr": "Ce matin, j'ai trouvé une lettre du syndic dans ma boîte aux lettres.",
+        "tr": "This morning I found a letter from the building manager in my mailbox."
+      },
+      {
+        "fr": "Il y a des travaux dans l'immeuble et une coupure d'eau la semaine prochaine.",
+        "tr": "There is building work in the building and a water cut next week."
+      },
+      {
+        "fr": "Il y a aussi un pouvoir ci-joint : je dois le signer et le renvoyer.",
+        "tr": "There is also a proxy form enclosed: I have to sign it and send it back."
+      },
+      {
+        "fr": "Je ne comprends pas tout, alors je me renseigne chez ma voisine Hélène.",
+        "tr": "I don't understand everything, so I ask my neighbour Hélène for information."
+      },
+      {
+        "fr": "Elle regarde la lettre et elle dit : « Elle est importante, ne la jetez pas ! »",
+        "tr": "She looks at the letter and says: \"It's important, don't throw it away!\""
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Invitation à l'assemblée générale",
+    "kind": "Une lettre du syndic",
+    "text": [
+      "Madame, Monsieur, nous vous invitons à l'assemblée générale de la résidence Les Mimosas.",
+      "Elle a lieu le jeudi 21 janvier 2027, à 18 h 30, à l'école du quartier.",
+      "Nous allons parler des travaux dans l'escalier et du nouvel ascenseur.",
+      "Le devis pour l'ascenseur est ci-joint : lisez-le avant la réunion, s'il vous plaît.",
+      "Vous ne pouvez pas venir ? Écrivez le nom d'un voisin sur le pouvoir et signez-le.",
+      "Vous pouvez le renvoyer par la poste ou le donner au gardien.",
+      "La date limite est le vendredi 15 janvier.",
+      "Pour une question, appelez-nous le matin, du lundi au vendredi."
+    ],
+    "text_tr": "Dear Sir or Madam, we invite you to the general meeting of the Les Mimosas residence. It takes place on Thursday 21 January 2027, at 6:30 p.m., at the local school. We are going to talk about the work in the stairwell and the new lift. The quote for the lift is enclosed: please read it before the meeting. You can't come? Write a neighbour's name on the proxy form and sign it. You can send it back by post or give it to the caretaker. The deadline is Friday 15 January. If you have a question, call us in the morning, Monday to Friday.",
+    "questions": [
+      {
+        "q": "Où a lieu l'assemblée générale ?",
+        "options": [
+          "Dans le hall de l'immeuble",
+          "Chez le gardien",
+          "À l'école du quartier",
+          "À la mairie"
+        ],
+        "answer": 2,
+        "explain": "Sentence 2: « … à 18 h 30, à l'école du quartier. »"
+      },
+      {
+        "q": "Qu'est-ce qu'il faut lire avant la réunion ?",
+        "options": [
+          "Le devis pour l'ascenseur",
+          "Le contrat du gardien",
+          "Le règlement de l'immeuble",
+          "La facture d'eau"
+        ],
+        "answer": 0,
+        "explain": "Sentence 4: « Le devis pour l'ascenseur est ci-joint : lisez-le avant la réunion ». le = le devis."
+      },
+      {
+        "q": "Vous ne pouvez pas venir. Qu'est-ce que vous faites ?",
+        "options": [
+          "Vous payez l'ascenseur.",
+          "Vous signez le pouvoir.",
+          "Vous signez le devis.",
+          "Vous allez à la poste le 21 janvier."
+        ],
+        "answer": 1,
+        "explain": "Sentence 5: write a neighbour's name on the proxy form « et signez-le ». le = le pouvoir."
+      },
+      {
+        "q": "Quelle est la date limite pour le pouvoir ?",
+        "options": [
+          "Le 5 janvier",
+          "Le 18 janvier",
+          "Le 21 janvier",
+          "Le 15 janvier"
+        ],
+        "answer": 3,
+        "explain": "Sentence 7: « La date limite est le vendredi 15 janvier. » The 21st is the day of the meeting."
+      },
+      {
+        "q": "Quand est-ce qu'on peut appeler le syndic ?",
+        "options": [
+          "Le samedi matin",
+          "Du lundi au vendredi, le matin",
+          "Tous les soirs",
+          "Le jeudi à 18 h 30"
+        ],
+        "answer": 1,
+        "explain": "Sentence 8: « appelez-nous le matin, du lundi au vendredi »."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Une patinoire à Juan-les-Pins",
+      "title_tr": "An ice rink in Juan-les-Pins",
+      "place": "Antibes Juan-les-Pins",
+      "date": "2026-12-17",
+      "lines": [
+        {
+          "fr": "Du 19 décembre au 3 janvier, il y a une grande patinoire à la Pinède Gould, à Juan-les-Pins.",
+          "tr": "From 19 December to 3 January there is a big ice rink at the Pinède Gould in Juan-les-Pins."
+        },
+        {
+          "fr": "Elle ouvre à 10 heures et elle ferme à 21 heures, ou à 22 heures le vendredi et le samedi.",
+          "tr": "It opens at 10 a.m. and closes at 9 p.m., or at 10 p.m. on Fridays and Saturdays."
+        },
+        {
+          "fr": "C'est gratuit jusqu'à dix ans ; après, l'entrée coûte 5 euros.",
+          "tr": "It's free up to the age of ten; above that, entry costs 5 euros."
+        },
+        {
+          "fr": "Prenez vos gants : ils sont obligatoires !",
+          "tr": "Take your gloves: they are compulsory!"
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/culture-loisirs/noel-antibes-juan-les-pins-patinoire-2026/"
+      }
+    },
+    {
+      "title": "Antibes : une fête pour le premier janvier",
+      "title_tr": "Antibes: a celebration on New Year's Day",
+      "place": "Antibes Juan-les-Pins",
+      "date": "2026-12-17",
+      "lines": [
+        {
+          "fr": "Le vendredi 1er janvier 2027, il y a une parade de mascottes de 15 h 30 à 17 heures.",
+          "tr": "On Friday 1 January 2027 there is a mascot parade from 3:30 to 5 p.m."
+        },
+        {
+          "fr": "À 18 heures, on peut regarder un feu d'artifice sur la baie de Juan-les-Pins.",
+          "tr": "At 6 p.m. you can watch fireworks over the bay of Juan-les-Pins."
+        },
+        {
+          "fr": "Le village de Noël, au Pré des Pêcheurs, reste ouvert jusqu'au 3 janvier.",
+          "tr": "The Christmas village at the Pré des Pêcheurs stays open until 3 January."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/culture-loisirs/noel-antibes-juan-les-pins-patinoire-2026/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Un appel au syndic",
+    "situation": "Kayvan has received a letter from the building manager's office. He phones Mme Lefèvre, who works there, to check that he has understood it.",
+    "lines": [
+      {
+        "speaker": "Mme Lefèvre",
+        "fr": "Résidence Les Mimosas, service du syndic, bonjour. Madame Lefèvre à l'appareil.",
+        "tr": "Les Mimosas residence, building manager's office, good morning. Mme Lefèvre speaking."
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Bonjour madame. Je suis Kayvan, du troisième étage. J'ai reçu votre avis : il y a une coupure d'eau, c'est ça ?",
+        "tr": "Good morning. I'm Kayvan, from the third floor. I've received your notice: there's a water cut, is that right?"
+      },
+      {
+        "speaker": "Mme Lefèvre",
+        "fr": "Oui, le mardi vingt-neuf décembre, de neuf heures à midi. Nous faisons des travaux à la cave.",
+        "tr": "Yes, on Tuesday 29 December, from nine to noon. We are doing some work in the cellar."
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "D'accord. Et le pouvoir, je dois le signer ?",
+        "tr": "All right. And the proxy form, do I have to sign it?"
+      },
+      {
+        "speaker": "Mme Lefèvre",
+        "fr": "Seulement si vous ne pouvez pas venir à l'assemblée générale. Vous êtes là le vingt et un janvier ?",
+        "tr": "Only if you can't come to the general meeting. Will you be here on 21 January?"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Non, je suis en Suède. Je peux donner le pouvoir à ma voisine ?",
+        "tr": "No, I'll be in Sweden. Can I give the proxy to my neighbour?"
+      },
+      {
+        "speaker": "Mme Lefèvre",
+        "fr": "Bien sûr. Écrivez son nom, signez-le et renvoyez-le avant le quinze janvier.",
+        "tr": "Of course. Write her name, sign it and send it back before 15 January."
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Très bien. Je vais le renvoyer cette semaine.",
+        "tr": "Very good. I'm going to send it back this week."
+      },
+      {
+        "speaker": "Mme Lefèvre",
+        "fr": "Parfait. Et si vous avez une autre question, appelez-moi !",
+        "tr": "Perfect. And if you have another question, call me!"
+      },
+      {
+        "speaker": "Kayvan",
+        "fr": "Merci beaucoup, madame. Bonne journée !",
+        "tr": "Thank you very much. Have a good day!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 21,
+      "fr": "le vingt et un décembre",
+      "hint": "luh van-tay-UHN day-SAHM-bruh — today; the t is heard"
+    },
+    {
+      "n": 29,
+      "fr": "le vingt-neuf décembre",
+      "hint": "luh vant-NUHF — t of vingt is heard in 21–29"
+    },
+    {
+      "n": 1,
+      "fr": "le premier janvier",
+      "hint": "luh pruh-MYAY zhahn-VYAY — New Year's Day; only the 1st is « premier »"
+    },
+    {
+      "n": 6,
+      "fr": "le six janvier",
+      "hint": "luh see zhahn-VYAY — Epiphany, galette des rois; the x is often silent here"
+    },
+    {
+      "n": 15,
+      "fr": "le quinze janvier",
+      "hint": "luh KANZ zhahn-VYAY — today's deadline"
+    },
+    {
+      "n": 2,
+      "fr": "le deux février",
+      "hint": "luh duh fay-vree-YAY — la Chandeleur, pancake day"
+    },
+    {
+      "n": 14,
+      "fr": "le quatorze février",
+      "hint": "luh ka-TORZ fay-vree-YAY — la Saint-Valentin"
+    },
+    {
+      "n": 8,
+      "fr": "le huit mai",
+      "hint": "luh wee MAY — public holiday; t silent before a consonant, and no l' before huit"
+    },
+    {
+      "n": 16,
+      "fr": "le seize juin",
+      "hint": "luh SEZ zhwan — don't mix up with treize (13)"
+    },
+    {
+      "n": 17,
+      "fr": "le dix-sept août",
+      "hint": "luh dee-SET oot — « août » is « oot » or « oo »"
+    },
+    {
+      "n": 30,
+      "fr": "le trente septembre",
+      "hint": "luh TRAHNT sep-TAHM-bruh"
+    },
+    {
+      "n": 1998,
+      "fr": "mille neuf cent quatre-vingt-dix-huit",
+      "hint": "meel nuhf sahn kat-ruh-van-deez-WEET — a year: 1000 + 900 + 98"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What is « une coupure d'eau »?",
+      "options": [
+        "a water bill",
+        "a water leak",
+        "a water cut (no water)",
+        "a water meter"
+      ],
+      "answer": 2,
+      "explain": "la coupure (from couper, to cut) = outage. Bill = la facture, meter = le compteur."
+    },
+    {
+      "type": "vocab",
+      "q": "You can't go to the owners' meeting. Which paper lets a neighbour vote for you?",
+      "options": [
+        "le pouvoir",
+        "le devis",
+        "l'avis",
+        "le règlement"
+      ],
+      "answer": 0,
+      "explain": "le pouvoir = proxy form. le devis = quote, l'avis = notice, le règlement = building rules."
+    },
+    {
+      "type": "vocab",
+      "q": "Choose the right word.",
+      "fr": "Il y a des travaux demain : je vais ___ les voisins.",
+      "options": [
+        "renvoyer",
+        "prévenir",
+        "ranger",
+        "prêter"
+      ],
+      "answer": 1,
+      "explain": "prévenir quelqu'un = to let someone know. renvoyer = send back, ranger = put away, prêter = lend."
+    },
+    {
+      "type": "vocab",
+      "q": "Review: where can you buy stamps, besides the post office?",
+      "options": [
+        "au local à vélos",
+        "à la boulangerie",
+        "à la pharmacie",
+        "au bureau de tabac"
+      ],
+      "answer": 3,
+      "explain": "le bureau de tabac sells stamps, and often bus tickets and newspapers too."
+    },
+    {
+      "type": "vocab",
+      "q": "Your letter says « Vous trouverez le devis ci-joint ». Where is the quote?",
+      "options": [
+        "It will come next week.",
+        "It is with the letter.",
+        "You must ask for it.",
+        "It is in the entrance hall."
+      ],
+      "answer": 1,
+      "explain": "ci-joint = enclosed (with a letter) or attached (to an e-mail)."
+    },
+    {
+      "type": "grammar",
+      "q": "\"I have to sign it.\" (le pouvoir)",
+      "options": [
+        "Je le dois signer.",
+        "Je dois signer le.",
+        "Je dois le signer.",
+        "Je dois signer-le."
+      ],
+      "answer": 2,
+      "explain": "With verb + infinitive, the pronoun goes directly before the infinitive: je dois le signer."
+    },
+    {
+      "type": "grammar",
+      "q": "The letter is important. Tell your neighbour (vous) to keep it.",
+      "fr": "Cette lettre est importante : ___",
+      "options": [
+        "Gardez-la !",
+        "La gardez !",
+        "Gardez-le !",
+        "Gardez-elle !"
+      ],
+      "answer": 0,
+      "explain": "In a positive instruction the pronoun comes after the verb with a hyphen. la lettre (f) → -la."
+    },
+    {
+      "type": "grammar",
+      "q": "\"Don't sign it!\" (le contrat)",
+      "options": [
+        "Ne signez-le pas !",
+        "Ne signez pas le !",
+        "Le ne signez pas !",
+        "Ne le signez pas !"
+      ],
+      "answer": 3,
+      "explain": "In a negative instruction the pronoun goes back before the verb: ne + le + signez + pas."
+    },
+    {
+      "type": "grammar",
+      "q": "\"Call me tomorrow!\"",
+      "options": [
+        "Appelez-me demain !",
+        "Appelez-moi demain !",
+        "M'appelez demain !",
+        "Appelez-je demain !"
+      ],
+      "answer": 1,
+      "explain": "After the verb, me becomes moi: Appelez-moi ! But negative: Ne m'appelez pas !"
+    },
+    {
+      "type": "grammar",
+      "q": "Put the pronoun in the right place. (les papiers)",
+      "fr": "Mes papiers ? Je ___.",
+      "options": [
+        "les ne peux pas trouver",
+        "ne peux les pas trouver",
+        "ne peux pas les trouver",
+        "ne peux pas trouver les"
+      ],
+      "answer": 2,
+      "explain": "ne … pas goes around the first verb (peux); les stays before the infinitive (trouver)."
+    },
+    {
+      "type": "grammar",
+      "q": "Review from yesterday: complete the sentence. (la lettre)",
+      "fr": "La lettre ? Je ___ hier.",
+      "options": [
+        "l'ai signée",
+        "ai la signée",
+        "l'ai signé",
+        "la suis signée"
+      ],
+      "answer": 0,
+      "explain": "Passé composé: pronoun before avoir (la → l'), and the participle agrees with la lettre (f): signée."
+    },
+    {
+      "type": "grammar",
+      "q": "A mistake you made before: \"I'm going to phone the building manager.\"",
+      "options": [
+        "Je vais m'appeler le syndic.",
+        "Je vais appelle le syndic.",
+        "Je vais le appeler syndic.",
+        "Je vais appeler le syndic."
+      ],
+      "answer": 3,
+      "explain": "appeler = to phone (no reflexive pronoun). s'appeler = to be called: je m'appelle Kayvan. After aller, use the infinitive."
+    },
+    {
+      "type": "reading",
+      "q": "Reading text: what does Hélène say about the letter?",
+      "options": [
+        "He must sign it today.",
+        "He must not throw it away.",
+        "He must give it to the caretaker.",
+        "It is not important."
+      ],
+      "answer": 1,
+      "explain": "Line 5: « Elle est importante, ne la jetez pas ! » jeter = to throw away; la = la lettre."
+    },
+    {
+      "type": "reading",
+      "q": "News: how much does a 35-year-old pay at the Juan-les-Pins ice rink?",
+      "options": [
+        "nothing",
+        "10 euros",
+        "5 euros",
+        "3 euros"
+      ],
+      "answer": 2,
+      "explain": "« C'est gratuit jusqu'à dix ans ; après, l'entrée coûte 5 euros. »"
+    },
+    {
+      "type": "conversation",
+      "q": "When is there no water in the building?",
+      "options": [
+        "On 29 December, from nine to noon",
+        "On 29 December, all day",
+        "On 15 January, in the morning",
+        "On 21 January, in the evening"
+      ],
+      "answer": 0,
+      "explain": "« le mardi vingt-neuf décembre, de neuf heures à midi ». 15 January is the deadline and 21 January the meeting."
+    },
+    {
+      "type": "conversation",
+      "q": "Why does Kayvan need the proxy form?",
+      "options": [
+        "He is selling his flat.",
+        "He doesn't like meetings.",
+        "His neighbour asked for it.",
+        "He will be in Sweden on the day of the meeting."
+      ],
+      "answer": 3,
+      "explain": "Mme Lefèvre asks if he is there on 21 January: « Non, je suis en Suède. »"
+    },
+    {
+      "type": "numbers",
+      "q": "Listen. Which date do you hear?",
+      "fr": "le seize juin",
+      "listen": true,
+      "options": [
+        "6 June",
+        "13 June",
+        "16 June",
+        "16 July"
+      ],
+      "answer": 2,
+      "explain": "seize = 16, treize = 13, six = 6. juin = June, juillet = July."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen. Which year do you hear?",
+      "fr": "mille neuf cent quatre-vingt-dix-huit",
+      "listen": true,
+      "options": [
+        "1988",
+        "1998",
+        "1978",
+        "1999"
+      ],
+      "answer": 1,
+      "explain": "mille neuf cent (1900) + quatre-vingt-dix-huit (4 × 20 + 18 = 98) = 1998."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

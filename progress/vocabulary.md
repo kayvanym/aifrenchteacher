@@ -10,8 +10,6 @@ Keep the table sorted by *Next review* (earliest first).
 | se perdre | to get lost | gå vilse | گم شدن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | en espèces | in cash | kontant | نقدی | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| enchanté(e) | pleased to meet you | trevligt att träffas | از آشنایی‌تان خوشوقتم | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| depuis longtemps | for a long time | sedan länge | از مدت‌ها پیش | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
@@ -29,8 +27,6 @@ Keep the table sorted by *Next review* (earliest first).
 | les poubelles (f) | bins, rubbish | soptunnor, sopor | سطل‌های زباله | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | la cour | courtyard | gård, innergård | حیاط | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | lentement | slowly | långsamt | آهسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le voisin du dessus | upstairs neighbour | grannen ovanpå | همسایهٔ طبقهٔ بالا | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le bruit | noise | oväsen, buller | سروصدا | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | fermé(e) | closed | stängd | بسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
@@ -135,9 +131,23 @@ Keep the table sorted by *Next review* (earliest first).
 | la date limite | deadline | sista datum | آخرین مهلت | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | le fournisseur | supplier, provider | leverantör | شرکت ارائه‌دهنده | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
 | la box (internet) | internet router | router, modem | مودم اینترنت | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
+| bruyant(e) | noisy | högljudd, bullrig | پرسروصدا | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| entendre | to hear | höra | شنیدن | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| déranger | to disturb, to bother | störa | مزاحم شدن، ناراحت کردن | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| se plaindre (de) | to complain (about) | klaga (på) | شکایت کردن (از) | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| s'excuser | to apologise | be om ursäkt | عذرخواهی کردن | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| baisser | to lower, to turn down | sänka, skruva ner | پایین آوردن، کم کردن (صدا) | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| le mur | wall | vägg | دیوار | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| le plafond | ceiling | tak (inomhus) | سقف | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| la fête | party, celebration | fest | جشن، مهمانی | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
+| tard | late | sent | دیر | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
 | le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | se renseigner | to ask for information, find out | ta reda på, fråga om information | پرس‌وجو کردن، اطلاعات گرفتن | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | suivant / suivante | next, following | nästa, följande | بعدی | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
+| enchanté(e) | pleased to meet you | trevligt att träffas | از آشنایی‌تان خوشوقتم | 2 | 2026-11-27 | 2026-12-22 | 2026-12-25 |
+| depuis longtemps | for a long time | sedan länge | از مدت‌ها پیش | 2 | 2026-11-27 | 2026-12-22 | 2026-12-25 |
+| le voisin du dessus | upstairs neighbour | grannen ovanpå | همسایهٔ طبقهٔ بالا | 2 | 2026-11-28 | 2026-12-22 | 2026-12-25 |
+| le bruit | noise | oväsen, buller | سروصدا | 2 | 2026-11-28 | 2026-12-22 | 2026-12-25 |
 | le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
 | la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |

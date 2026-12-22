@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 12 — 2026-12-22 — Du bruit chez le voisin (Noise from the neighbour)
+- **Type:** daily page
+- **Week / curriculum:** Week 2 — direct object pronouns step 5: all positions together — present (*je l'entends*), passé composé + agreement (*je l'ai entendue*), with an infinitive (*je vais la baisser*), imperative (*baissez-la / ne la baissez pas*), negation (*ils ne nous dérangent pas*) — numbers: ordinals (étage 1er–12e) + dates (le vingt-deux décembre, le neuf janvier)
+- **New words (10):** bruyant(e), entendre, déranger, se plaindre (de), s'excuser, baisser, le mur, le plafond, la fête, tard
+- **Reviewed (4):** le bruit, le voisin du dessus, depuis longtemps, enchanté(e)
+- **Page:** days/2026-12-22.html (19 quiz questions, help language: Swedish; comprehension: a neighbour's note in the hall announcing a birthday party; 2 news items: Lignes d'Azur bus/tram service on 25 Dec and 1 Jan (+ possible strike), Sharks d'Antibes 74-55 and OGC Nice 3-1 Toulouse in the Coupe de France)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–11. Quiz also practises recurring mistakes: reflexive → être (*il s'est excusé*, Q11), depuis + present (Q14 explanation), and appeler (not reflexive) in the grammar table.
+- **Notes / next time:** Day 13: last new day of week 2 — e.g. a short message/e-mail to a neighbour or the syndic, using COD pronouns + dates; Day 14 = review day for week 2 (20 questions). Many box-1 words are still overdue (la rue, au coin de, se perdre, l'indice, en espèces, Day-5 and voice-lesson words) — keep reviewing the oldest, maybe extra on the review day.
+
 ## Day 11 — 2026-12-21 — Une lettre du syndic (A letter from the building manager)
 - **Type:** daily page
 - **Week / curriculum:** Week 2 — direct object pronouns step 4: position with infinitives (*je dois le signer*, *je ne peux pas le signer*) and imperatives (*signez-le*, *ne le signez pas*, *appelez-moi*) — numbers: dates + one year (1998)

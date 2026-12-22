@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 12,
+  "date": "2026-12-22",
+  "week": 2,
+  "lang": "sv",
+  "theme": {
+    "fr": "Du bruit chez le voisin",
+    "tr": "Oväsen hos grannen"
+  },
+  "words": [
+    {
+      "fr": "bruyant(e)",
+      "tr": "högljudd, bullrig",
+      "example": "Mes voisins sont un peu bruyants le samedi soir.",
+      "example_tr": "Mina grannar är lite högljudda på lördagskvällarna."
+    },
+    {
+      "fr": "entendre",
+      "tr": "höra",
+      "example": "J'entends la télé de mon voisin.",
+      "example_tr": "Jag hör grannens tv."
+    },
+    {
+      "fr": "déranger",
+      "tr": "störa",
+      "example": "Excusez-moi de vous déranger.",
+      "example_tr": "Ursäkta att jag stör."
+    },
+    {
+      "fr": "se plaindre (de)",
+      "tr": "klaga (på)",
+      "example": "Je ne veux pas me plaindre, mais la musique est trop forte.",
+      "example_tr": "Jag vill inte klaga, men musiken är för hög."
+    },
+    {
+      "fr": "s'excuser",
+      "tr": "be om ursäkt",
+      "example": "Le voisin s'est excusé pour le bruit.",
+      "example_tr": "Grannen bad om ursäkt för oväsendet."
+    },
+    {
+      "fr": "baisser",
+      "tr": "sänka, skruva ner",
+      "example": "Pouvez-vous baisser la musique, s'il vous plaît ?",
+      "example_tr": "Kan ni skruva ner musiken, tack?"
+    },
+    {
+      "fr": "le mur",
+      "tr": "vägg",
+      "example": "Les murs sont très fins dans cet immeuble.",
+      "example_tr": "Väggarna är väldigt tunna i det här huset."
+    },
+    {
+      "fr": "le plafond",
+      "tr": "tak (inne i ett rum)",
+      "example": "Le bruit vient du plafond : c'est le voisin du dessus.",
+      "example_tr": "Ljudet kommer från taket: det är grannen ovanpå."
+    },
+    {
+      "fr": "la fête",
+      "tr": "fest",
+      "example": "Samedi, nos voisins ont fait une fête jusqu'à minuit.",
+      "example_tr": "I lördags hade våra grannar fest till midnatt."
+    },
+    {
+      "fr": "tard",
+      "tr": "sent",
+      "example": "Il est tard, je vais me coucher.",
+      "example_tr": "Det är sent, jag ska gå och lägga mig."
+    },
+    {
+      "fr": "le bruit",
+      "tr": "oväsen, buller, ljud",
+      "example": "Il y a beaucoup de bruit dans la cour ce soir.",
+      "example_tr": "Det är mycket oväsen på gården i kväll.",
+      "review": true
+    },
+    {
+      "fr": "le voisin du dessus",
+      "tr": "grannen ovanpå",
+      "example": "Le voisin du dessus a un grand chien.",
+      "example_tr": "Grannen ovanpå har en stor hund.",
+      "review": true
+    },
+    {
+      "fr": "depuis longtemps",
+      "tr": "sedan länge, länge",
+      "example": "Vous habitez ici depuis longtemps ?",
+      "example_tr": "Har ni bott här länge?",
+      "review": true
+    },
+    {
+      "fr": "enchanté(e)",
+      "tr": "trevligt att träffas",
+      "example": "Enchanté, je suis votre nouveau voisin.",
+      "example_tr": "Trevligt att träffas, jag är er nya granne.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Je l'entends, je l'ai entendue, je vais la baisser : le pronom COD partout",
+    "intro": "Le, la, l', les (och me, te, nous, vous) ersätter ett objekt, så att du inte behöver säga det två gånger. I dag samlar vi allt: var står pronomenet i presens, i passé composé, med en infinitiv och i en uppmaning?",
+    "rules": [
+      "Presens: pronomenet står före verbet. J'entends la musique. → Je l'entends.",
+      "Passé composé: pronomenet står före avoir, och participet böjs efter le/la/les. La musique ? Je l'ai entendue.",
+      "Verb + infinitiv (aller, pouvoir, devoir, vouloir): pronomenet står före infinitiven. Je vais la baisser.",
+      "Uppmaning: pronomenet står efter verbet, med bindestreck. Baissez-la ! Men nekande: Ne la baissez pas !",
+      "Med ne … pas: ne + pronomen + verb (eller avoir) + pas. Je ne l'entends pas. Je ne l'ai pas entendue."
+    ],
+    "table": {
+      "caption": "appeler (ringa till) — le voisin, la voisine, les voisins",
+      "headers": [
+        "",
+        "le voisin (m)",
+        "la voisine (f)",
+        "les voisins (pl)"
+      ],
+      "rows": [
+        [
+          "presens",
+          "je l'appelle",
+          "je l'appelle",
+          "je les appelle"
+        ],
+        [
+          "passé composé",
+          "je l'ai appelé",
+          "je l'ai appelée",
+          "je les ai appelés"
+        ],
+        [
+          "+ infinitiv",
+          "je vais l'appeler",
+          "je vais l'appeler",
+          "je vais les appeler"
+        ],
+        [
+          "uppmaning +",
+          "Appelez-le !",
+          "Appelez-la !",
+          "Appelez-les !"
+        ],
+        [
+          "uppmaning −",
+          "Ne l'appelez pas !",
+          "Ne l'appelez pas !",
+          "Ne les appelez pas !"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "La musique ? Je l'entends tous les soirs.",
+        "tr": "Musiken? Jag hör den varje kväll.",
+        "note": "presens → l' före verbet"
+      },
+      {
+        "fr": "La fête ? Oui, je l'ai entendue jusqu'à deux heures.",
+        "tr": "Festen? Ja, jag hörde den till klockan två.",
+        "note": "passé composé → l' före avoir · la fête (f) → entendue"
+      },
+      {
+        "fr": "Le voisin du dessus ? Je vais le voir ce soir.",
+        "tr": "Grannen ovanpå? Jag ska träffa honom i kväll.",
+        "note": "aller + infinitiv → le före voir"
+      },
+      {
+        "fr": "La télé ? Baissez-la, s'il vous plaît !",
+        "tr": "Tv:n? Skruva ner den, tack!",
+        "note": "uppmaning → -la efter verbet"
+      },
+      {
+        "fr": "Les enfants ? Non, ils ne nous dérangent pas.",
+        "tr": "Barnen? Nej, de stör oss inte.",
+        "note": "nous före verbet, ne … pas runt omkring"
+      }
+    ],
+    "watch_out": {
+      "wrong": "La musique ? Je l'ai entendu.",
+      "right": "La musique ? Je l'ai entendue.",
+      "why": "När la/les står före avoir, böjs participet efter det: la musique (f) → entendue. Man hör ingen skillnad, men man ser den i skrift."
+    }
+  },
+  "reading": {
+    "title": "Une nuit bruyante",
+    "lines": [
+      {
+        "fr": "Samedi soir, le voisin du dessus a fait une grande fête.",
+        "tr": "I lördags kväll hade grannen ovanpå en stor fest."
+      },
+      {
+        "fr": "Léa a entendu la musique jusqu'à deux heures du matin.",
+        "tr": "Léa hörde musiken till klockan två på natten."
+      },
+      {
+        "fr": "Les murs sont fins, alors elle l'a entendue dans sa chambre.",
+        "tr": "Väggarna är tunna, så hon hörde den i sitt sovrum."
+      },
+      {
+        "fr": "Dimanche, elle est montée au troisième étage pour le voir.",
+        "tr": "På söndagen gick hon upp till tredje våningen för att träffa honom."
+      },
+      {
+        "fr": "Le voisin s'est excusé et il a dit : « La prochaine fois, je vais vous prévenir ! »",
+        "tr": "Grannen bad om ursäkt och sa: ”Nästa gång ska jag säga till er i förväg!”"
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Chers voisins…",
+    "kind": "Un petit mot dans le hall",
+    "text": [
+      "Chers voisins, je m'appelle Thomas et j'habite au quatrième étage, appartement 12.",
+      "Samedi 9 janvier, je fête mon anniversaire chez moi avec des amis.",
+      "Nous allons faire un peu de bruit, mais la fête va finir à minuit.",
+      "Je m'excuse d'avance.",
+      "Si la musique vous dérange, ne restez pas dans votre lit : appelez-moi !",
+      "Vous pouvez aussi sonner à ma porte, et je vais baisser le son tout de suite.",
+      "Et vous êtes invités ! Venez boire un verre avec nous à partir de vingt heures.",
+      "Merci pour votre compréhension et bonne année à tous !"
+    ],
+    "text_tr": "Kära grannar, jag heter Thomas och bor på fjärde våningen, lägenhet 12. Lördagen den 9 januari firar jag min födelsedag hemma med några vänner. Vi kommer att föra lite oväsen, men festen slutar vid midnatt. Jag ber om ursäkt i förväg. Om musiken stör er, ligg inte kvar i sängen: ring mig! Ni kan också ringa på min dörr, så skruvar jag ner ljudet direkt. Och ni är bjudna! Kom och ta ett glas med oss från klockan åtta på kvällen. Tack för er förståelse och gott nytt år allihop!",
+    "questions": [
+      {
+        "q": "Pourquoi Thomas écrit ce petit mot ?",
+        "options": [
+          "Il déménage samedi.",
+          "Il veut se plaindre du bruit.",
+          "Il fait une fête samedi.",
+          "Il a perdu ses clés."
+        ],
+        "answer": 2,
+        "explain": "Mening 2: « Samedi 9 janvier, je fête mon anniversaire chez moi ». Thomas klagar inte – han säger till i förväg."
+      },
+      {
+        "q": "Où habite Thomas ?",
+        "options": [
+          "Au rez-de-chaussée.",
+          "Au quatrième étage.",
+          "Au deuxième étage.",
+          "Au douzième étage."
+        ],
+        "answer": 1,
+        "explain": "Mening 1: « j'habite au quatrième étage, appartement 12 ». 12 är lägenhetens nummer, inte våningen."
+      },
+      {
+        "q": "À quelle heure la fête va finir ?",
+        "options": [
+          "À minuit.",
+          "À vingt heures.",
+          "À deux heures du matin.",
+          "À dix heures du soir."
+        ],
+        "answer": 0,
+        "explain": "Mening 3: « la fête va finir à minuit ». Klockan tjugo (20.00) börjar festen för grannarna."
+      },
+      {
+        "q": "Si la musique dérange un voisin, qu'est-ce qu'il peut faire ?",
+        "options": [
+          "Appeler le syndic.",
+          "Baisser le son chez lui.",
+          "Rester dans son lit.",
+          "Appeler Thomas ou sonner chez lui."
+        ],
+        "answer": 3,
+        "explain": "Mening 5 och 6: « appelez-moi ! » och « Vous pouvez aussi sonner à ma porte »."
+      },
+      {
+        "q": "Qu'est-ce que Thomas propose aux voisins ?",
+        "options": [
+          "De faire la fête chez eux.",
+          "De venir boire un verre.",
+          "D'apporter de la musique.",
+          "De partir à minuit."
+        ],
+        "answer": 1,
+        "explain": "Mening 7: « Venez boire un verre avec nous à partir de vingt heures »."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Nice : les bus et les trams pendant les fêtes",
+      "title_tr": "Nice: bussar och spårvagnar under helgerna",
+      "place": "Nice",
+      "date": "2026-12-21",
+      "lines": [
+        {
+          "fr": "Le 25 décembre et le 1er janvier, vingt-sept lignes de bus et de navettes de Lignes d'Azur ne vont pas circuler.",
+          "tr": "Den 25 december och den 1 januari går 27 buss- och skyttelbusslinjer hos Lignes d'Azur inte."
+        },
+        {
+          "fr": "Les autres lignes et les trams ont les horaires du dimanche.",
+          "tr": "De andra linjerna och spårvagnarna går enligt söndagstidtabell."
+        },
+        {
+          "fr": "Attention : deux syndicats ont annoncé une grève possible le 24, le 25 et le 31 décembre et le 1er janvier.",
+          "tr": "Obs: två fackförbund har varslat om en möjlig strejk den 24, 25 och 31 december och den 1 januari."
+        },
+        {
+          "fr": "Avant de partir, vérifiez les horaires !",
+          "tr": "Kontrollera tidtabellerna innan du åker!"
+        }
+      ],
+      "source": {
+        "name": "Nice Mag",
+        "url": "https://www.nicemag.fr/article/8463/nice-lignes-azur-modifie-reseau-fetes"
+      }
+    },
+    {
+      "title": "Sport : deux victoires pour Antibes et Nice",
+      "title_tr": "Sport: två segrar för Antibes och Nice",
+      "place": "Antibes / Nice",
+      "date": "2026-12-18",
+      "lines": [
+        {
+          "fr": "Vendredi, les Sharks d'Antibes ont gagné leur match de basket contre Saint-Chamond-Andrézieux, 74 à 55.",
+          "tr": "I fredags vann Sharks från Antibes sin basketmatch mot Saint-Chamond-Andrézieux med 74–55."
+        },
+        {
+          "fr": "Le même soir, l'OGC Nice a battu Toulouse 3 à 1 en Coupe de France, à l'Allianz Riviera.",
+          "tr": "Samma kväll slog OGC Nice Toulouse med 3–1 i franska cupen, på Allianz Riviera."
+        },
+        {
+          "fr": "Au prochain tour, Nice va jouer contre Bayonne.",
+          "tr": "I nästa omgång ska Nice spela mot Bayonne."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/sports/resultats-sportifs-week-end-cote-azur-18-20-decembre-2026/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Un problème de bruit",
+    "situation": "Det är söndag förmiddag. Léa bor på andra våningen. Efter en högljudd natt knackar hon på hos grannen ovanpå, Monsieur Martin.",
+    "lines": [
+      {
+        "speaker": "Léa",
+        "fr": "Bonjour, monsieur. Excusez-moi de vous déranger. J'habite au deuxième étage.",
+        "tr": "Hej. Ursäkta att jag stör. Jag bor på andra våningen."
+      },
+      {
+        "speaker": "M. Martin",
+        "fr": "Ah, bonjour, enchanté ! Vous habitez ici depuis longtemps ?",
+        "tr": "Å, hej, trevligt att träffas! Har ni bott här länge?"
+      },
+      {
+        "speaker": "Léa",
+        "fr": "Depuis deux mois. Euh… hier soir, il y avait beaucoup de bruit.",
+        "tr": "I två månader. Öh… i går kväll var det mycket oväsen."
+      },
+      {
+        "speaker": "M. Martin",
+        "fr": "Oh, la musique ? Vous l'avez entendue ?",
+        "tr": "Åh, musiken? Hörde ni den?"
+      },
+      {
+        "speaker": "Léa",
+        "fr": "Oui, je l'ai entendue jusqu'à deux heures du matin. Les murs sont très fins !",
+        "tr": "Ja, jag hörde den till klockan två på natten. Väggarna är väldigt tunna!"
+      },
+      {
+        "speaker": "M. Martin",
+        "fr": "Je suis vraiment désolé. C'était l'anniversaire de ma fille.",
+        "tr": "Jag är verkligen ledsen. Det var min dotters födelsedag."
+      },
+      {
+        "speaker": "Léa",
+        "fr": "Ce n'est pas grave, mais la prochaine fois, prévenez-moi, s'il vous plaît.",
+        "tr": "Det gör inget, men nästa gång, säg till mig i förväg, tack."
+      },
+      {
+        "speaker": "M. Martin",
+        "fr": "Bien sûr, je vais vous prévenir. Et la prochaine fois, venez à la fête !",
+        "tr": "Självklart, jag ska säga till er. Och nästa gång, kom på festen!"
+      },
+      {
+        "speaker": "Léa",
+        "fr": "Avec plaisir ! Bonne journée, monsieur.",
+        "tr": "Gärna! Ha en bra dag."
+      },
+      {
+        "speaker": "M. Martin",
+        "fr": "Bonne journée, et encore pardon !",
+        "tr": "Ha en bra dag, och förlåt igen!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 1,
+      "fr": "le premier étage",
+      "hint": "lö prömjé etasch — 1:a våningen; bara 1 har en egen form"
+    },
+    {
+      "n": 2,
+      "fr": "le deuxième étage",
+      "hint": "lö dözjäm etasch — x uttalas som z"
+    },
+    {
+      "n": 3,
+      "fr": "le troisième étage",
+      "hint": "lö troazjäm etasch"
+    },
+    {
+      "n": 4,
+      "fr": "le quatrième étage",
+      "hint": "lö katrijäm etasch — e i quatre faller bort"
+    },
+    {
+      "n": 5,
+      "fr": "le cinquième étage",
+      "hint": "lö sänkjäm etasch — cinq + u + ième"
+    },
+    {
+      "n": 9,
+      "fr": "le neuvième étage",
+      "hint": "lö növjäm etasch — f i neuf blir v"
+    },
+    {
+      "n": 12,
+      "fr": "le douzième étage",
+      "hint": "lö duzjäm etasch — e i douze faller bort"
+    },
+    {
+      "n": 22,
+      "fr": "le vingt-deux décembre",
+      "hint": "lö vänt-dö desambr — i dag; datum med vanliga tal"
+    },
+    {
+      "n": 9,
+      "fr": "le neuf janvier",
+      "hint": "lö nöf schanvjé — datum: neuf, inte neuvième"
+    },
+    {
+      "n": 31,
+      "fr": "le trente et un décembre",
+      "hint": "lö trant-e-än desambr — nyårsafton"
+    },
+    {
+      "n": 1,
+      "fr": "le premier janvier",
+      "hint": "lö prömjé schanvjé — nyårsdagen"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad betyder « déranger » ?",
+      "options": [
+        "städa",
+        "flytta",
+        "störa",
+        "sova"
+      ],
+      "answer": 2,
+      "explain": "déranger = störa. « Excusez-moi de vous déranger » = Ursäkta att jag stör."
+    },
+    {
+      "type": "vocab",
+      "q": "Du vill att grannen skruvar ner musiken. Vilket verb passar?",
+      "fr": "Pouvez-vous ___ la musique, s'il vous plaît ?",
+      "options": [
+        "baisser",
+        "bouger",
+        "laisser",
+        "boire"
+      ],
+      "answer": 0,
+      "explain": "baisser = sänka, skruva ner: baisser la musique, baisser le son."
+    },
+    {
+      "type": "vocab",
+      "q": "Vilket ord betyder « tak » (inne i ett rum)?",
+      "options": [
+        "le mur",
+        "le plancher",
+        "l'étage",
+        "le plafond"
+      ],
+      "answer": 3,
+      "explain": "le plafond = taket i ett rum. le mur = vägg, le plancher = golv, l'étage = våning."
+    },
+    {
+      "type": "vocab",
+      "q": "Vad betyder « bruyant » ?",
+      "options": [
+        "tyst, lugn",
+        "högljudd, bullrig",
+        "trött",
+        "snäll"
+      ],
+      "answer": 1,
+      "explain": "bruyant kommer från le bruit (oväsen). Des voisins bruyants = högljudda grannar. Motsats: calme."
+    },
+    {
+      "type": "vocab",
+      "q": "Du träffar en ny granne för första gången. Vad säger du?",
+      "options": [
+        "Bon appétit !",
+        "À vos souhaits !",
+        "Enchanté !",
+        "Pardon !"
+      ],
+      "answer": 2,
+      "explain": "Enchanté(e) = trevligt att träffas. En kvinna skriver enchantée (uttalet är detsamma)."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt form (presens).",
+      "fr": "La musique ? Je ___ tous les soirs.",
+      "options": [
+        "l'entends",
+        "entends la",
+        "la j'entends",
+        "entends-la"
+      ],
+      "answer": 0,
+      "explain": "I presens står pronomenet före verbet: je + l' + entends. la → l' före vokal."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt form (passé composé).",
+      "fr": "La fête ? Je ___ jusqu'à deux heures.",
+      "options": [
+        "l'ai entendu",
+        "ai l'entendue",
+        "la suis entendue",
+        "l'ai entendue"
+      ],
+      "answer": 3,
+      "explain": "Pronomenet står före avoir (la → l'). Eftersom la fête är femininum och står före avoir: entendue (+e)."
+    },
+    {
+      "type": "grammar",
+      "q": "« Grannen ovanpå? Jag ska träffa honom i kväll. »",
+      "fr": "Le voisin du dessus ? ___",
+      "options": [
+        "Je le vais voir ce soir.",
+        "Je vais le voir ce soir.",
+        "Je vais voir le ce soir.",
+        "Je vais voir-le ce soir."
+      ],
+      "answer": 1,
+      "explain": "Med verb + infinitiv står pronomenet direkt före infinitiven: je vais le voir."
+    },
+    {
+      "type": "grammar",
+      "q": "Be grannen (vous) skruva ner den (la télé).",
+      "options": [
+        "La baissez !",
+        "Baissez-le !",
+        "Baissez-la !",
+        "Baissez-elle !"
+      ],
+      "answer": 2,
+      "explain": "I en jakande uppmaning står pronomenet efter verbet med bindestreck. la télé (f) → -la."
+    },
+    {
+      "type": "grammar",
+      "q": "« Barnen? Nej, de stör oss inte. »",
+      "fr": "Les enfants ? Non, ils ___.",
+      "options": [
+        "ne nous dérangent pas",
+        "nous ne dérangent pas",
+        "ne dérangent pas nous",
+        "ne nous pas dérangent"
+      ],
+      "answer": 0,
+      "explain": "ne + pronomen + verb + pas: ils ne nous dérangent pas. Pronomenet stannar alltid tätt före verbet."
+    },
+    {
+      "type": "grammar",
+      "q": "Ett fel du har gjort förut: « Grannen bad om ursäkt i går. »",
+      "fr": "Hier, le voisin ___ pour le bruit.",
+      "options": [
+        "a excusé",
+        "s'est excusé",
+        "s'a excusé",
+        "est excusé"
+      ],
+      "answer": 1,
+      "explain": "s'excuser är reflexivt → alltid être i passé composé: il s'est excusé, elle s'est excusée."
+    },
+    {
+      "type": "reading",
+      "q": "Texten « Une nuit bruyante »: hur länge spelades musiken?",
+      "options": [
+        "till klockan två på natten",
+        "till midnatt",
+        "till klockan tio på kvällen",
+        "hela söndagen"
+      ],
+      "answer": 0,
+      "explain": "« Léa a entendu la musique jusqu'à deux heures du matin. » jusqu'à = till (och med)."
+    },
+    {
+      "type": "reading",
+      "q": "Texten « Une nuit bruyante »: vad gjorde Léa på söndagen?",
+      "options": [
+        "Hon ringde förvaltaren.",
+        "Hon hade själv fest.",
+        "Hon flyttade.",
+        "Hon gick upp till grannen."
+      ],
+      "answer": 3,
+      "explain": "« Elle est montée au troisième étage pour le voir. » le = grannen. monter utan objekt → être."
+    },
+    {
+      "type": "conversation",
+      "q": "Hur länge har Léa bott i huset?",
+      "options": [
+        "i två år",
+        "i två månader",
+        "sedan länge",
+        "i två veckor"
+      ],
+      "answer": 1,
+      "explain": "« Depuis deux mois. » depuis + tid = sedan/i (och det är fortfarande sant), därför presens: vous habitez ici depuis…"
+    },
+    {
+      "type": "conversation",
+      "q": "Varför var det fest hos Monsieur Martin?",
+      "options": [
+        "Hans dotter fyllde år.",
+        "Han hade flyttat in.",
+        "Det var nyårsafton.",
+        "Han hade fått nytt jobb."
+      ],
+      "answer": 0,
+      "explain": "« C'était l'anniversaire de ma fille. » l'anniversaire = födelsedag."
+    },
+    {
+      "type": "conversation",
+      "q": "Vad ber Léa grannen om?",
+      "options": [
+        "Att ringa polisen.",
+        "Att flytta.",
+        "Att säga till i förväg nästa gång.",
+        "Att stänga fönstret."
+      ],
+      "answer": 2,
+      "explain": "« La prochaine fois, prévenez-moi. » prévenir = säga till i förväg. Uppmaning + me → -moi."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna. Vilken våning hör du?",
+      "fr": "le cinquième étage",
+      "listen": true,
+      "options": [
+        "4:e våningen",
+        "5:e våningen",
+        "15:e våningen",
+        "6:e våningen"
+      ],
+      "answer": 1,
+      "explain": "cinquième = femte (5:e). 15:e = quinzième, 4:e = quatrième, 6:e = sixième."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur säger man « första våningen »?",
+      "options": [
+        "le unième étage",
+        "le une étage",
+        "la première étage",
+        "le premier étage"
+      ],
+      "answer": 3,
+      "explain": "1:a = premier (m) / première (f). étage är maskulinum → le premier étage. Men: la première fois."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur säger man dagens datum, 22 december?",
+      "options": [
+        "le vingt-deux décembre",
+        "le vingt-deuxième décembre",
+        "le deux décembre",
+        "le douze décembre"
+      ],
+      "answer": 0,
+      "explain": "I datum använder man vanliga tal (le vingt-deux), aldrig ordningstal – utom den första: le premier janvier."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

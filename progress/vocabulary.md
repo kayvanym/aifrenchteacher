@@ -5,11 +5,7 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| la rue | street | gata | خیابان | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| au coin de | at the corner of | i hörnet av | سرِ نبشِ | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| se perdre | to get lost | gå vilse | گم شدن | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
-| en espèces | in cash | kontant | نقدی | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
@@ -145,9 +141,23 @@ Keep the table sorted by *Next review* (earliest first).
 | se renseigner | to ask for information, find out | ta reda på, fråga om information | پرس‌وجو کردن، اطلاعات گرفتن | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | suivant / suivante | next, following | nästa, följande | بعدی | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
+| le courriel | e-mail | mejl, e-post | ایمیل | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| l'objet (m) | subject line (of an e-mail); object | ämnesrad; sak | موضوعِ ایمیل؛ شیء | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| signaler | to report (a problem) | anmäla, rapportera | گزارش دادن، اطلاع دادن | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| la lumière | light, lighting | ljus, belysning | نور، روشنایی | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| l'ampoule (f) | light bulb | glödlampa | لامپ | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| le parking | car park, garage | parkering, garage | پارکینگ | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| rappeler | to call back | ringa tillbaka | دوباره تماس گرفتن، زنگ زدن | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| joindre | to reach (someone, by phone) | nå (någon) | تماس گرفتن با، دسترسی پیدا کردن به | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| cordialement | kind regards (end of an e-mail) | vänliga hälsningar | با احترام | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
+| dès que possible | as soon as possible | så snart som möjligt | در اسرع وقت | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | enchanté(e) | pleased to meet you | trevligt att träffas | از آشنایی‌تان خوشوقتم | 2 | 2026-11-27 | 2026-12-22 | 2026-12-25 |
 | depuis longtemps | for a long time | sedan länge | از مدت‌ها پیش | 2 | 2026-11-27 | 2026-12-22 | 2026-12-25 |
 | le voisin du dessus | upstairs neighbour | grannen ovanpå | همسایهٔ طبقهٔ بالا | 2 | 2026-11-28 | 2026-12-22 | 2026-12-25 |
 | le bruit | noise | oväsen, buller | سروصدا | 2 | 2026-11-28 | 2026-12-22 | 2026-12-25 |
+| la rue | street | gata | خیابان | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
+| au coin de | at the corner of | i hörnet av | سرِ نبشِ | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
+| se perdre | to get lost | gå vilse | گم شدن | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
+| en espèces | in cash | kontant | نقدی | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
 | la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |

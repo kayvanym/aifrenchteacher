@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 13 — 2026-12-23 — Un courriel au syndic (A message to the building manager)
+- **Type:** daily page
+- **Week / curriculum:** Week 2 — direct object pronouns step 6: COD pronouns in polite messages — people (*je vous remercie, pouvez-vous me rappeler ?, contactez-moi*) and things (*la panne ? je l'ai signalée*), *me* → *moi* only in the affirmative imperative — numbers: dates (23, 24, 25, 28, 31 décembre, le premier janvier, 2027) + office hours (9 h, 17 h)
+- **New words (10):** le courriel, l'objet, signaler, la lumière, l'ampoule, le parking, rappeler, joindre, cordialement, dès que possible
+- **Reviewed (4):** la rue, au coin de, se perdre, en espèces
+- **Page:** days/2026-12-23.html (19 quiz questions, help language: Swedish; comprehension: the syndic's e-mail reply about the broken car-park lights; 2 news items: Antibes Christmas village at the Pré des Pêcheurs (until 3 Jan) + Father Christmas letterbox, RC Cannes volleyball 3-0 win at Saint-Dié)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–12. Quiz also practises recurring mistakes: reflexive → être + agreement (*Nadia s'est perdue*, Q11), depuis + present (Q12), appeler vs s'appeler (Q2), en espèces vs espace (Q5).
+- **Notes / next time:** Day 14 = review day for week 2 (20 questions): all COD positions (present, passé composé + agreement, infinitive, imperative, negation), ordinals and dates; reading text mixing the week (neighbours, common areas, syndic letter, noise, e-mail). Still overdue in box 1: l'indice and the Day-5/voice-lesson words (la plage, le port, la vieille ville, les poubelles, la cour…) — review several on the review day.
+
 ## Day 12 — 2026-12-22 — Du bruit chez le voisin (Noise from the neighbour)
 - **Type:** daily page
 - **Week / curriculum:** Week 2 — direct object pronouns step 5: all positions together — present (*je l'entends*), passé composé + agreement (*je l'ai entendue*), with an infinitive (*je vais la baisser*), imperative (*baissez-la / ne la baissez pas*), negation (*ils ne nous dérangent pas*) — numbers: ordinals (étage 1er–12e) + dates (le vingt-deux décembre, le neuf janvier)

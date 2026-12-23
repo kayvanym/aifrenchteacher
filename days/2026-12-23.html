@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 13,
+  "date": "2026-12-23",
+  "week": 2,
+  "lang": "sv",
+  "theme": {
+    "fr": "Un courriel au syndic",
+    "tr": "Ett mejl till förvaltaren"
+  },
+  "words": [
+    {
+      "fr": "le courriel",
+      "tr": "mejl, e-post",
+      "example": "J'ai envoyé un courriel au syndic ce matin.",
+      "example_tr": "Jag skickade ett mejl till förvaltaren i morse."
+    },
+    {
+      "fr": "l'objet (m)",
+      "tr": "ämnesrad (i ett mejl); sak",
+      "example": "N'oubliez pas d'écrire l'objet du courriel.",
+      "example_tr": "Glöm inte att skriva mejlets ämnesrad."
+    },
+    {
+      "fr": "signaler",
+      "tr": "anmäla, rapportera (ett fel)",
+      "example": "Je voudrais signaler une panne au parking.",
+      "example_tr": "Jag skulle vilja anmäla ett fel i garaget."
+    },
+    {
+      "fr": "la lumière",
+      "tr": "ljus, belysning",
+      "example": "La lumière de l'escalier ne marche pas.",
+      "example_tr": "Belysningen i trapphuset fungerar inte."
+    },
+    {
+      "fr": "l'ampoule (f)",
+      "tr": "glödlampa",
+      "example": "Le gardien a changé l'ampoule du hall.",
+      "example_tr": "Fastighetsskötaren bytte glödlampan i entrén."
+    },
+    {
+      "fr": "le parking",
+      "tr": "parkering, garage",
+      "example": "Je laisse ma voiture au parking de la résidence.",
+      "example_tr": "Jag ställer bilen i husets garage."
+    },
+    {
+      "fr": "rappeler",
+      "tr": "ringa tillbaka",
+      "example": "Pouvez-vous me rappeler cet après-midi ?",
+      "example_tr": "Kan ni ringa tillbaka till mig i eftermiddag?"
+    },
+    {
+      "fr": "joindre",
+      "tr": "nå (någon, t.ex. i telefon)",
+      "example": "Vous pouvez me joindre au bureau le matin.",
+      "example_tr": "Ni kan nå mig på kontoret på förmiddagen."
+    },
+    {
+      "fr": "cordialement",
+      "tr": "vänliga hälsningar (i slutet av ett mejl)",
+      "example": "Je termine mon courriel par « Cordialement ».",
+      "example_tr": "Jag avslutar mitt mejl med « Vänliga hälsningar »."
+    },
+    {
+      "fr": "dès que possible",
+      "tr": "så snart som möjligt",
+      "example": "Merci de me répondre dès que possible.",
+      "example_tr": "Tack för att ni svarar så snart som möjligt."
+    },
+    {
+      "fr": "la rue",
+      "tr": "gata",
+      "example": "Il y a une quincaillerie dans notre rue.",
+      "example_tr": "Det finns en järnhandel på vår gata.",
+      "review": true
+    },
+    {
+      "fr": "au coin de",
+      "tr": "i hörnet av",
+      "example": "La boulangerie est au coin de la rue.",
+      "example_tr": "Bageriet ligger i gathörnet.",
+      "review": true
+    },
+    {
+      "fr": "se perdre",
+      "tr": "gå vilse",
+      "example": "Hier soir, je me suis perdu dans le parking.",
+      "example_tr": "I går kväll gick jag vilse i garaget.",
+      "review": true
+    },
+    {
+      "fr": "en espèces",
+      "tr": "kontant",
+      "example": "Ce petit magasin accepte seulement les paiements en espèces.",
+      "example_tr": "Den här lilla butiken tar bara emot kontant betalning.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "« Pouvez-vous me rappeler ? » : les pronoms COD dans un courriel",
+    "intro": "I ett artigt mejl eller meddelande använder man ofta objektspronomen: vous och me för personer (vous = ni, artigt), le, la, les för saker. Så slipper du upprepa ord, och texten blir kort och naturlig.",
+    "rules": [
+      "Personer: me (mig) och vous (er/ni) står före verbet. Je vous remercie. Le syndic m'a appelé.",
+      "Saker: le, la, l', les ersätter ett ord som redan nämnts. La panne ? Je la signale aujourd'hui.",
+      "Med pouvoir / aller / devoir + infinitiv står pronomenet före infinitiven. Pouvez-vous me rappeler ? Il va la réparer.",
+      "Uppmaning (jakande): pronomenet efter verbet, och me blir moi. Rappelez-moi ! Prévenez-moi !",
+      "Passé composé: la/les före avoir → participet böjs. L'ampoule ? Le gardien l'a changée."
+    ],
+    "table": {
+      "caption": "Personer (me, vous) och saker (la panne → la)",
+      "headers": [
+        "",
+        "personer",
+        "saker"
+      ],
+      "rows": [
+        [
+          "presens",
+          "je vous remercie",
+          "je la signale"
+        ],
+        [
+          "passé composé",
+          "il m'a rappelé(e)",
+          "je l'ai signalée"
+        ],
+        [
+          "+ infinitiv",
+          "pouvez-vous me rappeler ?",
+          "pouvez-vous la réparer ?"
+        ],
+        [
+          "uppmaning +",
+          "Rappelez-moi !",
+          "Réparez-la !"
+        ],
+        [
+          "nekande",
+          "il ne m'a pas rappelé(e)",
+          "ils ne l'ont pas réparée"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Je vous remercie pour votre réponse.",
+        "tr": "Jag tackar er för ert svar.",
+        "note": "remercier quelqu'un → vous före verbet"
+      },
+      {
+        "fr": "Pouvez-vous me rappeler dès que possible ?",
+        "tr": "Kan ni ringa tillbaka till mig så snart som möjligt?",
+        "note": "pouvoir + infinitiv → me före rappeler"
+      },
+      {
+        "fr": "La panne ? Je l'ai signalée hier.",
+        "tr": "Felet? Jag anmälde det i går.",
+        "note": "la panne (f) före avoir → signalée"
+      },
+      {
+        "fr": "Les ampoules ? L'électricien va les changer lundi.",
+        "tr": "Glödlamporna? Elektrikern ska byta dem på måndag.",
+        "note": "aller + infinitiv → les före changer"
+      },
+      {
+        "fr": "Si vous avez une question, contactez-moi.",
+        "tr": "Om ni har en fråga, kontakta mig.",
+        "note": "jakande uppmaning → -moi efter verbet"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Pouvez-vous rappeler moi ?",
+      "right": "Pouvez-vous me rappeler ?",
+      "why": "Före en infinitiv står pronomenet framför verbet: me rappeler. Formen moi efter verbet används bara i en jakande uppmaning: Rappelez-moi !"
+    }
+  },
+  "reading": {
+    "title": "Pas de lumière au parking",
+    "lines": [
+      {
+        "fr": "La lumière du parking est en panne depuis trois jours.",
+        "tr": "Belysningen i garaget har varit trasig i tre dagar."
+      },
+      {
+        "fr": "Hier soir, je me suis perdu dans le noir et je n'ai pas trouvé ma voiture !",
+        "tr": "I går kväll gick jag vilse i mörkret och hittade inte min bil!"
+      },
+      {
+        "fr": "Ce matin, j'ai écrit un courriel au syndic pour signaler la panne.",
+        "tr": "I morse skrev jag ett mejl till förvaltaren för att anmäla felet."
+      },
+      {
+        "fr": "Dans l'objet, j'ai mis : « Panne de lumière au parking ».",
+        "tr": "I ämnesraden skrev jag: « Fel på belysningen i garaget »."
+      },
+      {
+        "fr": "Le syndic l'a lu, et il va me rappeler dès que possible.",
+        "tr": "Förvaltaren har läst det, och han ska ringa tillbaka till mig så snart som möjligt."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "La réponse du syndic",
+    "kind": "Un e-mail",
+    "text": [
+      "Bonjour Monsieur, merci pour votre courriel du 23 décembre.",
+      "Nous avons bien noté la panne de lumière au parking.",
+      "L'électricien ne peut pas venir avant Noël, mais il va passer le lundi 28 décembre à dix heures.",
+      "Il va changer les ampoules et vérifier le compteur.",
+      "En attendant, le gardien a mis deux lampes près de l'entrée du parking.",
+      "Ne les déplacez pas, s'il vous plaît.",
+      "Si vous avez une autre question, vous pouvez me joindre au bureau du lundi au vendredi, de 9 h à 17 h.",
+      "Cordialement, Sophie Martin, Cabinet Azur Gestion"
+    ],
+    "text_tr": "Hej, tack för ert mejl från den 23 december. Vi har noterat felet på belysningen i garaget. Elektrikern kan inte komma före jul, men han kommer måndagen den 28 december klockan tio. Han ska byta glödlamporna och kontrollera elmätaren. Under tiden har fastighetsskötaren ställt två lampor nära garagets ingång. Flytta dem inte, tack. Om ni har en annan fråga kan ni nå mig på kontoret måndag till fredag, kl. 9–17. Vänliga hälsningar, Sophie Martin, Cabinet Azur Gestion",
+    "questions": [
+      {
+        "q": "Quand est-ce que l'électricien va venir ?",
+        "options": [
+          "Avant Noël",
+          "Le lundi 28 décembre",
+          "Le 23 décembre",
+          "Le vendredi"
+        ],
+        "answer": 1,
+        "explain": "Mening 3: « il va passer le lundi 28 décembre à dix heures ». Han kan inte komma före jul."
+      },
+      {
+        "q": "Qu'est-ce que l'électricien va faire ?",
+        "options": [
+          "Changer les ampoules et vérifier le compteur",
+          "Réparer l'ascenseur",
+          "Changer la serrure"
+        ],
+        "answer": 0,
+        "explain": "Mening 4: « Il va changer les ampoules et vérifier le compteur »."
+      },
+      {
+        "q": "Qu'est-ce que le gardien a fait ?",
+        "options": [
+          "Il a appelé l'électricien.",
+          "Il a changé les ampoules.",
+          "Il a mis deux lampes près de l'entrée.",
+          "Il a fermé le parking."
+        ],
+        "answer": 2,
+        "explain": "Mening 5: « le gardien a mis deux lampes près de l'entrée du parking »."
+      },
+      {
+        "q": "Les deux lampes, qu'est-ce qu'il faut faire ?",
+        "options": [
+          "Les rendre au gardien",
+          "Les laisser où elles sont",
+          "Les déplacer"
+        ],
+        "answer": 1,
+        "explain": "Mening 6: « Ne les déplacez pas » = flytta dem inte → man ska låta dem stå kvar. Les = les lampes."
+      },
+      {
+        "q": "Quand peut-on joindre Sophie Martin ?",
+        "options": [
+          "Tous les jours",
+          "Le soir",
+          "Le samedi matin",
+          "Du lundi au vendredi, de 9 h à 17 h"
+        ],
+        "answer": 3,
+        "explain": "Mening 7: « vous pouvez me joindre au bureau du lundi au vendredi, de 9 h à 17 h ». Joindre = nå någon."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Antibes : le village de Noël est ouvert jusqu'au 3 janvier",
+      "title_tr": "Antibes: julbyn är öppen till den 3 januari",
+      "place": "Antibes",
+      "lines": [
+        {
+          "fr": "À Antibes, le village de Noël est sur l'esplanade du Pré des Pêcheurs, près du port.",
+          "tr": "I Antibes ligger julbyn på esplanaden Pré des Pêcheurs, nära hamnen."
+        },
+        {
+          "fr": "Il y a des chalets, une grande roue, un manège et un petit train de Noël.",
+          "tr": "Det finns små stugor, ett pariserhjul, en karusell och ett litet jultåg."
+        },
+        {
+          "fr": "C'est ouvert tous les jours de 11 h à 21 h, et jusqu'à 22 h le vendredi et le samedi.",
+          "tr": "Det är öppet varje dag kl. 11–21, och till kl. 22 på fredagar och lördagar."
+        },
+        {
+          "fr": "Les enfants peuvent aussi écrire au Père Noël : sa boîte aux lettres, place des Martyrs de la Résistance, est ouverte jusqu'au 24 décembre.",
+          "tr": "Barnen kan också skriva till jultomten: hans brevlåda på Place des Martyrs de la Résistance är öppen till den 24 december."
+        }
+      ],
+      "source": {
+        "name": "Office de tourisme d'Antibes Juan-les-Pins",
+        "url": "https://www.antibes-juanlespins.com/information/agenda/passez-les-fetes-de-fin-dannee-a-antibes"
+      }
+    },
+    {
+      "title": "Volley : le RC Cannes gagne à Saint-Dié",
+      "title_tr": "Volleyboll: RC Cannes vinner i Saint-Dié",
+      "place": "Cannes",
+      "date": "2026-12-22",
+      "lines": [
+        {
+          "fr": "Mardi 22 décembre, les volleyeuses du RC Cannes ont joué à Saint-Dié-des-Vosges.",
+          "tr": "Tisdagen den 22 december spelade RC Cannes volleybollspelerskor i Saint-Dié-des-Vosges."
+        },
+        {
+          "fr": "Elles ont gagné trois sets à zéro (25-17, 25-17, 25-16).",
+          "tr": "De vann med tre set mot noll (25–17, 25–17, 25–16)."
+        },
+        {
+          "fr": "C'était la quatorzième journée du championnat, la Saforelle Volstar.",
+          "tr": "Det var den fjortonde omgången i serien Saforelle Volstar."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nicepremium.fr/sports/resultats-sportifs-cote-azur-22-decembre-2026/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Toujours pas de lumière !",
+    "situation": "Det är kväll. Nadia och hennes granne Marc möts vid ingången till husets garage. Belysningen fungerar fortfarande inte.",
+    "lines": [
+      {
+        "speaker": "Marc",
+        "fr": "Bonsoir Nadia ! Tu as vu ? Il n'y a toujours pas de lumière au parking.",
+        "tr": "Hej Nadia! Har du sett? Det finns fortfarande ingen belysning i garaget."
+      },
+      {
+        "speaker": "Nadia",
+        "fr": "Oui, je sais. Hier, je me suis perdue entre les voitures !",
+        "tr": "Ja, jag vet. I går gick jag vilse bland bilarna!"
+      },
+      {
+        "speaker": "Marc",
+        "fr": "Tu as signalé la panne au syndic ?",
+        "tr": "Har du anmält felet till förvaltaren?"
+      },
+      {
+        "speaker": "Nadia",
+        "fr": "Oui, je l'ai signalée ce matin par courriel. Ils vont me rappeler.",
+        "tr": "Ja, jag anmälde det i morse via mejl. De ska ringa tillbaka till mig."
+      },
+      {
+        "speaker": "Marc",
+        "fr": "Très bien. En attendant, il faut une lampe de poche. Il y a une quincaillerie au coin de la rue.",
+        "tr": "Bra. Under tiden behövs en ficklampa. Det finns en järnhandel i gathörnet."
+      },
+      {
+        "speaker": "Nadia",
+        "fr": "Dans notre rue ? Je ne l'ai jamais vue !",
+        "tr": "På vår gata? Den har jag aldrig sett!"
+      },
+      {
+        "speaker": "Marc",
+        "fr": "Oui, juste au coin. Mais attention, ils acceptent seulement les paiements en espèces.",
+        "tr": "Ja, precis i hörnet. Men se upp, de tar bara emot kontanter."
+      },
+      {
+        "speaker": "Nadia",
+        "fr": "Pas de problème, j'ai de l'argent liquide. Je vais acheter la lampe demain.",
+        "tr": "Inga problem, jag har kontanter. Jag ska köpa lampan i morgon."
+      },
+      {
+        "speaker": "Marc",
+        "fr": "Et si le syndic ne te rappelle pas, préviens-moi : je les connais bien !",
+        "tr": "Och om förvaltaren inte ringer tillbaka, säg till mig: jag känner dem väl!"
+      },
+      {
+        "speaker": "Nadia",
+        "fr": "Merci Marc, c'est gentil !",
+        "tr": "Tack Marc, vad snällt!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 23,
+      "fr": "le vingt-trois décembre",
+      "hint": "lö vänt-troa desåmbr — dagens datum; t:et i vingt hörs före trois"
+    },
+    {
+      "n": 24,
+      "fr": "le vingt-quatre décembre",
+      "hint": "lö vänt-katr desåmbr — julafton"
+    },
+    {
+      "n": 25,
+      "fr": "le vingt-cinq décembre",
+      "hint": "lö vänt-sänk desåmbr — juldagen (Noël)"
+    },
+    {
+      "n": 28,
+      "fr": "le lundi vingt-huit décembre",
+      "hint": "lö lö̃di vänt-üit desåmbr — veckodagen före datumet"
+    },
+    {
+      "n": 31,
+      "fr": "le trente et un décembre",
+      "hint": "lö trånt-e-ö̃ desåmbr — « et » med 21, 31, 41…"
+    },
+    {
+      "n": 1,
+      "fr": "le premier janvier",
+      "hint": "lö prömjé zjanvjé — bara den 1:a är ett ordningstal"
+    },
+    {
+      "n": 2027,
+      "fr": "deux mille vingt-sept",
+      "hint": "dö mill vänt-sätt — mille får aldrig -s"
+    },
+    {
+      "n": 9,
+      "fr": "à neuf heures",
+      "hint": "a növ ör — f uttalas som v före heures"
+    },
+    {
+      "n": 17,
+      "fr": "à dix-sept heures",
+      "hint": "a dis-sätt ör — kl. 17 (5 på eftermiddagen)"
+    },
+    {
+      "n": 10,
+      "fr": "à dix heures",
+      "hint": "a dis ör — x uttalas som z före en vokal: diz-ör"
+    },
+    {
+      "n": 3,
+      "fr": "le troisième étage",
+      "hint": "lö troazjäm etasch — 3:e våningen"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad betyder « signaler une panne » ?",
+      "options": [
+        "reparera ett fel",
+        "anmäla ett fel",
+        "hitta ett fel",
+        "betala för ett fel"
+      ],
+      "answer": 1,
+      "explain": "signaler = anmäla, rapportera. Je voudrais signaler une panne = Jag vill anmäla ett fel."
+    },
+    {
+      "type": "vocab",
+      "q": "Du vill att förvaltaren ringer tillbaka. Vilket verb använder du?",
+      "options": [
+        "rappeler",
+        "s'appeler",
+        "répondre",
+        "rentrer"
+      ],
+      "answer": 0,
+      "explain": "rappeler = ringa tillbaka (appeler = ringa). Obs: s'appeler betyder « heta » (Je m'appelle Nadia) – ett vanligt misstag."
+    },
+    {
+      "type": "vocab",
+      "q": "Hur avslutar man oftast ett formellt mejl på franska?",
+      "options": [
+        "Salut !",
+        "Bisous",
+        "Cordialement",
+        "À plus !"
+      ],
+      "answer": 2,
+      "explain": "Cordialement = Vänliga hälsningar. Salut, Bisous och À plus är för vänner."
+    },
+    {
+      "type": "vocab",
+      "q": "« Je n'arrive pas à joindre le syndic. » Vad betyder joindre här?",
+      "options": [
+        "förstå",
+        "betala",
+        "nå (i telefon)",
+        "besöka"
+      ],
+      "answer": 2,
+      "explain": "joindre quelqu'un = nå någon (i telefon eller via mejl). Vous pouvez me joindre au bureau."
+    },
+    {
+      "type": "vocab",
+      "q": "Butiken tar bara emot kontanter. Vad står på skylten?",
+      "fr": "Paiement seulement ___.",
+      "options": [
+        "par carte",
+        "en espace",
+        "au coin",
+        "en espèces"
+      ],
+      "answer": 3,
+      "explain": "en espèces = kontant. Obs: l'espace = rymd/utrymme – du har blandat ihop dem förut."
+    },
+    {
+      "type": "grammar",
+      "q": "Välj rätt ordning: « Pouvez-vous ___ ? »",
+      "fr": "Pouvez-vous ___ dès que possible ?",
+      "options": [
+        "rappeler moi",
+        "me rappeler",
+        "rappeler me",
+        "moi rappeler"
+      ],
+      "answer": 1,
+      "explain": "pouvoir + infinitiv: pronomenet står före infinitiven → me rappeler. Moi står bara efter verbet i en jakande uppmaning: Rappelez-moi !"
+    },
+    {
+      "type": "grammar",
+      "q": "Gör en uppmaning: « (Kontakta mig) si vous avez une question. »",
+      "fr": "___ si vous avez une question.",
+      "options": [
+        "Me contactez",
+        "Contactez-me",
+        "Contactez-moi",
+        "Moi contactez"
+      ],
+      "answer": 2,
+      "explain": "Jakande uppmaning: pronomenet efter verbet med bindestreck, och me blir moi → Contactez-moi."
+    },
+    {
+      "type": "grammar",
+      "q": "« La panne ? Je ___ hier. » Välj rätt form.",
+      "fr": "La panne ? Je ___ hier.",
+      "options": [
+        "l'ai signalée",
+        "l'ai signalé",
+        "ai la signalée",
+        "la ai signalée"
+      ],
+      "answer": 0,
+      "explain": "la före avoir blir l' → je l'ai. Och eftersom la panne (f) står före avoir, böjs participet: signalée."
+    },
+    {
+      "type": "grammar",
+      "q": "« Les ampoules ? L'électricien va ___ lundi. »",
+      "fr": "Les ampoules ? L'électricien va ___ lundi.",
+      "options": [
+        "changer les",
+        "leur changer",
+        "les changées",
+        "les changer"
+      ],
+      "answer": 3,
+      "explain": "aller + infinitiv: les står före infinitiven → va les changer. Infinitiven böjs aldrig."
+    },
+    {
+      "type": "grammar",
+      "q": "Nekande: Förvaltaren har inte ringt tillbaka till mig.",
+      "fr": "Le syndic ? Il ___ .",
+      "options": [
+        "m'a ne pas rappelé",
+        "ne pas m'a rappelé",
+        "ne m'a pas rappelé",
+        "ne a pas me rappelé"
+      ],
+      "answer": 2,
+      "explain": "ne + pronomen + avoir + pas + particip: il ne m'a pas rappelé."
+    },
+    {
+      "type": "grammar",
+      "q": "Repetition (reflexiva verb): « Hier soir, Nadia ___ dans le parking. »",
+      "fr": "Hier soir, Nadia ___ dans le parking.",
+      "options": [
+        "s'est perdu",
+        "s'est perdue",
+        "a perdu",
+        "s'a perdue"
+      ],
+      "answer": 1,
+      "explain": "Reflexiva verb tar alltid être i passé composé, och participet böjs efter subjektet: Nadia (f) → s'est perdue. (a perdu = tappade bort något.)"
+    },
+    {
+      "type": "grammar",
+      "q": "Repetition: « La lumière est en panne ___ trois jours. » (och den är fortfarande trasig)",
+      "options": [
+        "depuis",
+        "pendant",
+        "il y a",
+        "dans"
+      ],
+      "answer": 0,
+      "explain": "Något som började i det förflutna och fortfarande pågår: presens + depuis → est en panne depuis trois jours. Inte « a été en panne »."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: Varför gick personen vilse i garaget?",
+      "options": [
+        "För att garaget var stängt",
+        "För att det var mörkt",
+        "För att han glömde nyckeln",
+        "För att det var för många bilar"
+      ],
+      "answer": 1,
+      "explain": "« La lumière du parking est en panne » och « je me suis perdu dans le noir » – det var mörkt."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: « Le syndic l'a lu. » Vad står l' för?",
+      "options": [
+        "la panne",
+        "le parking",
+        "le courriel",
+        "la voiture"
+      ],
+      "answer": 2,
+      "explain": "l' = le courriel (mejlet). Man läser ett mejl. le courriel (m) → lu utan -e."
+    },
+    {
+      "type": "conversation",
+      "q": "Var finns järnhandeln (la quincaillerie)?",
+      "options": [
+        "Bredvid hamnen",
+        "I garaget",
+        "I gathörnet, på deras gata",
+        "Vid stranden"
+      ],
+      "answer": 2,
+      "explain": "Marc: « Il y a une quincaillerie au coin de la rue » – « Dans notre rue ? » – « Oui, juste au coin »."
+    },
+    {
+      "type": "conversation",
+      "q": "Vad ska Nadia göra om förvaltaren inte ringer tillbaka?",
+      "options": [
+        "Skriva ett nytt mejl",
+        "Säga till Marc",
+        "Gå till kontoret",
+        "Ringa elektrikern"
+      ],
+      "answer": 1,
+      "explain": "Marc: « Si le syndic ne te rappelle pas, préviens-moi » – prévenir = säga till, varna. -moi efter verbet i en uppmaning."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna. Vilket datum hör du?",
+      "fr": "le vingt-huit décembre",
+      "listen": true,
+      "options": [
+        "den 18 december",
+        "den 28 december",
+        "den 20 december",
+        "den 8 december"
+      ],
+      "answer": 1,
+      "explain": "vingt-huit = 28. 18 = dix-huit, 8 = huit, 20 = vingt."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur säger man « 31 december »?",
+      "options": [
+        "le trente-un décembre",
+        "le trente et un décembre",
+        "le trente et unième décembre",
+        "le treize décembre"
+      ],
+      "answer": 1,
+      "explain": "21, 31, 41, 51, 61 får « et »: trente et un. I datum använder man vanliga tal, inte ordningstal."
+    },
+    {
+      "type": "numbers",
+      "q": "Kontoret är öppet « de 9 h à 17 h ». Hur läser man det?",
+      "options": [
+        "de neuf heures à sept heures",
+        "de dix-neuf heures à dix-sept heures",
+        "de neuf heures à dix-sept heures",
+        "de neuf heures à seize heures"
+      ],
+      "answer": 2,
+      "explain": "9 h = neuf heures, 17 h = dix-sept heures (kl. 5 på eftermiddagen). Fransmän använder ofta 24-timmarsklocka."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

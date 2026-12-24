@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 14,
+  "date": "2026-12-24",
+  "week": 2,
+  "lang": "en",
+  "theme": {
+    "fr": "Révision : mes voisins et mon immeuble",
+    "tr": "Review: my neighbours and my building"
+  },
+  "words": [
+    {
+      "fr": "l'immeuble (m)",
+      "tr": "apartment building",
+      "example": "Notre immeuble a six étages et un grand hall.",
+      "example_tr": "Our building has six floors and a big entrance hall.",
+      "review": true
+    },
+    {
+      "fr": "le palier",
+      "tr": "landing (outside the flats on each floor)",
+      "example": "Ma voisine du palier s'appelle Mme Rossi.",
+      "example_tr": "My neighbour across the landing is called Mrs Rossi.",
+      "review": true
+    },
+    {
+      "fr": "prêter",
+      "tr": "to lend",
+      "example": "Ma voisine m'a prêté son échelle.",
+      "example_tr": "My neighbour lent me her ladder.",
+      "review": true
+    },
+    {
+      "fr": "arroser",
+      "tr": "to water (plants)",
+      "example": "Vos plantes ? Je les arrose deux fois par semaine.",
+      "example_tr": "Your plants? I water them twice a week.",
+      "review": true
+    },
+    {
+      "fr": "les parties communes (f)",
+      "tr": "common areas (hall, stairs, courtyard…)",
+      "example": "Le gardien nettoie les parties communes le lundi.",
+      "example_tr": "The caretaker cleans the common areas on Mondays.",
+      "review": true
+    },
+    {
+      "fr": "ranger",
+      "tr": "to put away, tidy up",
+      "example": "Ton vélo ? Range-le dans le local à vélos.",
+      "example_tr": "Your bike? Put it away in the bike room.",
+      "review": true
+    },
+    {
+      "fr": "les poubelles (f)",
+      "tr": "bins, rubbish",
+      "example": "Les poubelles sont dans la cour, à gauche.",
+      "example_tr": "The bins are in the courtyard, on the left.",
+      "review": true
+    },
+    {
+      "fr": "la cour",
+      "tr": "courtyard",
+      "example": "Les enfants jouent dans la cour de l'immeuble.",
+      "example_tr": "The children are playing in the building's courtyard.",
+      "review": true
+    },
+    {
+      "fr": "prévenir",
+      "tr": "to let (someone) know, to warn",
+      "example": "Si le technicien vient, prévenez-moi, s'il vous plaît.",
+      "example_tr": "If the technician comes, please let me know.",
+      "review": true
+    },
+    {
+      "fr": "déranger",
+      "tr": "to disturb, to bother",
+      "example": "Excusez-moi, je ne vous dérange pas ?",
+      "example_tr": "Excuse me, am I disturbing you?",
+      "review": true
+    },
+    {
+      "fr": "signaler",
+      "tr": "to report (a problem)",
+      "example": "La panne d'ascenseur ? Je l'ai signalée hier.",
+      "example_tr": "The broken lift? I reported it yesterday.",
+      "review": true
+    },
+    {
+      "fr": "rappeler",
+      "tr": "to call back",
+      "example": "Le syndic ne m'a pas encore rappelé.",
+      "example_tr": "The building manager hasn't called me back yet.",
+      "review": true
+    },
+    {
+      "fr": "la semaine prochaine",
+      "tr": "next week",
+      "example": "Le serrurier va venir la semaine prochaine.",
+      "example_tr": "The locksmith is going to come next week.",
+      "review": true
+    },
+    {
+      "fr": "l'indice (m)",
+      "tr": "clue, hint",
+      "example": "Je ne trouve pas la réponse : vous avez un indice ?",
+      "example_tr": "I can't find the answer: do you have a clue?",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Révision : les pronoms COD (me, te, le, la, l', nous, vous, les)",
+    "intro": "A direct object pronoun replaces a person or thing so you don't repeat it: « le colis ? Je l'ai reçu ». This week you learned where it goes in every kind of sentence — here is everything together.",
+    "rules": [
+      "Present tense: the pronoun goes before the verb — « Je la vois tous les jours. »",
+      "Negation: ne + pronoun + verb + pas — « Il ne nous dérange pas. »",
+      "Passé composé: the pronoun goes before avoir, and the participle agrees with it (la → +e, les → +s/+es) — « La lumière ? Je l'ai signalée. »",
+      "With an infinitive (aller, pouvoir, devoir + verb): the pronoun goes before the infinitive — « Je vais le ranger. » / « Je ne peux pas le signer. »",
+      "Imperative: positive → after the verb with a hyphen, me → moi — « Rangez-le ! », « Appelez-moi ! »; negative → before the verb — « Ne le rangez pas ! »"
+    ],
+    "table": {
+      "caption": "Where does the pronoun go? (ranger le vélo)",
+      "headers": [
+        "Sentence type",
+        "Positive",
+        "Negative"
+      ],
+      "rows": [
+        [
+          "présent",
+          "Je le range.",
+          "Je ne le range pas."
+        ],
+        [
+          "passé composé",
+          "Je l'ai rangé.",
+          "Je ne l'ai pas rangé."
+        ],
+        [
+          "aller + infinitif",
+          "Je vais le ranger.",
+          "Je ne vais pas le ranger."
+        ],
+        [
+          "impératif",
+          "Rangez-le !",
+          "Ne le rangez pas !"
+        ],
+        [
+          "personnes",
+          "Il me rappelle. / Rappelez-moi !",
+          "Il ne me rappelle pas. / Ne me rappelez pas !"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Les poubelles ? Je les sors le mardi soir.",
+        "tr": "The bins? I take them out on Tuesday evenings.",
+        "note": "present: les before the verb"
+      },
+      {
+        "fr": "La facture ? Je ne l'ai pas encore reçue.",
+        "tr": "The bill? I haven't received it yet.",
+        "note": "passé composé + negation: ne l'ai pas; reçue agrees with la facture (f)"
+      },
+      {
+        "fr": "Mes plantes ? Tu peux les arroser samedi ?",
+        "tr": "My plants? Can you water them on Saturday?",
+        "note": "pouvoir + infinitive: les before arroser"
+      },
+      {
+        "fr": "Si vous avez un problème, prévenez-moi.",
+        "tr": "If you have a problem, let me know.",
+        "note": "positive imperative: -moi after the verb"
+      },
+      {
+        "fr": "Mme Rossi ? Je l'ai invitée à prendre un café.",
+        "tr": "Mrs Rossi? I invited her for a coffee.",
+        "note": "l' = la (a woman) → invitée with -e"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Rangez-le pas ! / Je l'ai pas signalée.",
+      "right": "Ne le rangez pas ! / Je ne l'ai pas signalée.",
+      "why": "In written and polite French, the negative needs both ne and pas, and the pronoun stays between them: ne + pronoun + verb (or avoir) + pas. Only the positive imperative puts the pronoun after the verb."
+    }
+  },
+  "reading": {
+    "title": "Trois semaines dans mon immeuble",
+    "lines": [
+      {
+        "fr": "Ma voisine du palier, Mme Rossi, est très gentille : je la vois souvent dans l'escalier.",
+        "tr": "My neighbour across the landing, Mrs Rossi, is very kind: I often see her on the stairs."
+      },
+      {
+        "fr": "Quand elle part chez sa fille, j'arrose ses plantes ; je les arrose deux fois par semaine.",
+        "tr": "When she goes to her daughter's, I water her plants; I water them twice a week."
+      },
+      {
+        "fr": "Lundi, j'ai trouvé l'avis du syndic dans ma boîte aux lettres et je l'ai lu tout de suite.",
+        "tr": "On Monday I found the building manager's notice in my letterbox and read it straight away."
+      },
+      {
+        "fr": "Le voisin du dessus est bruyant, mais je ne vais pas me plaindre : il s'est excusé.",
+        "tr": "The upstairs neighbour is noisy, but I'm not going to complain: he apologised."
+      },
+      {
+        "fr": "La lumière du parking ne marche pas, alors je l'ai signalée au syndic par courriel.",
+        "tr": "The car-park light doesn't work, so I reported it to the building manager by e-mail."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Le 24 décembre dans l'immeuble",
+    "kind": "Petite histoire",
+    "text": [
+      "C'est le 24 décembre, et Sara habite dans son nouvel immeuble à Antibes depuis trois semaines.",
+      "Ce matin, elle a trouvé un petit mot de sa voisine, Mme Rossi, sur sa porte.",
+      "Mme Rossi l'invite à prendre un café chez elle, au troisième étage, à seize heures.",
+      "Sara est contente, mais elle ne connaît pas bien Mme Rossi : elle l'a vue seulement deux fois dans l'escalier.",
+      "Elle achète des chocolats à la boulangerie au coin de la rue, et elle les apporte à sa voisine.",
+      "Chez Mme Rossi, il y a aussi M. Blanc, le voisin du dessus : il s'excuse pour le bruit de sa fête la semaine dernière.",
+      "Mme Rossi va être absente pour l'assemblée générale du 15 mars, alors elle demande à Sara de la remplacer.",
+      "Le soir, Sara rentre chez elle très contente : maintenant, elle a deux amis dans l'immeuble."
+    ],
+    "text_tr": "It is 24 December, and Sara has been living in her new building in Antibes for three weeks. This morning she found a little note from her neighbour, Mrs Rossi, on her door. Mrs Rossi invites her for a coffee at her place, on the third floor, at four o'clock. Sara is happy, but she doesn't know Mrs Rossi well: she has only seen her twice on the stairs. She buys some chocolates at the bakery on the corner of the street and takes them to her neighbour. At Mrs Rossi's there is also Mr Blanc, the upstairs neighbour: he apologises for the noise from his party last week. Mrs Rossi is going to be away for the general meeting on 15 March, so she asks Sara to replace her. In the evening Sara goes home very happy: now she has two friends in the building.",
+    "questions": [
+      {
+        "q": "Depuis combien de temps Sara habite-t-elle dans l'immeuble ?",
+        "options": [
+          "Depuis trois jours",
+          "Depuis trois semaines",
+          "Depuis trois mois",
+          "Depuis trois ans"
+        ],
+        "answer": 1,
+        "explain": "Sentence 1: « … depuis trois semaines ». Note: depuis + present (habite) because she still lives there."
+      },
+      {
+        "q": "Comment Mme Rossi invite-t-elle Sara ?",
+        "options": [
+          "Par téléphone",
+          "Par courriel",
+          "Avec un petit mot sur sa porte",
+          "Dans l'escalier"
+        ],
+        "answer": 2,
+        "explain": "Sentence 2: « elle a trouvé un petit mot de sa voisine … sur sa porte »."
+      },
+      {
+        "q": "Qu'est-ce que Sara apporte chez Mme Rossi ?",
+        "options": [
+          "Des fleurs",
+          "Des chocolats",
+          "Un gâteau",
+          "Du café"
+        ],
+        "answer": 1,
+        "explain": "Sentence 5: « Elle achète des chocolats … et elle les apporte à sa voisine » — les = les chocolats."
+      },
+      {
+        "q": "Pourquoi M. Blanc s'excuse-t-il ?",
+        "options": [
+          "Pour le bruit de sa fête",
+          "Pour son vélo dans le hall",
+          "Parce qu'il est en retard",
+          "Pour la lumière du parking"
+        ],
+        "answer": 0,
+        "explain": "Sentence 6: « il s'excuse pour le bruit de sa fête la semaine dernière »."
+      },
+      {
+        "q": "Qu'est-ce que Mme Rossi demande à Sara ?",
+        "options": [
+          "D'arroser ses plantes",
+          "D'appeler le syndic",
+          "De garder son chat",
+          "De la remplacer à l'assemblée générale"
+        ],
+        "answer": 3,
+        "explain": "Sentence 7: « elle demande à Sara de la remplacer » — la = Mme Rossi, at the general meeting on 15 March."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Un Noël plutôt ensoleillé dans le Sud",
+      "title_tr": "A rather sunny Christmas in the South",
+      "place": "France (Sud-Est)",
+      "date": "2026-12-20",
+      "lines": [
+        {
+          "fr": "Selon les prévisions, le 24 décembre, le ciel va être assez ensoleillé dans une grande partie de la France.",
+          "tr": "According to the forecasts, on 24 December the sky will be fairly sunny in a large part of France."
+        },
+        {
+          "fr": "Sur les côtes de la Méditerranée, il va faire environ 13 ou 14 degrés l'après-midi.",
+          "tr": "On the Mediterranean coast it will be about 13 or 14 degrees in the afternoon."
+        },
+        {
+          "fr": "Mais dans le Sud-Est, le mistral et la tramontane peuvent souffler fort, jusqu'à 70 km/h.",
+          "tr": "But in the south-east, the mistral and the tramontane winds may blow hard, up to 70 km/h."
+        },
+        {
+          "fr": "Le 25 décembre, le temps va rester assez clair dans le Sud.",
+          "tr": "On 25 December the weather should stay fairly clear in the South."
+        }
+      ],
+      "source": {
+        "name": "Le Tribunal du Net (20 Dec 2026)",
+        "url": "https://www.letribunaldunet.fr/meteo/meteo-noel-anticyclone-modele-europeen-previsions.html"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Dans le hall, la veille de Noël",
+    "situation": "On 24 December, Sara meets the caretaker, Mrs Lopez, in the entrance hall of her building.",
+    "lines": [
+      {
+        "speaker": "Mme Lopez",
+        "fr": "Bonjour madame ! Vous avez reçu un colis ce matin. Je l'ai gardé pour vous.",
+        "tr": "Good morning! You got a parcel this morning. I kept it for you."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Oh, merci beaucoup ! Je peux le prendre maintenant ?",
+        "tr": "Oh, thank you very much! Can I take it now?"
+      },
+      {
+        "speaker": "Mme Lopez",
+        "fr": "Bien sûr, tenez. Attention, il est un peu lourd !",
+        "tr": "Of course, here you are. Careful, it's a bit heavy!"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Merci ! Au fait, la lumière du parking marche maintenant ?",
+        "tr": "Thanks! By the way, does the car-park light work now?"
+      },
+      {
+        "speaker": "Mme Lopez",
+        "fr": "Oui, le technicien l'a réparée hier après-midi.",
+        "tr": "Yes, the technician repaired it yesterday afternoon."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Super ! Et mon vélo, je peux le laisser dans le hall ce soir ?",
+        "tr": "Great! And my bike, can I leave it in the hall tonight?"
+      },
+      {
+        "speaker": "Mme Lopez",
+        "fr": "Non, désolée, c'est interdit. Rangez-le dans le local à vélos, s'il vous plaît.",
+        "tr": "No, sorry, that's not allowed. Please put it in the bike room."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "D'accord, je vais le ranger tout de suite. Joyeux Noël, madame Lopez !",
+        "tr": "OK, I'll put it away right now. Merry Christmas, Mrs Lopez!"
+      },
+      {
+        "speaker": "Mme Lopez",
+        "fr": "Merci, joyeux Noël à vous aussi !",
+        "tr": "Thank you, merry Christmas to you too!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 24,
+      "fr": "le vingt-quatre décembre",
+      "hint": "luh vahn-KATR day-SAHNBR — today, Christmas Eve (la veille de Noël)"
+    },
+    {
+      "n": 25,
+      "fr": "le vingt-cinq décembre",
+      "hint": "luh vahnt-SANK day-SAHNBR — Christmas Day; the t of vingt is heard"
+    },
+    {
+      "n": 31,
+      "fr": "le trente et un décembre",
+      "hint": "luh trahnt-ay-UHN — « et » in 21, 31, 41…"
+    },
+    {
+      "n": 1,
+      "fr": "le premier janvier",
+      "hint": "luh pruh-MYAY zhahn-VYAY — only the 1st is an ordinal in dates"
+    },
+    {
+      "n": 2027,
+      "fr": "deux mille vingt-sept",
+      "hint": "duh MEEL vahnt-SET — mille never takes -s"
+    },
+    {
+      "n": 15,
+      "fr": "le quinze mars",
+      "hint": "luh KANZ MARS — the general meeting in the story"
+    },
+    {
+      "n": 21,
+      "fr": "le vingt et un juin",
+      "hint": "luh vahnt-ay-UHN ZHWAN — Fête de la musique"
+    },
+    {
+      "n": 3,
+      "fr": "au troisième étage",
+      "hint": "oh trwa-ZYEM ay-TAZH — floors: au + ordinal + étage"
+    },
+    {
+      "n": 5,
+      "fr": "au cinquième étage",
+      "hint": "oh san-KYEM — cinq + -ième, add a u"
+    },
+    {
+      "n": 9,
+      "fr": "au neuvième étage",
+      "hint": "oh nuh-VYEM — the f becomes v: neuf → neuvième"
+    },
+    {
+      "n": 16,
+      "fr": "à seize heures",
+      "hint": "ah SEZ UR — 4 p.m. (24-hour clock)"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What does « prévenez-moi » mean?",
+      "options": [
+        "Call me back",
+        "Let me know",
+        "Wait for me",
+        "Excuse me"
+      ],
+      "answer": 1,
+      "explain": "prévenir = to let someone know / to warn. « Prévenez-moi » = let me know. Call me back = rappelez-moi."
+    },
+    {
+      "type": "vocab",
+      "q": "Where do you usually find « les poubelles » in a French building?",
+      "options": [
+        "On the landing",
+        "In the lift",
+        "In the courtyard",
+        "In the letterbox"
+      ],
+      "answer": 2,
+      "explain": "la cour = the courtyard. Le palier = landing, l'ascenseur = lift, la boîte aux lettres = letterbox."
+    },
+    {
+      "type": "vocab",
+      "q": "Choose the right word: « Excusez-moi, je ne vous ___ pas ? » (Am I disturbing you?)",
+      "options": [
+        "dérange",
+        "range",
+        "signale",
+        "prête"
+      ],
+      "answer": 0,
+      "explain": "déranger = to disturb. ranger = to put away, signaler = to report, prêter = to lend."
+    },
+    {
+      "type": "vocab",
+      "q": "« Les parties communes » are…",
+      "options": [
+        "the owners' meetings",
+        "the hall, stairs, courtyard… shared by everyone",
+        "the service charges",
+        "the building rules"
+      ],
+      "answer": 1,
+      "explain": "les parties communes = the common areas. Meetings = l'assemblée générale, charges = les charges, rules = le règlement."
+    },
+    {
+      "type": "vocab",
+      "q": "Your neighbour lends you a ladder. Which verb does she use?",
+      "options": [
+        "Je vous emprunte mon échelle.",
+        "Je vous prête mon échelle.",
+        "Je vous rends mon échelle.",
+        "Je vous range mon échelle."
+      ],
+      "answer": 1,
+      "explain": "prêter = to lend (give for a while). emprunter = to borrow (take for a while), rendre = to give back."
+    },
+    {
+      "type": "grammar",
+      "q": "Present tense: « Ma voisine ? Je ___ vois souvent. »",
+      "fr": "Ma voisine ? Je ___ vois souvent.",
+      "options": [
+        "lui",
+        "la",
+        "le",
+        "l'"
+      ],
+      "answer": 1,
+      "explain": "ma voisine is feminine → la, before the verb. (l' only before a vowel; lui is an indirect pronoun.)"
+    },
+    {
+      "type": "grammar",
+      "q": "Passé composé: « La lumière du parking ? Je l'ai ___ au syndic. »",
+      "fr": "La lumière du parking ? Je l'ai ___ au syndic.",
+      "options": [
+        "signalé",
+        "signaler",
+        "signalée",
+        "signalés"
+      ],
+      "answer": 2,
+      "explain": "With avoir, the participle agrees with a COD placed BEFORE it: l' = la lumière (f) → signalée."
+    },
+    {
+      "type": "grammar",
+      "q": "Negative passé composé: « Le courriel ? … »",
+      "options": [
+        "Je ne l'ai pas lu.",
+        "Je l'ai ne pas lu.",
+        "Je n'ai pas le lu.",
+        "Je ne ai pas l'lu."
+      ],
+      "answer": 0,
+      "explain": "ne + pronoun + avoir + pas + participle: je ne l'ai pas lu. The pronoun stays glued to avoir."
+    },
+    {
+      "type": "grammar",
+      "q": "With an infinitive: « Mon vélo ? Je vais ___ ce soir. »",
+      "fr": "Mon vélo ? Je vais ___ ce soir.",
+      "options": [
+        "le ranger",
+        "ranger le",
+        "ranger-le",
+        "lui ranger"
+      ],
+      "answer": 0,
+      "explain": "aller/pouvoir/devoir + infinitive: the pronoun goes before the infinitive → je vais le ranger."
+    },
+    {
+      "type": "grammar",
+      "q": "Positive imperative: tell a neighbour « Call me! » (polite)",
+      "options": [
+        "Me appelez !",
+        "Appelez-me !",
+        "Appelez-moi !",
+        "M'appelez !"
+      ],
+      "answer": 2,
+      "explain": "Positive imperative → pronoun after the verb with a hyphen, and me becomes moi: appelez-moi."
+    },
+    {
+      "type": "grammar",
+      "q": "Negative imperative: « Don't leave it in the hall! » (le vélo)",
+      "options": [
+        "Laissez-le pas dans le hall !",
+        "Ne laissez-le pas dans le hall !",
+        "Ne le laissez pas dans le hall !",
+        "Le ne laissez pas dans le hall !"
+      ],
+      "answer": 2,
+      "explain": "Negative imperative → pronoun goes back BEFORE the verb: ne + le + laissez + pas."
+    },
+    {
+      "type": "grammar",
+      "q": "Reflexive verb, passé composé: « Mme Rossi ___ pour le bruit. » (apologised)",
+      "fr": "Mme Rossi ___ pour le bruit.",
+      "options": [
+        "s'a excusé",
+        "s'est excusée",
+        "s'est excusé",
+        "a s'excusée"
+      ],
+      "answer": 1,
+      "explain": "Reflexive verbs always take être, and the participle agrees with the subject: Mme Rossi (f) → s'est excusée."
+    },
+    {
+      "type": "grammar",
+      "q": "« Sara lives in Antibes and has done so for three weeks. »",
+      "options": [
+        "Sara a habité à Antibes depuis trois semaines.",
+        "Sara habite à Antibes depuis trois semaines.",
+        "Sara habitait à Antibes depuis trois semaines.",
+        "Sara est habitée à Antibes depuis trois semaines."
+      ],
+      "answer": 1,
+      "explain": "Still true now + depuis → present tense in French: elle habite … depuis trois semaines."
+    },
+    {
+      "type": "reading",
+      "q": "In the reading text, how often does the writer water Mrs Rossi's plants?",
+      "options": [
+        "Every day",
+        "Once a week",
+        "Twice a week",
+        "Only on Sunday"
+      ],
+      "answer": 2,
+      "explain": "« je les arrose deux fois par semaine » — les = ses plantes."
+    },
+    {
+      "type": "reading",
+      "q": "Why is the writer not going to complain about the upstairs neighbour?",
+      "options": [
+        "Because he moved out",
+        "Because he apologised",
+        "Because the noise stopped",
+        "Because the syndic called"
+      ],
+      "answer": 1,
+      "explain": "« je ne vais pas me plaindre : il s'est excusé » — s'excuser = to apologise (reflexive → être)."
+    },
+    {
+      "type": "conversation",
+      "q": "What did Mrs Lopez do with Sara's parcel?",
+      "options": [
+        "She sent it back",
+        "She kept it for Sara",
+        "She left it on the landing",
+        "She opened it"
+      ],
+      "answer": 1,
+      "explain": "« Je l'ai gardé pour vous » — l' = le colis (m), so gardé has no -e."
+    },
+    {
+      "type": "conversation",
+      "q": "Where must Sara put her bike?",
+      "options": [
+        "In the entrance hall",
+        "In the courtyard",
+        "In the car park",
+        "In the bike room"
+      ],
+      "answer": 3,
+      "explain": "« Rangez-le dans le local à vélos » — leaving it in the hall is interdit."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen. Which date do you hear?",
+      "fr": "le trente et un décembre",
+      "listen": true,
+      "options": [
+        "13 December",
+        "30 December",
+        "31 December",
+        "21 December"
+      ],
+      "answer": 2,
+      "explain": "trente et un = 31. 13 = treize, 30 = trente, 21 = vingt et un."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you say « on the 9th floor »?",
+      "options": [
+        "au neufième étage",
+        "au neuvième étage",
+        "dans le neuvième étage",
+        "au neuf étage"
+      ],
+      "answer": 1,
+      "explain": "neuf → neuvième (f becomes v), and floors take au: au neuvième étage."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you write « 1 January » in French?",
+      "options": [
+        "le un janvier",
+        "le premier janvier",
+        "le unième janvier",
+        "le première janvier"
+      ],
+      "answer": 1,
+      "explain": "Only the 1st of the month is an ordinal: le premier janvier. All others are normal numbers: le deux, le trois…"
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

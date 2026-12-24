@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 14 — 2026-12-24 — Révision : mes voisins et mon immeuble (Review: my neighbours and my building)
+- **Type:** review day
+- **Week / curriculum:** Week 2 — direct object pronouns review: all positions (present, negation, passé composé + agreement, infinitive, positive/negative imperative, me → moi) (+ reflexive → être + agreement, depuis + present) — numbers: dates (24, 25, 31 Dec, 1 Jan, 15 Mar, 21 Jun, 2027), ordinals (3e, 5e, 9e étage), 16 h
+- **New words (0):** — (review day)
+- **Reviewed (14):** l'immeuble, le palier, prêter, arroser, les parties communes, ranger, les poubelles, la cour, prévenir, déranger, signaler, rappeler, la semaine prochaine, l'indice
+- **Page:** days/2026-12-24.html (20 quiz questions: 5 vocab, 8 grammar, 2 reading, 2 conversation, 3 numbers; help language: English; comprehension: little story « Le 24 décembre dans l'immeuble »; 1 news item: sunny, mild Christmas forecast for the South — Le Tribunal du Net, 20 Dec; reliable local Côte d'Azur news sites could not be fetched today)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–13. Quiz also practises recurring mistakes: reflexive → être + agreement (*Mme Rossi s'est excusée*, Q12), depuis + present (Q13, comprehension Q1), au + ordinal + étage (Q19).
+- **Notes / next time:** Week 3 starts Day 15: Le marché et les courses — partitive (du, de la, des) and pronoun *en*; prices and weights. Still overdue in box 1: Day-5/voice-lesson words (la plage, le port, la vieille ville, sortir, rentrer, fermé…), Day-6 words, Day 9–12 words — use them in the market week (le marché, le supermarché, la boulangerie fit well).
+
 ## Day 13 — 2026-12-23 — Un courriel au syndic (A message to the building manager)
 - **Type:** daily page
 - **Week / curriculum:** Week 2 — direct object pronouns step 6: COD pronouns in polite messages — people (*je vous remercie, pouvez-vous me rappeler ?, contactez-moi*) and things (*la panne ? je l'ai signalée*), *me* → *moi* only in the affirmative imperative — numbers: dates (23, 24, 25, 28, 31 décembre, le premier janvier, 2027) + office hours (9 h, 17 h)

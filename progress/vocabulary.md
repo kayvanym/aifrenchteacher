@@ -5,7 +5,6 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 1 | 2026-11-27 | 2026-11-27 | 2026-11-28 |
 | le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
@@ -20,8 +19,6 @@ Keep the table sorted by *Next review* (earliest first).
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| les poubelles (f) | bins, rubbish | soptunnor, sopor | سطل‌های زباله | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| la cour | courtyard | gård, innergård | حیاط | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | lentement | slowly | långsamt | آهسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | fermé(e) | closed | stängd | بسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
@@ -64,15 +61,12 @@ Keep the table sorted by *Next review* (earliest first).
 | l'arrêt de bus (m) | bus stop | busshållplats | ایستگاه اتوبوس | 2 | 2026-11-27 | 2026-11-29 | 2026-12-02 |
 | le billet de bus | bus ticket | bussbiljett | بلیت اتوبوس | 2 | 2026-11-28 | 2026-11-29 | 2026-12-02 |
 | le serrurier | locksmith | låssmed | قفل‌ساز | 2 | 2026-11-28 | 2026-11-29 | 2026-12-02 |
-| l'immeuble (m) | apartment building | flerbostadshus | ساختمان آپارتمانی | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
-| le palier | landing (outside the flats on each floor) | trapphusplan | پاگرد، راهروی جلوی واحدها | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | le voisin / la voisine | neighbour | granne | همسایه | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | en face (de) | opposite, across (from) | mittemot | روبه‌روی | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | se présenter | to introduce oneself | presentera sig | خود را معرفی کردن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | frapper (à la porte) | to knock (on the door) | knacka (på dörren) | در زدن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | le colis | parcel, package | paket | بسته (پستی) | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | garder | to keep; to look after | behålla; ta hand om, passa | نگه داشتن؛ مراقبت کردن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
-| prêter | to lend | låna ut | قرض دادن | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | sympa | nice, friendly (informal) | trevlig, schysst | خوش‌برخورد، دوست‌داشتنی | 1 | 2026-12-01 | 2026-12-01 | 2026-12-02 |
 | l'étage (m) | floor (storey) | våning | طبقه | 2 | 2026-11-24 | 2026-11-30 | 2026-12-03 |
 | le meuble | piece of furniture | möbel | مبل، اثاثیه | 2 | 2026-11-25 | 2026-11-30 | 2026-12-03 |
@@ -88,7 +82,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le devis | quote (price estimate) | offert, kostnadsförslag | پیش‌فاکتور، برآورد هزینه | 2 | 2026-11-29 | 2026-11-30 | 2026-12-03 |
 | rendre service (à qn) | to do (someone) a favour, to help | göra (någon) en tjänst | به کسی کمک کردن، لطفی کردن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
 | aider | to help | hjälpa | کمک کردن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
-| arroser | to water (plants) | vattna | آب دادن (به گیاه) | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
 | la plante | plant | växt, krukväxt | گیاه، گلدان | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
 | nourrir | to feed | mata | غذا دادن | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
 | le chat | cat | katt | گربه | 1 | 2026-12-02 | 2026-12-02 | 2026-12-03 |
@@ -105,20 +98,17 @@ Keep the table sorted by *Next review* (earliest first).
 | le contrat | contract | avtal, kontrakt | قرارداد | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
 | le technicien / la technicienne | technician | tekniker | تکنسین | 2 | 2026-11-26 | 2026-12-02 | 2026-12-05 |
 | la clé | key | nyckel | کلید | 3 | 2026-11-24 | 2026-11-30 | 2026-12-07 |
-| les parties communes (f) | common areas (hall, stairs, courtyard…) | gemensamma utrymmen | مشاعات ساختمان (راهرو، پله، حیاط…) | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | le hall (d'entrée) | entrance hall, lobby | entréhall, entré | لابی، سرسرای ورودی | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | l'escalier (m) | stairs, staircase | trappa, trapphus | پله‌ها، راه‌پله | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | le local à vélos | bike room | cykelrum | اتاق دوچرخه | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | le vélo | bike, bicycle | cykel | دوچرخه | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | la poussette | pushchair, stroller | barnvagn, sittvagn | کالسکهٔ بچه | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
-| ranger | to put away, tidy up | ställa undan, plocka i ordning | جمع‌وجور کردن، سر جایش گذاشتن | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | laisser | to leave (something somewhere) | lämna, låta stå kvar | گذاشتن، جا گذاشتن | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | interdit / interdite | forbidden, not allowed | förbjuden | ممنوع | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | le règlement (de copropriété) | building rules, co-ownership regulations | ordningsregler, föreningens regler | آیین‌نامهٔ ساختمان | 1 | 2026-12-20 | 2026-12-20 | 2026-12-21 |
 | l'avis (m) | notice (official information) | meddelande, anslag | اطلاعیه | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | les travaux (m) | building work, repairs | byggarbeten, renovering | کارهای ساختمانی، تعمیرات | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | la coupure (d'eau, d'électricité) | cut, outage (water, power) | avbrott (vatten, el) | قطعی (آب، برق) | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
-| prévenir | to let (someone) know, to warn | meddela, varna | خبر دادن، هشدار دادن | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | signer | to sign | skriva under | امضا کردن | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | renvoyer | to send back, return | skicka tillbaka | پس فرستادن، برگرداندن | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
 | ci-joint / ci-jointe | enclosed, attached | bifogad | پیوست، ضمیمه | 1 | 2026-12-21 | 2026-12-21 | 2026-12-22 |
@@ -129,7 +119,6 @@ Keep the table sorted by *Next review* (earliest first).
 | la box (internet) | internet router | router, modem | مودم اینترنت | 2 | 2026-11-26 | 2026-12-20 | 2026-12-23 |
 | bruyant(e) | noisy | högljudd, bullrig | پرسروصدا | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
 | entendre | to hear | höra | شنیدن | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
-| déranger | to disturb, to bother | störa | مزاحم شدن، ناراحت کردن | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
 | se plaindre (de) | to complain (about) | klaga (på) | شکایت کردن (از) | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
 | s'excuser | to apologise | be om ursäkt | عذرخواهی کردن | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
 | baisser | to lower, to turn down | sänka, skruva ner | پایین آوردن، کم کردن (صدا) | 1 | 2026-12-22 | 2026-12-22 | 2026-12-23 |
@@ -140,14 +129,11 @@ Keep the table sorted by *Next review* (earliest first).
 | le bureau de tabac | tobacconist (also sells stamps, papers, bus tickets) | tobaksaffär | دکهٔ دخانیات (تمبر، روزنامه، بلیت اتوبوس هم می‌فروشد) | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | se renseigner | to ask for information, find out | ta reda på, fråga om information | پرس‌وجو کردن، اطلاعات گرفتن | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | suivant / suivante | next, following | nästa, följande | بعدی | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
-| la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 2 | 2026-11-27 | 2026-12-21 | 2026-12-24 |
 | le courriel | e-mail | mejl, e-post | ایمیل | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | l'objet (m) | subject line (of an e-mail); object | ämnesrad; sak | موضوعِ ایمیل؛ شیء | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
-| signaler | to report (a problem) | anmäla, rapportera | گزارش دادن، اطلاع دادن | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | la lumière | light, lighting | ljus, belysning | نور، روشنایی | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | l'ampoule (f) | light bulb | glödlampa | لامپ | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | le parking | car park, garage | parkering, garage | پارکینگ | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
-| rappeler | to call back | ringa tillbaka | دوباره تماس گرفتن، زنگ زدن | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | joindre | to reach (someone, by phone) | nå (någon) | تماس گرفتن با، دسترسی پیدا کردن به | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | cordialement | kind regards (end of an e-mail) | vänliga hälsningar | با احترام | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
 | dès que possible | as soon as possible | så snart som möjligt | در اسرع وقت | 1 | 2026-12-23 | 2026-12-23 | 2026-12-24 |
@@ -159,5 +145,19 @@ Keep the table sorted by *Next review* (earliest first).
 | au coin de | at the corner of | i hörnet av | سرِ نبشِ | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | se perdre | to get lost | gå vilse | گم شدن | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | en espèces | in cash | kontant | نقدی | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
+| l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 2 | 2026-11-27 | 2026-12-24 | 2026-12-27 |
+| les poubelles (f) | bins, rubbish | soptunnor, sopor | سطل‌های زباله | 2 | 2026-11-28 | 2026-12-24 | 2026-12-27 |
+| la cour | courtyard | gård, innergård | حیاط | 2 | 2026-11-28 | 2026-12-24 | 2026-12-27 |
+| l'immeuble (m) | apartment building | flerbostadshus | ساختمان آپارتمانی | 2 | 2026-12-01 | 2026-12-24 | 2026-12-27 |
+| le palier | landing (outside the flats on each floor) | trapphusplan | پاگرد، راهروی جلوی واحدها | 2 | 2026-12-01 | 2026-12-24 | 2026-12-27 |
+| prêter | to lend | låna ut | قرض دادن | 2 | 2026-12-01 | 2026-12-24 | 2026-12-27 |
+| arroser | to water (plants) | vattna | آب دادن (به گیاه) | 2 | 2026-12-02 | 2026-12-24 | 2026-12-27 |
+| les parties communes (f) | common areas (hall, stairs, courtyard…) | gemensamma utrymmen | مشاعات ساختمان (راهرو، پله، حیاط…) | 2 | 2026-12-20 | 2026-12-24 | 2026-12-27 |
+| ranger | to put away, tidy up | ställa undan, plocka i ordning | جمع‌وجور کردن، سر جایش گذاشتن | 2 | 2026-12-20 | 2026-12-24 | 2026-12-27 |
+| prévenir | to let (someone) know, to warn | meddela, varna | خبر دادن، هشدار دادن | 2 | 2026-12-21 | 2026-12-24 | 2026-12-27 |
+| déranger | to disturb, to bother | störa | مزاحم شدن، ناراحت کردن | 2 | 2026-12-22 | 2026-12-24 | 2026-12-27 |
+| signaler | to report (a problem) | anmäla, rapportera | گزارش دادن، اطلاع دادن | 2 | 2026-12-23 | 2026-12-24 | 2026-12-27 |
+| rappeler | to call back | ringa tillbaka | دوباره تماس گرفتن، زنگ زدن | 2 | 2026-12-23 | 2026-12-24 | 2026-12-27 |
 | le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
 | la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
+| la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |

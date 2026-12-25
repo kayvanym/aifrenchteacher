@@ -13,7 +13,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le port | harbour, port | hamn | بندر، اسکله | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le marché | market | marknad, torghandel | بازار | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | sortir | to go out | gå ut | بیرون رفتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
@@ -21,14 +20,12 @@ Keep the table sorted by *Next review* (earliest first).
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | lentement | slowly | långsamt | آهسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | fermé(e) | closed | stängd | بسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | s'installer | to settle in | installera sig | مستقر شدن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | le gardien / la gardienne | caretaker | fastighetsskötare | سرایدار | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | se reposer | to rest | vila sig | استراحت کردن | 1 | 2026-11-25 | 2026-11-29 | 2026-11-30 |
 | le rendez-vous | appointment | tid, möte | وقت (ملاقات)، قرار | 2 | 2026-11-26 | 2026-11-27 | 2026-11-30 |
-| la boulangerie | bakery | bageri | نانوایی | 2 | 2026-11-27 | 2026-11-27 | 2026-11-30 |
 | la pharmacie | pharmacy | apotek | داروخانه | 1 | 2026-11-27 | 2026-11-29 | 2026-11-30 |
 | la porte d'entrée | front door | ytterdörr, entrédörr | در ورودی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | fermer à clé | to lock | låsa | قفل کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
@@ -39,7 +36,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le badge | key fob, access badge | tagg, passerbricka | کارت یا جاکلیدی ورود | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | devant | in front of | framför | جلوی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | la banque | bank | bank | بانک | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| combien coûte… ? / ça coûte… | how much does … cost? / it costs… | hur mycket kostar…? / det kostar… | … چند است؟ / قیمتش … است | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | libre | free (available, not taken) | ledig | آزاد، خالی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | asseyez-vous | sit down (polite) | sätt er | بفرمایید بنشینید | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | gentil / gentille | kind, nice | snäll | مهربان | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
@@ -145,6 +141,16 @@ Keep the table sorted by *Next review* (earliest first).
 | au coin de | at the corner of | i hörnet av | سرِ نبشِ | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | se perdre | to get lost | gå vilse | گم شدن | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | en espèces | in cash | kontant | نقدی | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
+| le marchand / la marchande | stallholder, seller | försäljare, handlare | فروشنده | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| les légumes (m) | vegetables | grönsaker | سبزیجات | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| les fruits (m) | fruit | frukt | میوه‌ها | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| le fromage | cheese | ost | پنیر | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| l'huile d'olive (f) | olive oil | olivolja | روغن زیتون | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| le miel | honey | honung | عسل | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| le panier | basket | korg | سبد | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| frais / fraîche | fresh | färsk | تازه | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| mûr / mûre | ripe | mogen | رسیده | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
+| goûter | to taste, to try (food) | smaka | چشیدن، مزه کردن | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 2 | 2026-11-27 | 2026-12-24 | 2026-12-27 |
 | les poubelles (f) | bins, rubbish | soptunnor, sopor | سطل‌های زباله | 2 | 2026-11-28 | 2026-12-24 | 2026-12-27 |
 | la cour | courtyard | gård, innergård | حیاط | 2 | 2026-11-28 | 2026-12-24 | 2026-12-27 |
@@ -160,4 +166,8 @@ Keep the table sorted by *Next review* (earliest first).
 | rappeler | to call back | ringa tillbaka | دوباره تماس گرفتن، زنگ زدن | 2 | 2026-12-23 | 2026-12-24 | 2026-12-27 |
 | le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
 | la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
+| le marché | market | marknad, torghandel | بازار | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
+| le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
+| combien coûte… ? / ça coûte… | how much does … cost? / it costs… | hur mycket kostar…? / det kostar… | … چند است؟ / قیمتش … است | 2 | 2026-11-29 | 2026-12-25 | 2026-12-28 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
+| la boulangerie | bakery | bageri | نانوایی | 3 | 2026-11-27 | 2026-12-25 | 2027-01-01 |

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 15,
+  "date": "2026-12-25",
+  "week": 3,
+  "lang": "en",
+  "theme": {
+    "fr": "Au marché provençal",
+    "tr": "At the Provençal market"
+  },
+  "words": [
+    {
+      "fr": "le marchand / la marchande",
+      "tr": "stallholder, seller",
+      "example": "La marchande de fruits est très gentille.",
+      "example_tr": "The fruit seller is very kind."
+    },
+    {
+      "fr": "les légumes (m)",
+      "tr": "vegetables",
+      "example": "J'achète des légumes au marché le samedi.",
+      "example_tr": "I buy vegetables at the market on Saturdays."
+    },
+    {
+      "fr": "les fruits (m)",
+      "tr": "fruit",
+      "example": "Je mange des fruits tous les matins.",
+      "example_tr": "I eat fruit every morning."
+    },
+    {
+      "fr": "le fromage",
+      "tr": "cheese",
+      "example": "Je voudrais du fromage de chèvre, s'il vous plaît.",
+      "example_tr": "I'd like some goat's cheese, please."
+    },
+    {
+      "fr": "l'huile d'olive (f)",
+      "tr": "olive oil",
+      "example": "Cette huile d'olive vient de Provence.",
+      "example_tr": "This olive oil comes from Provence."
+    },
+    {
+      "fr": "le miel",
+      "tr": "honey",
+      "example": "Je mets du miel dans mon thé.",
+      "example_tr": "I put honey in my tea."
+    },
+    {
+      "fr": "le panier",
+      "tr": "basket",
+      "example": "J'ai mis les légumes dans mon panier.",
+      "example_tr": "I put the vegetables in my basket."
+    },
+    {
+      "fr": "frais / fraîche",
+      "tr": "fresh",
+      "example": "Le poisson est très frais ce matin.",
+      "example_tr": "The fish is very fresh this morning."
+    },
+    {
+      "fr": "mûr / mûre",
+      "tr": "ripe",
+      "example": "Ces tomates sont bien mûres.",
+      "example_tr": "These tomatoes are nice and ripe."
+    },
+    {
+      "fr": "goûter",
+      "tr": "to taste, to try (food)",
+      "example": "Vous voulez goûter ce fromage ?",
+      "example_tr": "Would you like to try this cheese?"
+    },
+    {
+      "fr": "le marché",
+      "tr": "market",
+      "example": "Je vais au marché avec mon panier.",
+      "example_tr": "I go to the market with my basket.",
+      "review": true
+    },
+    {
+      "fr": "le supermarché",
+      "tr": "supermarket",
+      "example": "Au supermarché, j'achète de l'eau et du lait.",
+      "example_tr": "At the supermarket I buy water and milk.",
+      "review": true
+    },
+    {
+      "fr": "combien coûte… ? / ça coûte…",
+      "tr": "how much is…? / it costs…",
+      "example": "Combien coûte le miel ? — Ça coûte huit euros.",
+      "example_tr": "How much is the honey? — It costs eight euros.",
+      "review": true
+    },
+    {
+      "fr": "la boulangerie",
+      "tr": "bakery",
+      "example": "Je prends du pain à la boulangerie du quartier.",
+      "example_tr": "I get bread at the local bakery.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "L'article partitif : du, de la, de l', des",
+    "intro": "When you buy, eat or drink an amount of something without counting it (some bread, some cheese, some water), French uses the partitive article. English often says “some” or nothing at all — French always needs an article.",
+    "rules": [
+      "Masculine noun → du: « Je voudrais du fromage. »",
+      "Feminine noun → de la: « Vous avez de la salade ? »",
+      "Before a vowel or a silent h → de l': « J'achète de l'huile d'olive. »",
+      "Plural noun → des: « Je prends des tomates et des fruits. »",
+      "Taste in general (aimer, adorer, préférer, détester) and the subject of a sentence → le, la, l', les: « J'aime le miel, alors j'achète du miel. » / « Le pain est très bon ici. »"
+    ],
+    "table": {
+      "caption": "Partitive article = de + le / la / l' / les",
+      "headers": [
+        "Noun",
+        "Article",
+        "Example"
+      ],
+      "rows": [
+        [
+          "masculin",
+          "du (de + le)",
+          "du pain, du fromage, du miel"
+        ],
+        [
+          "féminin",
+          "de la",
+          "de la salade, de la soupe"
+        ],
+        [
+          "voyelle / h muet",
+          "de l'",
+          "de l'eau, de l'huile d'olive"
+        ],
+        [
+          "pluriel",
+          "des (de + les)",
+          "des légumes, des fruits, des œufs"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Le samedi, j'achète du pain à la boulangerie.",
+        "tr": "On Saturdays I buy bread at the bakery.",
+        "note": "pain is masculine and we don't count it → du"
+      },
+      {
+        "fr": "Tu veux de la soupe ?",
+        "tr": "Do you want some soup?",
+        "note": "soupe is feminine → de la"
+      },
+      {
+        "fr": "On met de l'huile d'olive sur les tomates.",
+        "tr": "We put olive oil on the tomatoes.",
+        "note": "huile starts with a vowel → de l'"
+      },
+      {
+        "fr": "La marchande vend des légumes et des fruits.",
+        "tr": "The stallholder sells vegetables and fruit.",
+        "note": "plural → des"
+      },
+      {
+        "fr": "J'adore le fromage ! Je vais acheter du fromage.",
+        "tr": "I love cheese! I'm going to buy some cheese.",
+        "note": "adorer = taste in general → le; acheter = an amount → du"
+      }
+    ],
+    "watch_out": {
+      "wrong": "J'aime du fromage.",
+      "right": "J'aime le fromage.",
+      "why": "After aimer / adorer / préférer you talk about cheese in general, so use le, la, les. Use du / de la / des for an amount you buy or eat: « J'achète du fromage. »"
+    }
+  },
+  "reading": {
+    "title": "Samedi matin au marché",
+    "lines": [
+      {
+        "fr": "Le samedi matin, je vais au marché provençal avec mon panier.",
+        "tr": "On Saturday mornings I go to the Provençal market with my basket."
+      },
+      {
+        "fr": "J'achète des légumes, des fruits bien mûrs et du fromage de chèvre.",
+        "tr": "I buy vegetables, nice ripe fruit and goat's cheese."
+      },
+      {
+        "fr": "La marchande me fait goûter de l'huile d'olive de la région.",
+        "tr": "The stallholder lets me taste some olive oil from the region."
+      },
+      {
+        "fr": "Elle est délicieuse, alors j'achète une bouteille et aussi du miel.",
+        "tr": "It's delicious, so I buy a bottle and some honey too."
+      },
+      {
+        "fr": "Après, je prends du pain à la boulangerie et je rentre à la maison.",
+        "tr": "Afterwards I get bread at the bakery and go back home."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Le panier de la ferme",
+    "kind": "Une annonce",
+    "text": [
+      "La ferme des Oliviers, près d'Antibes, vous propose un panier chaque semaine.",
+      "Dans le panier, il y a des légumes de saison, des fruits et des œufs frais.",
+      "Le petit panier coûte quinze euros, le grand panier coûte vingt-cinq euros.",
+      "Vous pouvez aussi commander du fromage de chèvre ou du miel.",
+      "Les paniers sont prêts le mercredi, de seize heures à dix-neuf heures.",
+      "Vous venez chercher votre panier au marché, devant la boulangerie.",
+      "On paie par carte ou en espèces.",
+      "Pour commander, appelez Julie avant le lundi soir."
+    ],
+    "text_tr": "The Olive Tree Farm, near Antibes, offers you a basket every week. In the basket there are seasonal vegetables, fruit and fresh eggs. The small basket costs fifteen euros, the big basket costs twenty-five euros. You can also order goat's cheese or honey. The baskets are ready on Wednesdays, from 4 pm to 7 pm. You come and collect your basket at the market, in front of the bakery. You can pay by card or in cash. To order, call Julie before Monday evening.",
+    "questions": [
+      {
+        "q": "Qu'est-ce qu'il y a dans le panier ?",
+        "options": [
+          "Des légumes, des fruits et des œufs.",
+          "Du pain et du fromage.",
+          "De la viande et du poisson.",
+          "De l'huile d'olive et du miel."
+        ],
+        "answer": 0,
+        "explain": "Sentence 2: « des légumes de saison, des fruits et des œufs frais »."
+      },
+      {
+        "q": "Combien coûte le grand panier ?",
+        "options": [
+          "Quinze euros.",
+          "Vingt-cinq euros.",
+          "Vingt euros.",
+          "Trente-cinq euros."
+        ],
+        "answer": 1,
+        "explain": "Sentence 3: « le grand panier coûte vingt-cinq euros ». Fifteen euros is the small basket."
+      },
+      {
+        "q": "Quand est-ce que les paniers sont prêts ?",
+        "options": [
+          "Le lundi soir.",
+          "Le samedi matin.",
+          "Le mercredi, de 16 h à 19 h.",
+          "Tous les jours."
+        ],
+        "answer": 2,
+        "explain": "Sentence 5: « prêts le mercredi, de seize heures à dix-neuf heures ». Monday evening is only the deadline for ordering."
+      },
+      {
+        "q": "Où est-ce qu'on cherche son panier ?",
+        "options": [
+          "À la ferme.",
+          "Au supermarché.",
+          "À la pharmacie.",
+          "Au marché, devant la boulangerie."
+        ],
+        "answer": 3,
+        "explain": "Sentence 6: « au marché, devant la boulangerie »."
+      },
+      {
+        "q": "Comment est-ce qu'on peut payer ?",
+        "options": [
+          "Seulement en espèces.",
+          "Par carte ou en espèces.",
+          "Seulement par carte.",
+          "Par chèque."
+        ],
+        "answer": 1,
+        "explain": "Sentence 7: « On paie par carte ou en espèces. » (en espèces = in cash)."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Antibes : de la musique au marché pour les fêtes",
+      "title_tr": "Antibes: music at the market for the holidays",
+      "place": "Antibes",
+      "date": "2026-12-14",
+      "lines": [
+        {
+          "fr": "Pour les fêtes, Antibes Juan-les-Pins propose des animations gratuites jusqu'au 3 janvier.",
+          "tr": "For the holidays, Antibes Juan-les-Pins is offering free events until 3 January."
+        },
+        {
+          "fr": "Le samedi 26 décembre et le samedi 2 janvier, il y a de la musique au marché.",
+          "tr": "On Saturday 26 December and Saturday 2 January, there is music at the market."
+        },
+        {
+          "fr": "Le dimanche 27 décembre et le dimanche 3 janvier, il y a des spectacles de rue.",
+          "tr": "On Sunday 27 December and Sunday 3 January, there are street shows."
+        },
+        {
+          "fr": "Attention : s'il fait mauvais temps, les animations sont annulées.",
+          "tr": "Note: if the weather is bad, the events are cancelled."
+        }
+      ],
+      "source": {
+        "name": "Côte d'Azur France Tourisme",
+        "url": "https://cotedazurfrance.fr/offres/noel-a-antibes-juan-les-pins-les-nouveautes-antibes-fr-6962278/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Au stand de légumes",
+    "situation": "Saturday morning at the Provençal market in Antibes. Karim buys vegetables and cheese at Mrs Garcia's stall.",
+    "lines": [
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Bonjour monsieur, qu'est-ce que je vous sers ?",
+        "tr": "Good morning, sir, what can I get you?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Bonjour ! Je voudrais des tomates, s'il vous plaît. Elles sont mûres ?",
+        "tr": "Good morning! I'd like some tomatoes, please. Are they ripe?"
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Oui, très mûres. Vous voulez goûter ?",
+        "tr": "Yes, very ripe. Would you like to try one?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Avec plaisir… Mmm, elles sont délicieuses ! Combien coûtent les tomates ?",
+        "tr": "With pleasure… Mmm, they're delicious! How much are the tomatoes?"
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Quatre euros le kilo. Et avec ça ?",
+        "tr": "Four euros a kilo. Anything else?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Je prends aussi de la salade et du fromage de chèvre.",
+        "tr": "I'll also take some lettuce and some goat's cheese."
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Voilà. Ça fait neuf euros cinquante. Vous payez par carte ?",
+        "tr": "Here you are. That's nine euros fifty. Are you paying by card?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Non, en espèces. Voilà dix euros.",
+        "tr": "No, in cash. Here's ten euros."
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Merci, et voici cinquante centimes. Bonne journée !",
+        "tr": "Thank you, and here's fifty cents. Have a nice day!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 100,
+      "fr": "cent grammes",
+      "hint": "sahn GRAHM"
+    },
+    {
+      "n": 125,
+      "fr": "cent vingt-cinq grammes",
+      "hint": "sahn van-SANK"
+    },
+    {
+      "n": 200,
+      "fr": "deux cents grammes",
+      "hint": "duh sahn — cents with -s (silent) when nothing follows"
+    },
+    {
+      "n": 250,
+      "fr": "deux cent cinquante grammes",
+      "hint": "duh sahn san-KAHNT — no -s on cent here"
+    },
+    {
+      "n": 300,
+      "fr": "trois cents grammes",
+      "hint": "trwah sahn"
+    },
+    {
+      "n": 500,
+      "fr": "cinq cents grammes",
+      "hint": "sank sahn — at the market also « une livre »"
+    },
+    {
+      "n": 750,
+      "fr": "sept cent cinquante grammes",
+      "hint": "set sahn san-KAHNT"
+    },
+    {
+      "n": 1000,
+      "fr": "mille grammes (un kilo)",
+      "hint": "meel — never « un mille »"
+    },
+    {
+      "n": 1500,
+      "fr": "mille cinq cents grammes (un kilo et demi)",
+      "hint": "meel sank sahn"
+    },
+    {
+      "n": 2000,
+      "fr": "deux mille grammes (deux kilos)",
+      "hint": "duh meel — mille never takes -s"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What does « le panier » mean?",
+      "options": [
+        "the bread",
+        "the basket",
+        "the pan",
+        "the price"
+      ],
+      "answer": 1,
+      "explain": "le panier = basket. Bread is « le pain » — they look similar but are different words."
+    },
+    {
+      "type": "vocab",
+      "q": "The tomatoes are ready to eat. They are…",
+      "fr": "Les tomates sont ___ .",
+      "options": [
+        "mûres",
+        "fraîche",
+        "mûrs",
+        "molles"
+      ],
+      "answer": 0,
+      "explain": "mûr = ripe. « tomates » is feminine plural, so mûr + e + s = mûres."
+    },
+    {
+      "type": "vocab",
+      "q": "The stallholder says « Vous voulez goûter ? ». What does she offer?",
+      "options": [
+        "To give you a bag",
+        "To let you try the food",
+        "To give you a discount",
+        "To deliver it"
+      ],
+      "answer": 1,
+      "explain": "goûter = to taste / try food. « Vous voulez goûter ? » = Would you like to try it?"
+    },
+    {
+      "type": "vocab",
+      "q": "How do you ask the price of the honey?",
+      "options": [
+        "Combien coûte le miel ?",
+        "Combien de miel ?",
+        "Quel prix est le miel ?",
+        "Combien le miel coûter ?"
+      ],
+      "answer": 0,
+      "explain": "combien coûte + thing ? The verb coûter must be conjugated (coûte). For several things: combien coûtent les tomates ?"
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right article (fromage is masculine).",
+      "fr": "Je voudrais ___ fromage de chèvre.",
+      "options": [
+        "de la",
+        "du",
+        "des",
+        "de le"
+      ],
+      "answer": 1,
+      "explain": "An amount of a masculine noun → du. « de le » never exists: de + le = du."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right article.",
+      "fr": "On met ___ huile d'olive sur la salade.",
+      "options": [
+        "du",
+        "de la",
+        "de l'",
+        "des"
+      ],
+      "answer": 2,
+      "explain": "huile begins with a vowel → de l' (de l'huile, de l'eau)."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right article.",
+      "fr": "Au marché, j'achète ___ légumes.",
+      "options": [
+        "des",
+        "du",
+        "de la",
+        "le"
+      ],
+      "answer": 0,
+      "explain": "Plural noun (légumes) → des."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right article (taste in general).",
+      "fr": "J'adore ___ miel de lavande !",
+      "options": [
+        "du",
+        "de",
+        "le",
+        "un"
+      ],
+      "answer": 2,
+      "explain": "After adorer / aimer / préférer we talk about something in general → le, la, les. « J'adore le miel » — but « j'achète du miel »."
+    },
+    {
+      "type": "grammar",
+      "q": "Subject of the sentence — choose the right article.",
+      "fr": "___ pain de cette boulangerie est très bon.",
+      "options": [
+        "Du",
+        "Le",
+        "De la",
+        "De"
+      ],
+      "answer": 1,
+      "explain": "At the start of a sentence, as the subject, use le / la / les, not du (like « l'IA » in « comment marche l'IA »)."
+    },
+    {
+      "type": "grammar",
+      "q": "Review (reflexive verb in the passé composé).",
+      "fr": "Samedi, nous ___ levés tôt pour aller au marché.",
+      "options": [
+        "avons",
+        "sommes",
+        "nous sommes",
+        "avons été"
+      ],
+      "answer": 2,
+      "explain": "se lever is reflexive → être, and keep the pronoun: nous nous sommes levés (+s because nous is plural)."
+    },
+    {
+      "type": "reading",
+      "q": "Reading text: what does the stallholder let the narrator taste?",
+      "options": [
+        "honey",
+        "goat's cheese",
+        "olive oil",
+        "bread"
+      ],
+      "answer": 2,
+      "explain": "Line 3: « La marchande me fait goûter de l'huile d'olive de la région. »"
+    },
+    {
+      "type": "reading",
+      "q": "Reading text: where does the narrator buy bread?",
+      "options": [
+        "at the market",
+        "at the bakery",
+        "at the supermarket",
+        "at the farm"
+      ],
+      "answer": 1,
+      "explain": "Line 5: « je prends du pain à la boulangerie »."
+    },
+    {
+      "type": "conversation",
+      "q": "How much do the tomatoes cost?",
+      "options": [
+        "4 € a kilo",
+        "9,50 € a kilo",
+        "10 € a kilo",
+        "50 cents each"
+      ],
+      "answer": 0,
+      "explain": "Mme Garcia: « Quatre euros le kilo. » Note: le kilo = per kilo."
+    },
+    {
+      "type": "conversation",
+      "q": "What does « Et avec ça ? » mean in the dialogue?",
+      "options": [
+        "Do you want a bag?",
+        "Anything else?",
+        "Do you pay with this?",
+        "Is that all right?"
+      ],
+      "answer": 1,
+      "explain": "« Et avec ça ? » is what sellers say to ask if you want something else. Answer: « Je prends aussi… » or « C'est tout, merci. »"
+    },
+    {
+      "type": "numbers",
+      "q": "Listen: how many grams?",
+      "fr": "deux cent cinquante grammes",
+      "listen": true,
+      "options": [
+        "205 g",
+        "250 g",
+        "2 050 g",
+        "225 g"
+      ],
+      "answer": 1,
+      "explain": "deux cent cinquante = 200 + 50 = 250 (a quarter of a kilo)."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you write 500 g in words?",
+      "options": [
+        "cinq cent grammes",
+        "cinq cents grammes",
+        "cinq-cents grammes",
+        "cinq mille grammes"
+      ],
+      "answer": 1,
+      "explain": "cents takes -s when it is a round number with nothing after it: cinq cents. But: cinq cent vingt (no -s)."
+    },
+    {
+      "type": "reading",
+      "q": "News: when is there music at the market in Antibes?",
+      "options": [
+        "Every day until 3 January",
+        "On Saturday 26 December and Saturday 2 January",
+        "On Christmas Day only",
+        "On Sunday 27 December"
+      ],
+      "answer": 1,
+      "explain": "The news says: « Le samedi 26 décembre et le samedi 2 janvier, il y a de la musique au marché. » Sundays are for street shows."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

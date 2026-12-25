@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 15 — 2026-12-25 — Au marché provençal (At the Provençal market)
+- **Type:** daily page
+- **Week / curriculum:** Week 3 — partitive step 1: *du, de la, de l', des* for amounts (+ *le/la/les* after aimer/adorer and for the subject) — numbers: weights in grams (100–2 000 g, *cent/cents*, *mille*, un kilo)
+- **New words (10):** le marchand / la marchande, les légumes, les fruits, le fromage, l'huile d'olive, le miel, le panier, frais / fraîche, mûr / mûre, goûter
+- **Reviewed (4):** le marché, le supermarché, combien coûte… ? / ça coûte…, la boulangerie
+- **Page:** days/2026-12-25.html (17 quiz questions: 4 vocab, 6 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: English; comprehension: an ad « Le panier de la ferme » (weekly farm basket); 1 news item: Antibes holiday programme — music at the market on 26 Dec and 2 Jan, street shows 27 Dec and 3 Jan — Côte d'Azur France Tourisme)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–14. Quiz also practises recurring mistakes: reflexive → être + agreement (*nous nous sommes levés*, Q10), no partitive for the subject (*Le pain est bon*, Q9 — cf. *comment marche l'IA*), combien coûte + conjugated verb (Q4).
+- **Notes / next time:** Day 16: partitive in the negative (*pas de / pas d'*) and after quantities (*un kilo de, 500 grammes de, une bouteille de*); prices with cents (*trois euros cinquante*). Pronoun *en* later in the week. Many box-1 words are still overdue (Day-5/voice-lesson words: la plage, le port, sortir, rentrer, fermé…) — reuse them.
+
 ## Day 14 — 2026-12-24 — Révision : mes voisins et mon immeuble (Review: my neighbours and my building)
 - **Type:** review day
 - **Week / curriculum:** Week 2 — direct object pronouns review: all positions (present, negation, passé composé + agreement, infinitive, positive/negative imperative, me → moi) (+ reflexive → être + agreement, depuis + present) — numbers: dates (24, 25, 31 Dec, 1 Jan, 15 Mar, 21 Jun, 2027), ordinals (3e, 5e, 9e étage), 16 h

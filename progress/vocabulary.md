@@ -5,21 +5,17 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| le quartier | neighbourhood | kvarter, område | محله | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
 | l'ascenseur (m) | lift / elevator | hiss | آسانسور | 1 | 2026-11-24 | 2026-11-28 | 2026-11-29 |
 | la plage | beach | strand | ساحل | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le port | harbour, port | hamn | بندر، اسکله | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| sortir | to go out | gå ut | بیرون رفتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | lentement | slowly | långsamt | آهسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| fermé(e) | closed | stängd | بسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | s'installer | to settle in | installera sig | مستقر شدن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
@@ -166,8 +162,22 @@ Keep the table sorted by *Next review* (earliest first).
 | rappeler | to call back | ringa tillbaka | دوباره تماس گرفتن، زنگ زدن | 2 | 2026-12-23 | 2026-12-24 | 2026-12-27 |
 | le carton | cardboard box | kartong | کارتن | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
 | la boîte aux lettres | mailbox | brevlåda | صندوق پست | 3 | 2026-11-24 | 2026-12-20 | 2026-12-27 |
+| la liste de courses | shopping list | inköpslista | فهرست خرید | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| le lait | milk | mjölk | شیر | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| le beurre | butter | smör | کره | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| l'œuf (m) / les œufs | egg / eggs | ägg | تخم‌مرغ | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| la bouteille | bottle | flaska | بطری | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| le paquet | packet, pack | paket | بسته | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| le pot | jar, pot (honey, yoghurt) | burk | شیشه، ظرف (عسل، ماست) | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| la tranche | slice | skiva | برش، ورقه | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| une douzaine (de) | a dozen | ett dussin | یک دوجین، دوازده تا | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
+| ne… plus | no more, not any more | inte längre, inte mer | دیگر … نه | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | le marché | market | marknad, torghandel | بازار | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
 | le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
 | combien coûte… ? / ça coûte… | how much does … cost? / it costs… | hur mycket kostar…? / det kostar… | … چند است؟ / قیمتش … است | 2 | 2026-11-29 | 2026-12-25 | 2026-12-28 |
+| le port | harbour, port | hamn | بندر، اسکله | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
+| sortir | to go out | gå ut | بیرون رفتن | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
+| fermé(e) | closed | stängd | بسته | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
 | la boulangerie | bakery | bageri | نانوایی | 3 | 2026-11-27 | 2026-12-25 | 2027-01-01 |
+| le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |

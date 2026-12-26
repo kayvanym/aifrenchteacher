@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 16 — 2026-12-26 — Ma liste de courses (My shopping list)
+- **Type:** daily page
+- **Week / curriculum:** Week 3 — partitive step 2: *de / d'* after negation (*pas de, plus de*) and after quantities (*un kilo de, une bouteille de, beaucoup de*); exception with *être* (*ce n'est pas du beurre*) — numbers: prices with cents (0,85 € – 19,99 €, incl. 75/85/95/99)
+- **New words (10):** la liste de courses, le lait, le beurre, l'œuf / les œufs, la bouteille, le paquet, le pot, la tranche, une douzaine (de), ne… plus
+- **Reviewed (4):** le quartier, fermé(e), sortir, le port
+- **Page:** days/2026-12-26.html (17 quiz questions: 4 vocab, 6 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: Persian; comprehension: an SMS from Nadia — shopping for dinner with the neighbours; 2 news items: Nice museums open on 24 and 26 Dec (Monte Carlo Living), Lignes d'Azur historic Christmas buses on line 24 (Nice Premium))
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–15. Quiz also practises recurring mistakes: reflexive → être + agreement (*Sara s'est levée*, Q10), en espèces vs espace (Q14).
+- **Notes / next time:** Day 17: pronoun *en* with quantities (*j'en prends deux, il n'y en a plus*); weights + prices together. Still overdue in box 1: the Day-5/voice-lesson words (la plage, la vieille ville, rentrer, lentement…) and Day 6–12 words — keep reviewing the oldest.
+
 ## Day 15 — 2026-12-25 — Au marché provençal (At the Provençal market)
 - **Type:** daily page
 - **Week / curriculum:** Week 3 — partitive step 1: *du, de la, de l', des* for amounts (+ *le/la/les* after aimer/adorer and for the subject) — numbers: weights in grams (100–2 000 g, *cent/cents*, *mille*, un kilo)

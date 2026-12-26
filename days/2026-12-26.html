@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 16,
+  "date": "2026-12-26",
+  "week": 3,
+  "lang": "fa",
+  "theme": {
+    "fr": "Ma liste de courses",
+    "tr": "فهرست خرید من"
+  },
+  "words": [
+    {
+      "fr": "la liste de courses",
+      "tr": "فهرست خرید",
+      "example": "Le samedi matin, je fais ma liste de courses.",
+      "example_tr": "شنبه‌ها صبح فهرست خریدم را می‌نویسم."
+    },
+    {
+      "fr": "le lait",
+      "tr": "شیر",
+      "example": "Il n'y a plus de lait dans le frigo.",
+      "example_tr": "دیگر شیری در یخچال نیست."
+    },
+    {
+      "fr": "le beurre",
+      "tr": "کره",
+      "example": "Je voudrais un paquet de beurre, s'il vous plaît.",
+      "example_tr": "لطفاً یک بسته کره می‌خواهم."
+    },
+    {
+      "fr": "l'œuf (m) / les œufs",
+      "tr": "تخم‌مرغ",
+      "example": "J'achète des œufs frais au marché.",
+      "example_tr": "از بازار تخم‌مرغ تازه می‌خرم."
+    },
+    {
+      "fr": "la bouteille",
+      "tr": "بطری",
+      "example": "Une bouteille d'eau coûte un euro vingt-cinq.",
+      "example_tr": "یک بطری آب یک یورو و بیست‌وپنج سنت است."
+    },
+    {
+      "fr": "le paquet",
+      "tr": "بسته",
+      "example": "Il prend deux paquets de café.",
+      "example_tr": "او دو بسته قهوه برمی‌دارد."
+    },
+    {
+      "fr": "le pot",
+      "tr": "شیشه، ظرف (مثلاً شیشهٔ عسل یا ماست)",
+      "example": "Un pot de miel de Provence coûte huit euros.",
+      "example_tr": "یک شیشه عسل پرووانس هشت یورو است."
+    },
+    {
+      "fr": "la tranche",
+      "tr": "برش، ورقه",
+      "example": "Six tranches de fromage, s'il vous plaît.",
+      "example_tr": "لطفاً شش ورقه پنیر."
+    },
+    {
+      "fr": "une douzaine (de)",
+      "tr": "یک دوجین، دوازده تا",
+      "example": "Une douzaine d'œufs coûte trois euros soixante-quinze.",
+      "example_tr": "یک دوجین تخم‌مرغ سه یورو و هفتادوپنج سنت است."
+    },
+    {
+      "fr": "ne… plus",
+      "tr": "دیگر … نه (دیگر نیست / دیگر ندارم)",
+      "example": "Je n'ai plus de beurre.",
+      "example_tr": "دیگر کره ندارم."
+    },
+    {
+      "fr": "le quartier",
+      "tr": "محله",
+      "example": "Il y a une petite épicerie dans mon quartier.",
+      "example_tr": "در محلهٔ من یک خواربارفروشی کوچک هست.",
+      "review": true
+    },
+    {
+      "fr": "fermé(e)",
+      "tr": "بسته",
+      "example": "Le dimanche après-midi, le supermarché est fermé.",
+      "example_tr": "یکشنبه بعدازظهر سوپرمارکت بسته است.",
+      "review": true
+    },
+    {
+      "fr": "sortir",
+      "tr": "بیرون رفتن",
+      "example": "Je sors faire les courses à dix heures.",
+      "example_tr": "ساعت ده برای خرید بیرون می‌روم.",
+      "review": true
+    },
+    {
+      "fr": "le port",
+      "tr": "بندر",
+      "example": "Après les courses, je me promène au port.",
+      "example_tr": "بعد از خرید، در بندر قدم می‌زنم.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Pas de… et les quantités : un kilo de, une bouteille de",
+    "intro": "دیروز du / de la / des را یاد گرفتیم. امروز دو جا را می‌بینیم که این حرف‌های تعریف همه به «de» تبدیل می‌شوند (قبل از حرف صدادار: «d'»): بعد از جملهٔ منفی و بعد از یک مقدار.",
+    "rules": [
+      "بعد از منفی (ne… pas، ne… plus)، du / de la / des ← de: « Je n'ai pas de pain. » / « Il n'y a plus de lait. »",
+      "قبل از حرف صدادار یا h بی‌صدا ← d': « Je n'ai pas d'œufs. » / « Il n'y a plus d'huile. »",
+      "بعد از یک مقدار یا ظرف فقط de می‌آید: « un kilo de tomates », « une bouteille d'eau », « un paquet de café ».",
+      "با کلمه‌های مقدار هم همین‌طور است: beaucoup de، un peu de، trop de، assez de: « J'ai beaucoup de fruits. »",
+      "استثنا: با فعل être حرف تعریف عوض نمی‌شود: « Ce n'est pas du sucre, c'est du sel. »"
+    ],
+    "table": {
+      "caption": "du / de la / de l' / des ← de / d'",
+      "headers": [
+        "اسم",
+        "جملهٔ مثبت",
+        "منفی",
+        "مقدار"
+      ],
+      "rows": [
+        [
+          "مذکر",
+          "du lait",
+          "pas de lait",
+          "un litre de lait"
+        ],
+        [
+          "مؤنث",
+          "de la salade",
+          "pas de salade",
+          "un peu de salade"
+        ],
+        [
+          "حرف صدادار",
+          "de l'eau",
+          "pas d'eau",
+          "une bouteille d'eau"
+        ],
+        [
+          "جمع",
+          "des œufs",
+          "pas d'œufs",
+          "une douzaine d'œufs"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Désolé, nous n'avons plus de pain.",
+        "tr": "متأسفم، دیگر نان نداریم.",
+        "note": "ne… plus ← de (نه du)"
+      },
+      {
+        "fr": "Je voudrais un kilo de pommes, s'il vous plaît.",
+        "tr": "لطفاً یک کیلو سیب می‌خواهم.",
+        "note": "مقدار (un kilo) + de"
+      },
+      {
+        "fr": "Il n'y a pas d'œufs dans le frigo.",
+        "tr": "در یخچال تخم‌مرغ نیست.",
+        "note": "منفی + حرف صدادار ← d'"
+      },
+      {
+        "fr": "Elle achète beaucoup de légumes au marché.",
+        "tr": "او از بازار سبزیجات زیادی می‌خرد.",
+        "note": "beaucoup + de (نه des)"
+      },
+      {
+        "fr": "Ce n'est pas du beurre, c'est du fromage.",
+        "tr": "این کره نیست، پنیر است.",
+        "note": "با être حرف تعریف عوض نمی‌شود"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Je n'ai pas du lait.",
+      "right": "Je n'ai pas de lait.",
+      "why": "بعد از ne… pas و ne… plus، حرف‌های du / de la / des همیشه به de تبدیل می‌شوند (قبل از حرف صدادار: d')."
+    }
+  },
+  "reading": {
+    "title": "Le frigo est presque vide",
+    "lines": [
+      {
+        "fr": "Samedi matin, je regarde dans le frigo : il n'y a plus de lait.",
+        "tr": "شنبه صبح به یخچال نگاه می‌کنم: دیگر شیر نیست."
+      },
+      {
+        "fr": "Il n'y a pas d'œufs, mais il reste un peu de beurre.",
+        "tr": "تخم‌مرغ نیست، اما کمی کره مانده است."
+      },
+      {
+        "fr": "J'écris ma liste de courses : un litre de lait, une douzaine d'œufs et un paquet de beurre.",
+        "tr": "فهرست خریدم را می‌نویسم: یک لیتر شیر، یک دوجین تخم‌مرغ و یک بسته کره."
+      },
+      {
+        "fr": "L'épicerie du quartier est fermée aujourd'hui, alors je sors et je vais au marché.",
+        "tr": "خواربارفروشی محله امروز بسته است، پس بیرون می‌روم و به بازار می‌روم."
+      },
+      {
+        "fr": "Au marché, j'achète aussi un pot de miel et six tranches de fromage.",
+        "tr": "در بازار یک شیشه عسل و شش ورقه پنیر هم می‌خرم."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Un message de Nadia",
+    "kind": "Un SMS",
+    "text": [
+      "Salut ! Je suis encore au travail, je rentre vers dix-neuf heures.",
+      "Ce soir, nos voisins, Marc et Sophie, viennent dîner à la maison.",
+      "Je vais faire une omelette et une salade.",
+      "Mais il n'y a plus d'œufs et il n'y a pas de salade dans le frigo.",
+      "Tu peux passer au supermarché, s'il te plaît ?",
+      "Prends une douzaine d'œufs, une salade et deux bouteilles d'eau.",
+      "Pas de vin : Marc et Sophie apportent une bouteille.",
+      "Ah, et on a encore du fromage, alors n'achète pas de fromage. Merci, bisous !"
+    ],
+    "text_tr": "سلام! هنوز سر کارم، حدود ساعت نوزده برمی‌گردم. امشب همسایه‌هایمان، مارک و سوفی، برای شام به خانهٔ ما می‌آیند. می‌خواهم املت و سالاد درست کنم. اما دیگر تخم‌مرغ نداریم و در یخچال کاهو (سالاد) نیست. لطفاً سری به سوپرمارکت می‌زنی؟ یک دوجین تخم‌مرغ، یک کاهو و دو بطری آب بخر. شراب نخر: مارک و سوفی یک بطری می‌آورند. آهان، هنوز پنیر داریم، پس پنیر نخر. ممنون، می‌بوسمت!",
+    "questions": [
+      {
+        "q": "À quelle heure Nadia rentre ?",
+        "options": [
+          "Vers dix-sept heures",
+          "Vers dix-neuf heures",
+          "Vers vingt heures",
+          "Elle ne rentre pas ce soir"
+        ],
+        "answer": 1,
+        "explain": "جملهٔ ۱: «je rentre vers dix-neuf heures» = حدود ساعت نوزده برمی‌گردم."
+      },
+      {
+        "q": "Qui vient dîner ce soir ?",
+        "options": [
+          "La famille de Nadia",
+          "Des collègues de travail",
+          "Les voisins, Marc et Sophie",
+          "Le gardien de l'immeuble"
+        ],
+        "answer": 2,
+        "explain": "جملهٔ ۲: «nos voisins, Marc et Sophie, viennent dîner» = همسایه‌هایمان برای شام می‌آیند."
+      },
+      {
+        "q": "Qu'est-ce qu'il faut acheter ?",
+        "options": [
+          "Des œufs, une salade et de l'eau",
+          "Des œufs, du fromage et du vin",
+          "Du lait, du beurre et de l'eau",
+          "Une salade et du vin"
+        ],
+        "answer": 0,
+        "explain": "جملهٔ ۶: «Prends une douzaine d'œufs, une salade et deux bouteilles d'eau.»"
+      },
+      {
+        "q": "Pourquoi il ne faut pas acheter de vin ?",
+        "options": [
+          "Parce que Nadia n'aime pas le vin",
+          "Parce que le supermarché est fermé",
+          "Parce que les voisins apportent une bouteille",
+          "Parce que le vin est trop cher"
+        ],
+        "answer": 2,
+        "explain": "جملهٔ ۷: «Marc et Sophie apportent une bouteille» = مارک و سوفی یک بطری می‌آورند."
+      },
+      {
+        "q": "Qu'est-ce qu'il y a encore dans le frigo ?",
+        "options": [
+          "des œufs",
+          "de la salade",
+          "de l'eau",
+          "du fromage"
+        ],
+        "answer": 3,
+        "explain": "جملهٔ ۸: «on a encore du fromage» = هنوز پنیر داریم. توجه کنید: «n'achète pas de fromage» ← بعد از منفی، du به de تبدیل می‌شود."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Nice : des musées ouverts pendant les fêtes",
+      "title_tr": "نیس: موزه‌هایی که در روزهای تعطیلات باز هستند",
+      "place": "Nice",
+      "date": "2026-12-24",
+      "lines": [
+        {
+          "fr": "À Nice, beaucoup de musées sont ouverts le 24 et le 26 décembre.",
+          "tr": "در نیس، بسیاری از موزه‌ها روز ۲۴ و ۲۶ دسامبر باز هستند."
+        },
+        {
+          "fr": "Le 25 décembre, les grands musées de la ville sont fermés.",
+          "tr": "روز ۲۵ دسامبر، موزه‌های بزرگ شهر بسته‌اند."
+        },
+        {
+          "fr": "Le 26 décembre, le musée Matisse est ouvert de dix heures à dix-sept heures.",
+          "tr": "روز ۲۶ دسامبر، موزهٔ ماتیس از ساعت ده تا هفده باز است."
+        },
+        {
+          "fr": "Le musée des Beaux-Arts, lui, reste fermé : il ne rouvre pas avant le 29 décembre.",
+          "tr": "اما موزهٔ هنرهای زیبا بسته می‌ماند: پیش از ۲۹ دسامبر باز نمی‌شود."
+        }
+      ],
+      "source": {
+        "name": "Monte Carlo Living",
+        "url": "https://montecarloliving.com/en/actuality/christmas-in-nice-2026-museums-open-on-24-and-26-december-exhibitions-and-holiday-opening-hours-37579/"
+      }
+    },
+    {
+      "title": "Nice : de vieux bus décorés pour Noël",
+      "title_tr": "نیس: اتوبوس‌های قدیمی تزئین‌شده برای کریسمس",
+      "place": "Nice",
+      "date": "2026-12-21",
+      "lines": [
+        {
+          "fr": "Pour Noël, Lignes d'Azur sort ses bus historiques, décorés pour les fêtes.",
+          "tr": "به مناسبت کریسمس، شرکت Lignes d'Azur اتوبوس‌های تاریخی‌اش را که برای جشن‌ها تزئین شده‌اند به خیابان می‌آورد."
+        },
+        {
+          "fr": "Le mercredi 23 décembre, ils roulent sur la ligne 24, à Nice.",
+          "tr": "روز چهارشنبه ۲۳ دسامبر، این اتوبوس‌ها در خط ۲۴ نیس حرکت می‌کنند."
+        },
+        {
+          "fr": "Le premier départ est à dix heures, à l'arrêt Port Lympia.",
+          "tr": "اولین حرکت ساعت ده، از ایستگاه Port Lympia است."
+        },
+        {
+          "fr": "Le dernier départ est à dix-sept heures.",
+          "tr": "آخرین حرکت ساعت هفده است."
+        }
+      ],
+      "source": {
+        "name": "Nice Premium",
+        "url": "https://www.nice-premium.com/christmas-in-nice-lignes-d-azur-s-historic-buses-return-to-the-road-on-23-december/"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "À l'épicerie du quartier",
+    "situation": "سارا به خواربارفروشی کوچک محله می‌رود. بعضی از چیزها تمام شده‌اند.",
+    "lines": [
+      {
+        "speaker": "M. Bonnet",
+        "fr": "Bonjour madame, qu'est-ce que je vous sers ?",
+        "tr": "سلام خانم، چه میل دارید؟"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Bonjour ! Je voudrais un litre de lait et un paquet de beurre, s'il vous plaît.",
+        "tr": "سلام! لطفاً یک لیتر شیر و یک بسته کره می‌خواهم."
+      },
+      {
+        "speaker": "M. Bonnet",
+        "fr": "Voilà. Et avec ceci ?",
+        "tr": "بفرمایید. چیز دیگری هم می‌خواهید؟"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Vous avez des œufs frais ?",
+        "tr": "تخم‌مرغ تازه دارید؟"
+      },
+      {
+        "speaker": "M. Bonnet",
+        "fr": "Désolé, je n'ai plus d'œufs. Essayez le marché, il est ouvert jusqu'à treize heures.",
+        "tr": "متأسفم، دیگر تخم‌مرغ ندارم. بازار را امتحان کنید، تا ساعت یک بعدازظهر باز است."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "D'accord. Alors je prends aussi une bouteille d'huile d'olive.",
+        "tr": "باشد. پس یک بطری روغن زیتون هم برمی‌دارم."
+      },
+      {
+        "speaker": "M. Bonnet",
+        "fr": "Très bien. Ça fait douze euros quarante.",
+        "tr": "بسیار خوب. می‌شود دوازده یورو و چهل سنت."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Je peux payer en espèces ?",
+        "tr": "می‌توانم نقدی پرداخت کنم؟"
+      },
+      {
+        "speaker": "M. Bonnet",
+        "fr": "Bien sûr. Merci et bonne journée !",
+        "tr": "البته. ممنون، روز خوبی داشته باشید!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 1.25,
+      "fr": "un euro vingt-cinq",
+      "hint": "اَن اُرو وَن‌سَنک — ۱٫۲۵ €"
+    },
+    {
+      "n": 2.45,
+      "fr": "deux euros quarante-cinq",
+      "hint": "دُزُرو کارانت‌سَنک — بین deux و euros صدای z"
+    },
+    {
+      "n": 3.75,
+      "fr": "trois euros soixante-quinze",
+      "hint": "تروازُرو سواسانت‌کَنز — ۷۵ = ۶۰ + ۱۵"
+    },
+    {
+      "n": 4.99,
+      "fr": "quatre euros quatre-vingt-dix-neuf",
+      "hint": "کاترُرو کاتروَن‌دیز‌نُف — ۹۹ = ۴×۲۰ + ۱۹"
+    },
+    {
+      "n": 6.15,
+      "fr": "six euros quinze",
+      "hint": "سیزُرو کَنز — x در six مثل z"
+    },
+    {
+      "n": 8.95,
+      "fr": "huit euros quatre-vingt-quinze",
+      "hint": "ویتُرو کاتروَن‌کَنز — ۹۵ = ۴×۲۰ + ۱۵"
+    },
+    {
+      "n": 9.35,
+      "fr": "neuf euros trente-cinq",
+      "hint": "نُووُرو ترانت‌سَنک — f در neuf قبل از euros مثل v"
+    },
+    {
+      "n": 12.85,
+      "fr": "douze euros quatre-vingt-cinq",
+      "hint": "دوزُرو کاتروَن‌سَنک — ۸۵ = ۴×۲۰ + ۵"
+    },
+    {
+      "n": 15.55,
+      "fr": "quinze euros cinquante-cinq",
+      "hint": "کَنزُرو سَنکانت‌سَنک"
+    },
+    {
+      "n": 0.85,
+      "fr": "quatre-vingt-cinq centimes",
+      "hint": "کاتروَن‌سَنک سانتیم — کمتر از یک یورو: centimes"
+    },
+    {
+      "n": 19.99,
+      "fr": "dix-neuf euros quatre-vingt-dix-neuf",
+      "hint": "دیزنُووُرو کاتروَن‌دیز‌نُف"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "«la bouteille» یعنی چه؟",
+      "options": [
+        "بسته",
+        "شیشهٔ عسل",
+        "بطری",
+        "برش"
+      ],
+      "answer": 2,
+      "explain": "la bouteille = بطری: une bouteille d'eau، une bouteille d'huile d'olive. بسته = le paquet، شیشه = le pot، برش = la tranche."
+    },
+    {
+      "type": "vocab",
+      "q": "شش ورقه پنیر می‌خواهید. کلمهٔ درست کدام است؟",
+      "fr": "Six ___ de fromage, s'il vous plaît.",
+      "options": [
+        "tranches",
+        "paquets",
+        "pots",
+        "douzaines"
+      ],
+      "answer": 0,
+      "explain": "la tranche = برش، ورقه (پنیر، نان، ژامبون). un paquet = بسته، un pot = شیشه یا ظرف."
+    },
+    {
+      "type": "vocab",
+      "q": "«une douzaine d'œufs» یعنی چند تا تخم‌مرغ؟",
+      "options": [
+        "۱۰",
+        "۶",
+        "۲۰",
+        "۱۲"
+      ],
+      "answer": 3,
+      "explain": "une douzaine = دوازده تا (یک دوجین). نصف آن: une demi-douzaine = شش تا."
+    },
+    {
+      "type": "vocab",
+      "q": "یکشنبه بعدازظهر مغازه باز نیست. جمله را کامل کنید:",
+      "fr": "Le dimanche après-midi, l'épicerie est ___.",
+      "options": [
+        "fermé",
+        "fermée",
+        "libre",
+        "ouverte"
+      ],
+      "answer": 1,
+      "explain": "fermé = بسته (برعکسِ ouvert = باز). épicerie مؤنث است، پس صفت هم مؤنث می‌شود: fermée."
+    },
+    {
+      "type": "grammar",
+      "q": "شکل درست را انتخاب کنید:",
+      "fr": "Je n'ai pas ___ lait.",
+      "options": [
+        "du",
+        "le",
+        "de",
+        "de la"
+      ],
+      "answer": 2,
+      "explain": "بعد از ne… pas، حرف‌های du / de la / des به de تبدیل می‌شوند: je n'ai pas de lait."
+    },
+    {
+      "type": "grammar",
+      "q": "شکل درست را انتخاب کنید:",
+      "fr": "Il n'y a plus ___ œufs dans le frigo.",
+      "options": [
+        "des",
+        "de",
+        "les",
+        "d'"
+      ],
+      "answer": 3,
+      "explain": "جملهٔ منفی (ne… plus) ← de؛ و چون œufs با حرف صدادار شروع می‌شود ← d': il n'y a plus d'œufs."
+    },
+    {
+      "type": "grammar",
+      "q": "شکل درست را انتخاب کنید:",
+      "fr": "Je voudrais une bouteille ___ eau, s'il vous plaît.",
+      "options": [
+        "d'",
+        "de l'",
+        "de la",
+        "des"
+      ],
+      "answer": 0,
+      "explain": "بعد از مقدار یا ظرف (une bouteille، un kilo، un paquet) فقط de یا d' می‌آید، بدون le / la: une bouteille d'eau."
+    },
+    {
+      "type": "grammar",
+      "q": "شکل درست را انتخاب کنید:",
+      "fr": "Au marché, elle achète beaucoup ___ légumes.",
+      "options": [
+        "des",
+        "de",
+        "les",
+        "du"
+      ],
+      "answer": 1,
+      "explain": "beaucoup de، un peu de، trop de، assez de ← همیشه de (نه des): beaucoup de légumes."
+    },
+    {
+      "type": "grammar",
+      "q": "کدام جمله درست است؟",
+      "options": [
+        "Ce n'est pas de beurre, c'est du fromage.",
+        "Ce n'est pas le beurre, c'est de fromage.",
+        "Ce n'est pas beurre, c'est fromage.",
+        "Ce n'est pas du beurre, c'est du fromage."
+      ],
+      "answer": 3,
+      "explain": "با être (c'est / ce n'est pas) حرف تعریف عوض نمی‌شود: ce n'est pas du beurre. قاعدهٔ «pas de» برای فعل‌هایی مثل avoir، acheter، prendre و il y a است."
+    },
+    {
+      "type": "grammar",
+      "q": "یادآوری (اشتباه تکراری شما — فعل بازتابی در گذشته): جمله را کامل کنید.",
+      "fr": "Ce matin, Sara ___ tôt pour aller au marché.",
+      "options": [
+        "a levé",
+        "s'est levé",
+        "s'est levée",
+        "s'a levée"
+      ],
+      "answer": 2,
+      "explain": "فعل‌های بازتابی (se lever) همیشه با être صرف می‌شوند و اسم مفعول با فاعل مطابقت می‌کند: Sara مؤنث است ← elle s'est levée."
+    },
+    {
+      "type": "reading",
+      "q": "در متن خواندن، چرا نویسنده به بازار می‌رود؟",
+      "options": [
+        "چون بازار ارزان‌تر است",
+        "چون خواربارفروشی محله امروز بسته است",
+        "چون می‌خواهد در بندر قدم بزند",
+        "چون یخچالش خراب است"
+      ],
+      "answer": 1,
+      "explain": "جملهٔ ۴: «L'épicerie du quartier est fermée aujourd'hui, alors je sors et je vais au marché.»"
+    },
+    {
+      "type": "reading",
+      "q": "در متن خواندن، چه چیزی هنوز (کمی) در یخچال مانده است؟",
+      "options": [
+        "کره",
+        "شیر",
+        "تخم‌مرغ",
+        "پنیر"
+      ],
+      "answer": 0,
+      "explain": "جملهٔ ۲: «il reste un peu de beurre» = کمی کره مانده است. شیر و تخم‌مرغ دیگر نیست (il n'y a plus de lait / pas d'œufs)."
+    },
+    {
+      "type": "conversation",
+      "q": "چرا آقای Bonnet به سارا تخم‌مرغ نمی‌فروشد؟",
+      "options": [
+        "تخم‌مرغ‌هایش تازه نیستند",
+        "مغازه بسته است",
+        "سارا پول نقد ندارد",
+        "دیگر تخم‌مرغ ندارد"
+      ],
+      "answer": 3,
+      "explain": "«Je n'ai plus d'œufs» = دیگر تخم‌مرغ ندارم. ne… plus یعنی «دیگر … نه»، و بعد از آن d' می‌آید."
+    },
+    {
+      "type": "conversation",
+      "q": "سارا چطور پول را پرداخت می‌کند؟",
+      "options": [
+        "با کارت",
+        "با چک",
+        "نقدی",
+        "با تلفن همراه"
+      ],
+      "answer": 2,
+      "explain": "«Je peux payer en espèces ?» — en espèces = نقدی. (یادتان باشد: espèces، نه espace = فضا.)"
+    },
+    {
+      "type": "numbers",
+      "q": "قیمت را گوش کنید. چقدر است؟",
+      "fr": "Ça fait huit euros quatre-vingt-quinze.",
+      "listen": true,
+      "options": [
+        "8,75 €",
+        "8,95 €",
+        "4,95 €",
+        "8,15 €"
+      ],
+      "answer": 1,
+      "explain": "quatre-vingt-quinze = ۴×۲۰ + ۱۵ = ۹۵ ← ۸٫۹۵ یورو. مقایسه کنید: soixante-quinze = ۷۵، quinze = ۱۵."
+    },
+    {
+      "type": "numbers",
+      "q": "«douze euros quatre-vingt-cinq» چقدر است؟",
+      "options": [
+        "12,25 €",
+        "2,85 €",
+        "12,65 €",
+        "12,85 €"
+      ],
+      "answer": 3,
+      "explain": "douze = ۱۲؛ quatre-vingt-cinq = ۴×۲۰ + ۵ = ۸۵ ← ۱۲٫۸۵ یورو. در فرانسه به جای نقطه، ویرگول می‌نویسند: 12,85 €."
+    },
+    {
+      "type": "reading",
+      "q": "طبق خبر امروز، موزهٔ ماتیس در نیس روز ۲۶ دسامبر تا چه ساعتی باز است؟",
+      "options": [
+        "تا ساعت ۱۷",
+        "تا ساعت ۱۳",
+        "تا ساعت ۱۶",
+        "تا ساعت ۱۸"
+      ],
+      "answer": 0,
+      "explain": "«le musée Matisse est ouvert de dix heures à dix-sept heures» = از ساعت ده تا هفده."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

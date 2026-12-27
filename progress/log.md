@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 17 — 2026-12-27 — À la boulangerie : j'en prends deux ! (At the bakery: I'll take two!)
+- **Type:** daily page
+- **Week / curriculum:** Week 3 — partitive step 3: pronoun *en* with numbers and quantities (*j'en prends deux, j'en veux 200 grammes, il n'y en a plus, je vais en acheter, j'en prends une*) — numbers: prices with cents (1,15 € – 17,45 €) + weights (250 g – 1 500 g, *cent/cents*, *mille*)
+- **New words (10):** la baguette, le croissant, la tarte, la part, le morceau, la moitié, entier / entière, la monnaie, peser, il reste… / il en reste…
+- **Reviewed (4):** la vieille ville, l'ascenseur, le syndic, les charges
+- **Page:** days/2026-12-27.html (18 quiz questions: 4 vocab, 7 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: English; comprehension: « Le saviez-vous ? » — la galette des rois / le gâteau des rois provençal; 1 news item: Nice Christmas market in the Jardin Albert-Ier open until 3 Jan 2027 + free exhibition « Écrire la ville » at the Nice Archives (JDS Nice, 24 Dec) — other local sites could not be fetched today)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–16. Quiz also practises recurring mistakes: reflexive → être + agreement (*Sara s'est levée*, Q11), l' before a vowel (*l'ascenseur*, Q4).
+- **Notes / next time:** Day 18: *en* with *combien* and the passé composé (*j'en ai acheté deux* — no agreement), maybe at the fromagerie/primeur (weights, *peser*). Still overdue in box 1: Day-5/voice-lesson words (la plage, les remparts, se baigner, rentrer, lentement…) and Day 6 words — keep reviewing the oldest.
+
 ## Day 16 — 2026-12-26 — Ma liste de courses (My shopping list)
 - **Type:** daily page
 - **Week / curriculum:** Week 3 — partitive step 2: *de / d'* after negation (*pas de, plus de*) and after quantities (*un kilo de, une bouteille de, beaucoup de*); exception with *être* (*ce n'est pas du beurre*) — numbers: prices with cents (0,85 € – 19,99 €, incl. 75/85/95/99)

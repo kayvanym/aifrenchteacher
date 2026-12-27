@@ -5,11 +5,7 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
-| le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 2 | 2026-11-24 | 2026-11-26 | 2026-11-29 |
-| l'ascenseur (m) | lift / elevator | hiss | آسانسور | 1 | 2026-11-24 | 2026-11-28 | 2026-11-29 |
 | la plage | beach | strand | ساحل | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
@@ -175,9 +171,23 @@ Keep the table sorted by *Next review* (earliest first).
 | le marché | market | marknad, torghandel | بازار | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
 | le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
 | combien coûte… ? / ça coûte… | how much does … cost? / it costs… | hur mycket kostar…? / det kostar… | … چند است؟ / قیمتش … است | 2 | 2026-11-29 | 2026-12-25 | 2026-12-28 |
+| la baguette | baguette (long French loaf) | baguette, långt franskbröd | باگت، نان فرانسوی دراز | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| le croissant | croissant | croissant | کروسان | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| la tarte | tart, pie | paj, tårta | تارت، پای | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| la part | slice, portion (of cake/tart) | bit (av tårta/paj) | تکه، برش (کیک یا تارت) | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| le morceau | piece | bit | تکه | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| la moitié | half | hälften | نصف، نیمه | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| entier / entière | whole | hel | کامل، درسته | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| la monnaie | change (money given back); coins | växel, växelpengar | پول خرد، باقی پول | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| peser | to weigh | väga | وزن کردن | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
+| il reste… / il en reste… | there is / there are … left | det finns … kvar | … باقی مانده است | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
 | le port | harbour, port | hamn | بندر، اسکله | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
 | sortir | to go out | gå ut | بیرون رفتن | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
 | fermé(e) | closed | stängd | بسته | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
+| l'ascenseur (m) | lift / elevator | hiss | آسانسور | 2 | 2026-11-24 | 2026-12-27 | 2026-12-30 |
+| la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 2 | 2026-11-28 | 2026-12-27 | 2026-12-30 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
 | la boulangerie | bakery | bageri | نانوایی | 3 | 2026-11-27 | 2026-12-25 | 2027-01-01 |
 | le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |
+| les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
+| le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |

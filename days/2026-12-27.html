@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 17,
+  "date": "2026-12-27",
+  "week": 3,
+  "lang": "en",
+  "theme": {
+    "fr": "À la boulangerie : j'en prends deux !",
+    "tr": "At the bakery: I'll take two!"
+  },
+  "words": [
+    {
+      "fr": "la baguette",
+      "tr": "baguette (long French loaf)",
+      "example": "Une baguette pas trop cuite, s'il vous plaît.",
+      "example_tr": "A baguette, not too well done, please."
+    },
+    {
+      "fr": "le croissant",
+      "tr": "croissant",
+      "example": "Le dimanche, j'achète des croissants pour toute la famille.",
+      "example_tr": "On Sundays I buy croissants for the whole family."
+    },
+    {
+      "fr": "la tarte",
+      "tr": "tart, pie",
+      "example": "La tarte aux pommes de cette boulangerie est excellente.",
+      "example_tr": "The apple tart from this bakery is excellent."
+    },
+    {
+      "fr": "la part",
+      "tr": "slice, portion (of a cake or tart)",
+      "example": "Je voudrais deux parts de tarte au citron.",
+      "example_tr": "I'd like two slices of lemon tart."
+    },
+    {
+      "fr": "le morceau",
+      "tr": "piece",
+      "example": "Du fromage ? J'en prends un petit morceau.",
+      "example_tr": "Cheese? I'll take a small piece."
+    },
+    {
+      "fr": "la moitié",
+      "tr": "half",
+      "example": "J'ai mangé la moitié de la baguette sur le chemin !",
+      "example_tr": "I ate half of the baguette on the way!"
+    },
+    {
+      "fr": "entier / entière",
+      "tr": "whole",
+      "example": "Une tarte entière, c'est pour six personnes.",
+      "example_tr": "A whole tart is for six people."
+    },
+    {
+      "fr": "la monnaie",
+      "tr": "change (money given back); coins",
+      "example": "Voilà votre monnaie : trois euros quinze.",
+      "example_tr": "Here's your change: three euros fifteen."
+    },
+    {
+      "fr": "peser",
+      "tr": "to weigh",
+      "example": "Le fromager pèse le morceau : deux cent cinquante grammes.",
+      "example_tr": "The cheese seller weighs the piece: 250 grams."
+    },
+    {
+      "fr": "il reste… / il en reste…",
+      "tr": "there is / there are … left",
+      "example": "Il reste des croissants ? — Oui, il en reste deux.",
+      "example_tr": "Are there any croissants left? — Yes, there are two left."
+    },
+    {
+      "fr": "la vieille ville",
+      "tr": "old town",
+      "example": "La boulangerie de la vieille ville ouvre à sept heures.",
+      "example_tr": "The bakery in the old town opens at seven o'clock.",
+      "review": true
+    },
+    {
+      "fr": "l'ascenseur (m)",
+      "tr": "lift / elevator",
+      "example": "Avec toutes mes courses, je prends l'ascenseur.",
+      "example_tr": "With all my shopping, I take the lift.",
+      "review": true
+    },
+    {
+      "fr": "le syndic",
+      "tr": "building management company",
+      "example": "Le syndic a mis un avis dans l'ascenseur.",
+      "example_tr": "The building manager has put a notice in the lift.",
+      "review": true
+    },
+    {
+      "fr": "les charges (f)",
+      "tr": "service charges (shared building costs)",
+      "example": "Ce mois-ci, j'ai payé les charges : je n'ai plus beaucoup d'argent !",
+      "example_tr": "This month I paid the service charges: I don't have much money left!",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Le pronom « en » avec les quantités",
+    "intro": "« en » replaces du / de la / des / de + a noun, so you don't repeat the thing (\"some\", \"of it\", \"of them\"). It is very useful in shops: « Des croissants ? J'en prends deux. »",
+    "rules": [
+      "« en » replaces du / de la / des + noun: « Vous avez du pain ? — Oui, j'en ai. »",
+      "With a number or a quantity, « en » goes before the verb and the number or quantity stays at the end: « J'en prends trois. » « J'en veux deux cents grammes. » « J'en ai beaucoup. »",
+      "With un / une, keep un / une at the end: « Une baguette ? J'en prends une. »",
+      "In the negative: ne + en + verb + pas / plus: « Je n'en ai pas. » With il y a: « Il y en a. » / « Il n'y en a plus. »",
+      "With aller / vouloir / pouvoir + infinitive, « en » goes before the infinitive: « Je vais en acheter deux. »"
+    ],
+    "table": {
+      "caption": "Question → short answer with « en »",
+      "headers": [
+        "Question",
+        "Answer with « en »"
+      ],
+      "rows": [
+        [
+          "Vous voulez des croissants ?",
+          "Oui, j'en veux quatre."
+        ],
+        [
+          "Tu prends une baguette ?",
+          "Oui, j'en prends une."
+        ],
+        [
+          "Il y a encore du pain ?",
+          "Oui, il y en a. / Non, il n'y en a plus."
+        ],
+        [
+          "Vous avez des tartes aux pommes ?",
+          "Désolée, je n'en ai pas aujourd'hui."
+        ],
+        [
+          "Tu vas acheter du fromage ?",
+          "Oui, je vais en acheter un morceau."
+        ],
+        [
+          "Combien de parts voulez-vous ?",
+          "J'en voudrais six."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Des croissants ? J'en prends deux, s'il vous plaît.",
+        "tr": "Croissants? I'll take two, please.",
+        "note": "en = des croissants · the number goes at the end"
+      },
+      {
+        "fr": "Il reste des baguettes ? — Non, désolé, il n'y en a plus.",
+        "tr": "Are there any baguettes left? — No, sorry, there aren't any more.",
+        "note": "il y a → il y en a · negative: il n'y en a plus"
+      },
+      {
+        "fr": "Du fromage ? Je vais en prendre un morceau.",
+        "tr": "Cheese? I'm going to take a piece.",
+        "note": "aller + infinitive → en before the infinitive"
+      },
+      {
+        "fr": "De la tarte ? J'en veux la moitié !",
+        "tr": "Some tart? I want half of it!",
+        "note": "a quantity word (la moitié, un kilo, beaucoup) also goes at the end"
+      },
+      {
+        "fr": "Du lait ? Non merci, j'en ai encore.",
+        "tr": "Milk? No thanks, I still have some.",
+        "note": "en alone = \"some\" — French needs it, English often doesn't"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Des croissants ? Je prends deux.",
+      "right": "Des croissants ? J'en prends deux.",
+      "why": "In English you can say \"I'll take two\". In French a number alone is not enough: you need « en » before the verb."
+    }
+  },
+  "reading": {
+    "title": "Dimanche matin à la boulangerie",
+    "lines": [
+      {
+        "fr": "Dimanche matin, je vais à la boulangerie de la vieille ville.",
+        "tr": "On Sunday morning I go to the bakery in the old town."
+      },
+      {
+        "fr": "« Il reste des croissants ? » — « Oui, il en reste trois ! »",
+        "tr": "\"Are there any croissants left?\" — \"Yes, there are three left!\""
+      },
+      {
+        "fr": "J'en prends deux, avec une baguette et une part de tarte aux pommes.",
+        "tr": "I take two, with a baguette and a slice of apple tart."
+      },
+      {
+        "fr": "Je paie avec un billet de dix euros et la boulangère me rend la monnaie.",
+        "tr": "I pay with a ten-euro note and the baker gives me my change."
+      },
+      {
+        "fr": "Quand je rentre, l'ascenseur est en panne, mais les croissants sont encore chauds !",
+        "tr": "When I get home, the lift is out of order, but the croissants are still warm!"
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "La galette des rois",
+    "kind": "Le saviez-vous ?",
+    "text": [
+      "En janvier, les boulangeries françaises vendent beaucoup de galettes des rois.",
+      "On mange la galette pour l'Épiphanie, le 6 janvier, mais aussi pendant tout le mois de janvier.",
+      "Dans le nord de la France, c'est une galette avec de la frangipane, une crème aux amandes.",
+      "En Provence et sur la Côte d'Azur, on mange souvent le gâteau des rois : une brioche en forme de couronne, avec des fruits confits.",
+      "Dans la galette ou dans le gâteau, il y a une petite fève.",
+      "On coupe la galette en parts : il en faut une pour chaque personne.",
+      "Souvent, un enfant va sous la table et dit à qui donner chaque part.",
+      "La personne qui trouve la fève devient le roi ou la reine et porte une couronne en papier."
+    ],
+    "text_tr": "In January, French bakeries sell a lot of galettes des rois (kings' cakes). People eat the galette for Epiphany, on 6 January, but also during the whole month of January. In the north of France, it is a flat pastry cake with frangipane, an almond cream. In Provence and on the Côte d'Azur, people often eat the gâteau des rois: a brioche in the shape of a crown, with candied fruit. In the galette or the cake there is a small charm (la fève). You cut the galette into slices: you need one for each person. Often a child goes under the table and says who gets each slice. The person who finds the charm becomes the king or the queen and wears a paper crown.",
+    "questions": [
+      {
+        "q": "Quand est-ce qu'on mange la galette des rois ?",
+        "options": [
+          "Seulement le 25 décembre",
+          "Pour l'Épiphanie et pendant le mois de janvier",
+          "En été",
+          "Le premier mai"
+        ],
+        "answer": 1,
+        "explain": "Sentence 2: « pour l'Épiphanie, le 6 janvier, mais aussi pendant tout le mois de janvier »."
+      },
+      {
+        "q": "Qu'est-ce qu'il y a dans la frangipane ?",
+        "options": [
+          "Des pommes",
+          "Du chocolat",
+          "Des fruits confits",
+          "Des amandes"
+        ],
+        "answer": 3,
+        "explain": "Sentence 3: « la frangipane, une crème aux amandes » (almond cream). The candied fruit (fruits confits) is in the gâteau des rois."
+      },
+      {
+        "q": "Sur la Côte d'Azur, le gâteau des rois a la forme…",
+        "options": [
+          "d'une couronne",
+          "d'une baguette",
+          "d'un carré",
+          "d'une étoile"
+        ],
+        "answer": 0,
+        "explain": "Sentence 4: « une brioche en forme de couronne » = a brioche shaped like a crown."
+      },
+      {
+        "q": "Combien de parts faut-il ?",
+        "options": [
+          "Six parts, toujours",
+          "Deux parts pour chaque personne",
+          "Une part pour chaque personne",
+          "Une part pour le roi seulement"
+        ],
+        "answer": 2,
+        "explain": "Sentence 6: « il en faut une pour chaque personne » — « en » = des parts: you need one (slice) for each person."
+      },
+      {
+        "q": "Qui devient le roi ou la reine ?",
+        "options": [
+          "L'enfant sous la table",
+          "La personne qui trouve la fève",
+          "La personne qui coupe la galette",
+          "Le boulanger"
+        ],
+        "answer": 1,
+        "explain": "Sentence 8: « La personne qui trouve la fève devient le roi ou la reine »."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Nice : le marché de Noël est ouvert jusqu'au 3 janvier",
+      "title_tr": "Nice: the Christmas market is open until 3 January",
+      "place": "Nice",
+      "date": "2026-12-24",
+      "lines": [
+        {
+          "fr": "À Nice, le marché de Noël est dans le jardin Albert-Ier, près de la place Masséna.",
+          "tr": "In Nice, the Christmas market is in the Jardin Albert-Ier, near Place Masséna."
+        },
+        {
+          "fr": "Il reste ouvert jusqu'au 3 janvier 2027.",
+          "tr": "It stays open until 3 January 2027."
+        },
+        {
+          "fr": "Le dimanche, il est ouvert de onze heures à vingt et une heures.",
+          "tr": "On Sundays it is open from 11 am to 9 pm."
+        },
+        {
+          "fr": "Aux Archives de Nice, il y a aussi une exposition gratuite, « Écrire la ville », jusqu'au 12 juin 2027.",
+          "tr": "At the Nice Archives there is also a free exhibition, \"Écrire la ville\" (Writing the city), until 12 June 2027."
+        }
+      ],
+      "source": {
+        "name": "JDS Nice",
+        "url": "https://www.jds.fr/nice/agenda/on-fait-quoi-ce-week-end-de-noel-a-nice-7-idees-du-25-au-27-decembre-2026-1908277_A"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "À la boulangerie",
+    "situation": "Sara buys breakfast at the bakery on Sunday morning. Mme Garcia, the baker, serves her.",
+    "lines": [
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Bonjour madame, qu'est-ce que je vous sers ?",
+        "tr": "Good morning, madam, what can I get you?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Bonjour ! Il reste des croissants ?",
+        "tr": "Good morning! Are there any croissants left?"
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Oui, il en reste cinq. Vous en voulez combien ?",
+        "tr": "Yes, there are five left. How many would you like?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "J'en prends quatre, s'il vous plaît. Et une baguette pas trop cuite.",
+        "tr": "I'll take four, please. And a baguette, not too well done."
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Voilà. Avec ceci ? Les tartes aux pommes sont très bonnes aujourd'hui.",
+        "tr": "Here you are. Anything else? The apple tarts are very good today."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Une tarte entière, c'est trop pour moi. Vous vendez des parts ?",
+        "tr": "A whole tart is too much for me. Do you sell slices?"
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Oui, bien sûr. Vous en voulez une ou deux ?",
+        "tr": "Yes, of course. Would you like one or two?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "J'en voudrais deux. Ça fait combien ?",
+        "tr": "I'd like two. How much is that?"
+      },
+      {
+        "speaker": "Mme Garcia",
+        "fr": "Alors, quatre croissants, une baguette et deux parts… ça fait onze euros vingt-cinq.",
+        "tr": "So, four croissants, a baguette and two slices… that's eleven euros twenty-five."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Voilà un billet de vingt euros. Bon dimanche !",
+        "tr": "Here's a twenty-euro note. Have a nice Sunday!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 1.15,
+      "fr": "un euro quinze",
+      "hint": "1.15 € — liaison: « un‿euro » sounds like « un-nœ-ro »; a croissant"
+    },
+    {
+      "n": 1.35,
+      "fr": "un euro trente-cinq",
+      "hint": "1.35 € — a baguette"
+    },
+    {
+      "n": 2.65,
+      "fr": "deux euros soixante-cinq",
+      "hint": "2.65 € — « deux‿euros » with a z sound: « deu-zœ-ro »"
+    },
+    {
+      "n": 3.85,
+      "fr": "trois euros quatre-vingt-cinq",
+      "hint": "3.85 € — 85 = 4 × 20 + 5; « trois‿euros » with a z sound"
+    },
+    {
+      "n": 8.75,
+      "fr": "huit euros soixante-quinze",
+      "hint": "8.75 € — 75 = 60 + 15; the t of huit is pronounced: « ui-tœ-ro »"
+    },
+    {
+      "n": 11.25,
+      "fr": "onze euros vingt-cinq",
+      "hint": "11.25 € — no liaison and no elision before onze: « onze euros »"
+    },
+    {
+      "n": 17.45,
+      "fr": "dix-sept euros quarante-cinq",
+      "hint": "17.45 € — dix-sept = « di-sèt »"
+    },
+    {
+      "n": 250,
+      "fr": "deux cent cinquante grammes",
+      "hint": "250 g — no s on « cent » when another number follows"
+    },
+    {
+      "n": 500,
+      "fr": "cinq cents grammes",
+      "hint": "500 g — « cents » with s: nothing comes after it (= une livre, half a kilo)"
+    },
+    {
+      "n": 750,
+      "fr": "sept cent cinquante grammes",
+      "hint": "750 g — « sept » = « sèt » (the p is silent)"
+    },
+    {
+      "n": 1500,
+      "fr": "mille cinq cents grammes (un kilo et demi)",
+      "hint": "1 500 g — « mille » never takes an s"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What does « la monnaie » mean in a shop?",
+      "fr": "Voilà votre monnaie, madame.",
+      "options": [
+        "the receipt",
+        "the change (money given back)",
+        "the price",
+        "the bank card"
+      ],
+      "answer": 1,
+      "explain": "la monnaie = the change / coins. « Vous avez de la monnaie ? » = Do you have change / small coins? The receipt = le ticket de caisse; money in general = l'argent."
+    },
+    {
+      "type": "vocab",
+      "q": "A whole tart is too much. What do you ask for?",
+      "fr": "Je voudrais juste une ___ de tarte, s'il vous plaît.",
+      "options": [
+        "monnaie",
+        "entière",
+        "part",
+        "baguette"
+      ],
+      "answer": 2,
+      "explain": "une part de tarte / de gâteau = a slice (portion). « entière » = whole, the opposite of what you want here."
+    },
+    {
+      "type": "vocab",
+      "q": "What does « la moitié » mean?",
+      "options": [
+        "a quarter",
+        "a dozen",
+        "a piece",
+        "half"
+      ],
+      "answer": 3,
+      "explain": "la moitié = half: « la moitié de la baguette ». A dozen = une douzaine; a piece = un morceau; a quarter = un quart."
+    },
+    {
+      "type": "vocab",
+      "q": "You carry heavy shopping bags up to the 5th floor. What do you hope works?",
+      "fr": "J'espère que ___ marche aujourd'hui !",
+      "options": [
+        "l'ascenseur",
+        "le syndic",
+        "les charges",
+        "la vieille ville"
+      ],
+      "answer": 0,
+      "explain": "l'ascenseur (m) = the lift. Note l' before a vowel: l'ascenseur, never « le ascenseur ». Le syndic = the building manager; les charges = the service charges."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete with the right pronoun.",
+      "fr": "Des croissants ? Oui, j'___ prends trois.",
+      "options": [
+        "les",
+        "en",
+        "y",
+        "le"
+      ],
+      "answer": 1,
+      "explain": "« des croissants » + a number → « en »: j'en prends trois. « les » is for specific things (les croissants que j'ai achetés), and then you can't add a number."
+    },
+    {
+      "type": "grammar",
+      "q": "\"Cheese? I'll take 200 grams.\" Which sentence is correct?",
+      "options": [
+        "Je prends en deux cents grammes.",
+        "Je le prends deux cents grammes.",
+        "J'en prends deux cents grammes.",
+        "Je prends deux cents grammes en."
+      ],
+      "answer": 2,
+      "explain": "« en » goes before the conjugated verb; the quantity stays at the end: J'en prends deux cents grammes."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete the negative answer.",
+      "fr": "Il reste du pain ? — Non, désolé, il n'y ___ plus.",
+      "options": [
+        "a",
+        "le a",
+        "y a",
+        "en a"
+      ],
+      "answer": 3,
+      "explain": "il y a du pain → il y en a → negative: il n'y en a plus (\"there isn't any more\"). Word order: n' + y + en + a + plus."
+    },
+    {
+      "type": "grammar",
+      "q": "Where does « en » go with aller + infinitive?",
+      "fr": "Tu vas acheter des œufs ? — Oui, je vais ___ une douzaine.",
+      "options": [
+        "en acheter",
+        "acheter en",
+        "les acheter",
+        "en achète"
+      ],
+      "answer": 0,
+      "explain": "With aller / vouloir / pouvoir + infinitive, « en » goes just before the infinitive: je vais en acheter une douzaine."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete the answer.",
+      "fr": "Une baguette ? Oui, j'en prends ___.",
+      "options": [
+        "de",
+        "la",
+        "une",
+        "— (nothing)"
+      ],
+      "answer": 2,
+      "explain": "With un / une you keep the number at the end: j'en prends une. Without « une » the sentence means \"I take some\", not \"one\"."
+    },
+    {
+      "type": "grammar",
+      "q": "Complete the negative answer.",
+      "fr": "Vous voulez du fromage ? — Non merci, je ___ veux pas.",
+      "options": [
+        "ne le",
+        "n'en",
+        "n'y",
+        "ne"
+      ],
+      "answer": 1,
+      "explain": "du fromage → en; negative: ne + en + verb + pas → je n'en veux pas. ne + en becomes n'en."
+    },
+    {
+      "type": "grammar",
+      "q": "Passé composé of a reflexive verb (a recurring mistake). Complete:",
+      "fr": "Ce matin, Sara ___ levée tôt pour aller à la boulangerie.",
+      "options": [
+        "a",
+        "s'est",
+        "s'a",
+        "est"
+      ],
+      "answer": 1,
+      "explain": "Reflexive verbs always take être: elle s'est levée. The participle agrees with Sara (feminine → levée). Never « s'a »."
+    },
+    {
+      "type": "reading",
+      "q": "In the reading text, how many croissants are left?",
+      "options": [
+        "two",
+        "four",
+        "three",
+        "five"
+      ],
+      "answer": 2,
+      "explain": "Line 2: « Oui, il en reste trois ! » = there are three left. The narrator then takes two (« J'en prends deux »)."
+    },
+    {
+      "type": "reading",
+      "q": "What is the problem when the narrator gets home?",
+      "options": [
+        "The lift is out of order.",
+        "The croissants are cold.",
+        "The bakery is closed.",
+        "There is no change."
+      ],
+      "answer": 0,
+      "explain": "Line 5: « l'ascenseur est en panne » = the lift is out of order. But the croissants are still warm (encore chauds)."
+    },
+    {
+      "type": "reading",
+      "q": "News: until when is the Christmas market in Nice open?",
+      "options": [
+        "24 December",
+        "31 December",
+        "6 January",
+        "3 January 2027"
+      ],
+      "answer": 3,
+      "explain": "« Il reste ouvert jusqu'au 3 janvier 2027. » jusqu'à / jusqu'au = until."
+    },
+    {
+      "type": "conversation",
+      "q": "How many croissants does Sara buy?",
+      "options": [
+        "five",
+        "four",
+        "two",
+        "three"
+      ],
+      "answer": 1,
+      "explain": "There are five left (« il en reste cinq ») and Sara says « J'en prends quatre »."
+    },
+    {
+      "type": "conversation",
+      "q": "Why doesn't Sara buy a whole apple tart?",
+      "options": [
+        "It is too expensive.",
+        "There are none left.",
+        "It is too much for her.",
+        "She doesn't like apples."
+      ],
+      "answer": 2,
+      "explain": "« Une tarte entière, c'est trop pour moi. » = A whole tart is too much for me. So she buys two slices (« J'en voudrais deux »)."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen to the price. How much is it?",
+      "fr": "Ça fait onze euros vingt-cinq.",
+      "listen": true,
+      "options": [
+        "12,25 €",
+        "11,75 €",
+        "11,25 €",
+        "1,25 €"
+      ],
+      "answer": 2,
+      "explain": "onze euros vingt-cinq = 11,25 €. Don't mix up onze (11) and douze (12)."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you write 500 g in words?",
+      "options": [
+        "cinq cent grammes",
+        "cinq cents grammes",
+        "cinquante grammes",
+        "cinq mille grammes"
+      ],
+      "answer": 1,
+      "explain": "« cents » takes an s when nothing follows it: cinq cents. But: cinq cent cinquante (550) — no s, because another number follows."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

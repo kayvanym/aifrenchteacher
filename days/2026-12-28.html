@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 18,
+  "date": "2026-12-28",
+  "week": 3,
+  "lang": "sv",
+  "theme": {
+    "fr": "Chez le primeur : j'en ai acheté un kilo !",
+    "tr": "Hos grönsakshandlaren: jag köpte ett kilo!"
+  },
+  "words": [
+    {
+      "fr": "le primeur",
+      "tr": "grönsakshandlare (frukt och grönt)",
+      "example": "Le primeur de ma rue vend des clémentines de Corse.",
+      "example_tr": "Grönsakshandlaren på min gata säljer klementiner från Korsika."
+    },
+    {
+      "fr": "la fromagerie",
+      "tr": "ostaffär",
+      "example": "À la fromagerie, on peut souvent goûter avant d'acheter.",
+      "example_tr": "I ostaffären kan man ofta smaka innan man köper."
+    },
+    {
+      "fr": "la pomme",
+      "tr": "äpple",
+      "example": "Des pommes ? J'en ai acheté un kilo hier.",
+      "example_tr": "Äpplen? Jag köpte ett kilo i går."
+    },
+    {
+      "fr": "la pomme de terre",
+      "tr": "potatis",
+      "example": "Pour la soupe, il faut des pommes de terre.",
+      "example_tr": "Till soppan behöver man potatis."
+    },
+    {
+      "fr": "la tomate",
+      "tr": "tomat",
+      "example": "En hiver, les tomates n'ont pas beaucoup de goût.",
+      "example_tr": "På vintern smakar tomaterna inte så mycket."
+    },
+    {
+      "fr": "le citron",
+      "tr": "citron",
+      "example": "Les citrons de Menton sont très connus.",
+      "example_tr": "Citronerna från Menton är mycket kända."
+    },
+    {
+      "fr": "la clémentine",
+      "tr": "klementin",
+      "example": "En décembre, je mange beaucoup de clémentines.",
+      "example_tr": "I december äter jag många klementiner."
+    },
+    {
+      "fr": "le fromage de chèvre",
+      "tr": "getost",
+      "example": "Je voudrais un petit fromage de chèvre, s'il vous plaît.",
+      "example_tr": "Jag skulle vilja ha en liten getost, tack."
+    },
+    {
+      "fr": "une livre (de)",
+      "tr": "ett halvt kilo (500 g)",
+      "example": "Une livre de tomates, s'il vous plaît.",
+      "example_tr": "Ett halvt kilo tomater, tack."
+    },
+    {
+      "fr": "Et avec ceci ?",
+      "tr": "Något mer? (säljaren frågar)",
+      "example": "— Et avec ceci, madame ? — C'est tout, merci.",
+      "example_tr": "— Något mer, frun? — Det var allt, tack."
+    },
+    {
+      "fr": "la plage",
+      "tr": "strand",
+      "example": "En hiver, il n'y a pas beaucoup de monde sur la plage.",
+      "example_tr": "På vintern är det inte många människor på stranden.",
+      "review": true
+    },
+    {
+      "fr": "rentrer",
+      "tr": "komma hem, gå hem",
+      "example": "Je suis rentré du marché avec deux paniers pleins.",
+      "example_tr": "Jag kom hem från marknaden med två fulla korgar.",
+      "review": true
+    },
+    {
+      "fr": "lentement",
+      "tr": "långsamt",
+      "example": "Pouvez-vous parler plus lentement, s'il vous plaît ?",
+      "example_tr": "Kan ni prata långsammare, tack?",
+      "review": true
+    },
+    {
+      "fr": "les remparts (m)",
+      "tr": "stadsmurar",
+      "example": "Le marché provençal est tout près des remparts.",
+      "example_tr": "Den provensalska marknaden ligger alldeles nära stadsmurarna.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "« en » au passé composé et avec « combien »",
+    "intro": "I går lärde du dig « j'en prends deux » (presens). I dag använder vi « en » i passé composé: « J'en ai acheté deux. » Och vi frågar med « combien »: « Vous en voulez combien ? »",
+    "rules": [
+      "I passé composé står « en » före hjälpverbet (avoir/être): « J'en ai acheté un kilo. » « Nous en avons mangé beaucoup. »",
+      "Participet böjs INTE efter « en »: « Des pommes ? J'en ai acheté trois. » (inte « achetées »).",
+      "Jämför med « les » (de bestämda sakerna): där böjs participet: « Les pommes ? Je les ai achetées. »",
+      "Nekande form: ne + en + hjälpverb + pas + participle: « Je n'en ai pas acheté. »",
+      "Fråga om mängd: « Combien de + substantiv » (utan artikel): « Combien de citrons ? » Eller med en: « Vous en voulez combien ? » / « Combien en voulez-vous ? »"
+    ],
+    "table": {
+      "caption": "Presens → passé composé med « en »",
+      "headers": [
+        "Présent",
+        "Passé composé"
+      ],
+      "rows": [
+        [
+          "J'en prends deux.",
+          "J'en ai pris deux."
+        ],
+        [
+          "J'en achète un kilo.",
+          "J'en ai acheté un kilo."
+        ],
+        [
+          "Elle en mange beaucoup.",
+          "Elle en a mangé beaucoup."
+        ],
+        [
+          "Nous en goûtons un morceau.",
+          "Nous en avons goûté un morceau."
+        ],
+        [
+          "Je n'en prends pas.",
+          "Je n'en ai pas pris."
+        ],
+        [
+          "Je les achète. (les pommes)",
+          "Je les ai achetées. ← med les: böjning!"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Des clémentines ? J'en ai acheté deux kilos.",
+        "tr": "Klementiner? Jag köpte två kilo.",
+        "note": "en före ai · ingen böjning av acheté"
+      },
+      {
+        "fr": "Du fromage de chèvre ? Nous en avons goûté un morceau.",
+        "tr": "Getost? Vi smakade en bit.",
+        "note": "mängden (un morceau) står sist"
+      },
+      {
+        "fr": "Des tomates ? Non, je n'en ai pas pris.",
+        "tr": "Tomater? Nej, jag tog inga.",
+        "note": "ne + en + ai + pas + pris"
+      },
+      {
+        "fr": "Vous en voulez combien ? — J'en voudrais une livre.",
+        "tr": "Hur mycket vill ni ha? — Jag skulle vilja ha ett halvt kilo.",
+        "note": "combien = hur mycket / hur många"
+      },
+      {
+        "fr": "Combien de citrons voulez-vous ? — J'en voudrais six.",
+        "tr": "Hur många citroner vill ni ha? — Jag skulle vilja ha sex.",
+        "note": "combien de + substantiv, utan artikel"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Des pommes ? J'en ai achetées trois.",
+      "right": "Des pommes ? J'en ai acheté trois.",
+      "why": "Efter « en » böjs participet aldrig. Bara efter le / la / les: « Je les ai achetées »."
+    }
+  },
+  "reading": {
+    "title": "Samedi matin au marché",
+    "lines": [
+      {
+        "fr": "Samedi matin, je suis allé au marché, près des remparts.",
+        "tr": "I lördags morse gick jag till marknaden, nära stadsmurarna."
+      },
+      {
+        "fr": "Chez le primeur, j'ai vu de belles clémentines et j'en ai pris deux kilos.",
+        "tr": "Hos grönsakshandlaren såg jag fina klementiner och jag tog två kilo."
+      },
+      {
+        "fr": "Des tomates ? Je n'en ai pas acheté : en hiver, elles n'ont pas de goût.",
+        "tr": "Tomater? Jag köpte inga: på vintern smakar de ingenting."
+      },
+      {
+        "fr": "À la fromagerie, j'ai goûté un fromage de chèvre et j'en ai acheté un petit morceau.",
+        "tr": "I ostaffären smakade jag en getost och jag köpte en liten bit."
+      },
+      {
+        "fr": "Je suis rentré lentement par la plage, avec mon panier plein.",
+        "tr": "Jag gick långsamt hem längs stranden, med min fulla korg."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "La soupe de Mme Rossi",
+    "kind": "Petite histoire",
+    "text": [
+      "Mme Rossi, ma voisine du troisième étage, a quatre-vingts ans.",
+      "Samedi, elle a voulu faire une grande soupe de légumes pour sa famille.",
+      "Elle est arrivée chez le primeur à midi et quart, mais il a fermé à midi.",
+      "Alors, elle a sonné chez moi : « Vous avez des pommes de terre ? »",
+      "J'en ai trouvé six dans ma cuisine et je les ai apportées chez elle, avec trois tomates.",
+      "Le soir, elle a frappé à ma porte avec une grande casserole.",
+      "« Voilà de la soupe pour vous ! Vous en voulez encore demain ? »",
+      "Nous en avons mangé deux bols chacun. Quelle bonne soupe !"
+    ],
+    "text_tr": "Fru Rossi, min granne på tredje våningen, är åttio år. I lördags ville hon laga en stor grönsakssoppa till sin familj. Hon kom till grönsakshandlaren kvart över tolv, men han stängde klockan tolv. Då ringde hon på hos mig: ”Har ni potatis?” Jag hittade sex stycken i mitt kök och bar dem hem till henne, tillsammans med tre tomater. På kvällen knackade hon på min dörr med en stor kastrull. ”Här är soppa till er! Vill ni ha mer i morgon?” Vi åt två skålar var. Vilken god soppa!",
+    "questions": [
+      {
+        "q": "Quel âge a Mme Rossi ?",
+        "options": [
+          "Soixante-dix ans",
+          "Quatre-vingt-dix ans",
+          "Quatre-vingts ans",
+          "Dix-huit ans"
+        ],
+        "answer": 2,
+        "explain": "Mening 1: « a quatre-vingts ans » = är 80 år (4 × 20)."
+      },
+      {
+        "q": "Pourquoi est-ce qu'elle n'a pas acheté de légumes chez le primeur ?",
+        "options": [
+          "Le primeur a fermé à midi.",
+          "Il n'avait plus de pommes de terre.",
+          "Elle n'avait pas d'argent.",
+          "Elle s'est perdue."
+        ],
+        "answer": 0,
+        "explain": "Mening 3: hon kom kvart över tolv, « mais il a fermé à midi » = men han stängde klockan tolv."
+      },
+      {
+        "q": "Le narrateur a combien de pommes de terre dans sa cuisine ?",
+        "options": [
+          "Trois",
+          "Deux",
+          "Huit",
+          "Six"
+        ],
+        "answer": 3,
+        "explain": "Mening 5: « J'en ai trouvé six » — en = des pommes de terre. Tre (trois) är tomaterna."
+      },
+      {
+        "q": "Qu'est-ce que Mme Rossi apporte le soir ?",
+        "options": [
+          "Une tarte",
+          "De la soupe",
+          "Des clémentines",
+          "Du fromage"
+        ],
+        "answer": 1,
+        "explain": "Mening 6–7: hon kommer med en stor kastrull: « Voilà de la soupe pour vous ! »"
+      },
+      {
+        "q": "Combien de bols est-ce qu'ils mangent chacun ?",
+        "options": [
+          "Un bol",
+          "Trois bols",
+          "Deux bols",
+          "Six bols"
+        ],
+        "answer": 2,
+        "explain": "Mening 8: « Nous en avons mangé deux bols chacun » = vi åt två skålar var. Lägg märke till « en » i passé composé!"
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Basket : Antibes gagne contre Levallois (81-74)",
+      "title_tr": "Basket: Antibes vinner mot Levallois (81–74)",
+      "place": "Antibes",
+      "date": "2026-12-26",
+      "lines": [
+        {
+          "fr": "Samedi 26 décembre, l'équipe de basket d'Antibes a joué contre Levallois à l'Azur Arena.",
+          "tr": "Lördagen den 26 december spelade Antibes basketlag mot Levallois i Azur Arena."
+        },
+        {
+          "fr": "À la mi-temps, Levallois a neuf points d'avance : 46 à 37.",
+          "tr": "I halvtid leder Levallois med nio poäng: 46–37."
+        },
+        {
+          "fr": "Mais Antibes gagne le match 81 à 74. Deux joueurs ont marqué 23 points chacun.",
+          "tr": "Men Antibes vinner matchen med 81–74. Två spelare gjorde 23 poäng var."
+        },
+        {
+          "fr": "C'est la neuvième victoire en neuf matchs à la maison cette saison !",
+          "tr": "Det är den nionde segern på nio hemmamatcher den här säsongen!"
+        }
+      ],
+      "source": {
+        "name": "BeBasket",
+        "url": "https://www.bebasket.fr/antibes-renverse-levallois-et-termine-l-annee-invaincu-a-domicile"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Chez le primeur",
+    "situation": "Karim handlar frukt och grönsaker hos M. Bianchi, grönsakshandlaren i hans kvarter i Antibes.",
+    "lines": [
+      {
+        "speaker": "M. Bianchi",
+        "fr": "Bonjour monsieur ! Qu'est-ce que je vous sers ?",
+        "tr": "God dag! Vad får det lov att vara?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Bonjour ! Je voudrais des clémentines, s'il vous plaît.",
+        "tr": "God dag! Jag skulle vilja ha klementiner, tack."
+      },
+      {
+        "speaker": "M. Bianchi",
+        "fr": "Elles sont très bonnes, elles viennent de Corse. Vous en voulez combien ?",
+        "tr": "De är mycket goda, de kommer från Korsika. Hur mycket vill ni ha?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "J'en prends un kilo. Et une livre de tomates, s'il vous plaît.",
+        "tr": "Jag tar ett kilo. Och ett halvt kilo tomater, tack."
+      },
+      {
+        "speaker": "M. Bianchi",
+        "fr": "Voilà. Et avec ceci ?",
+        "tr": "Varsågod. Något mer?"
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Des citrons… Ah non, j'en ai acheté hier ! C'est tout, merci.",
+        "tr": "Citroner… Å nej, jag köpte några i går! Det var allt, tack."
+      },
+      {
+        "speaker": "M. Bianchi",
+        "fr": "Alors, ça fait cinq euros quarante.",
+        "tr": "Då blir det fem euro och fyrtio cent."
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Pardon, vous pouvez répéter plus lentement ?",
+        "tr": "Förlåt, kan ni upprepa lite långsammare?"
+      },
+      {
+        "speaker": "M. Bianchi",
+        "fr": "Cinq euros quarante, monsieur.",
+        "tr": "Fem euro och fyrtio, min herre."
+      },
+      {
+        "speaker": "Karim",
+        "fr": "Voilà six euros. Gardez la monnaie ! Bonne journée !",
+        "tr": "Här är sex euro. Behåll växeln! Ha en bra dag!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 1.2,
+      "fr": "un euro vingt",
+      "hint": "1,20 € — « un‿euro » med liaison: « un-nö-ro »; ett kilo äpplen?"
+    },
+    {
+      "n": 2.9,
+      "fr": "deux euros quatre-vingt-dix",
+      "hint": "2,90 € — 90 = 4 × 20 + 10; ingen s på « vingt » här"
+    },
+    {
+      "n": 3.7,
+      "fr": "trois euros soixante-dix",
+      "hint": "3,70 € — 70 = 60 + 10"
+    },
+    {
+      "n": 4.8,
+      "fr": "quatre euros quatre-vingts",
+      "hint": "4,80 € — « quatre-vingts » med s, eftersom inget tal kommer efter"
+    },
+    {
+      "n": 5.4,
+      "fr": "cinq euros quarante",
+      "hint": "5,40 € — « cinq‿euros »: uttalas « sän-kö-ro »"
+    },
+    {
+      "n": 12.95,
+      "fr": "douze euros quatre-vingt-quinze",
+      "hint": "12,95 € — 95 = 4 × 20 + 15"
+    },
+    {
+      "n": 16.5,
+      "fr": "seize euros cinquante",
+      "hint": "16,50 € — seize (16) uttalas « säz »"
+    },
+    {
+      "n": 300,
+      "fr": "trois cents grammes",
+      "hint": "300 g — « cents » med s: inget tal efter"
+    },
+    {
+      "n": 400,
+      "fr": "quatre cents grammes",
+      "hint": "400 g — till exempel en bit getost"
+    },
+    {
+      "n": 500,
+      "fr": "cinq cents grammes (une livre)",
+      "hint": "500 g = une livre = ett halvt kilo"
+    },
+    {
+      "n": 1250,
+      "fr": "mille deux cent cinquante grammes",
+      "hint": "1 250 g — « mille » utan s, « cent » utan s (ett tal kommer efter)"
+    },
+    {
+      "n": 2000,
+      "fr": "deux mille grammes (deux kilos)",
+      "hint": "2 000 g — « mille » får aldrig s"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad säljer « le primeur » ?",
+      "options": [
+        "frukt och grönsaker",
+        "bröd och bakelser",
+        "ost",
+        "medicin"
+      ],
+      "answer": 0,
+      "explain": "le primeur = grönsakshandlare (frukt och grönt). Bröd = la boulangerie, ost = la fromagerie, medicin = la pharmacie."
+    },
+    {
+      "type": "vocab",
+      "q": "Hur mycket är « une livre de tomates » ?",
+      "fr": "Une livre de tomates, s'il vous plaît.",
+      "options": [
+        "100 g",
+        "1 kg",
+        "en bok med tomater",
+        "500 g"
+      ],
+      "answer": 3,
+      "explain": "une livre = ett halvt kilo (500 g). Obs: un livre (maskulinum) = en bok, men une livre (femininum) = 500 g."
+    },
+    {
+      "type": "vocab",
+      "q": "Säljaren frågar: « Et avec ceci ? » Vad betyder det?",
+      "options": [
+        "Hur vill ni betala?",
+        "Något mer?",
+        "Vill ni ha en påse?",
+        "Hur mycket kostar det?"
+      ],
+      "answer": 1,
+      "explain": "« Et avec ceci ? » = Något mer? Svara t.ex. « C'est tout, merci » (Det var allt, tack) eller beställ något mer."
+    },
+    {
+      "type": "vocab",
+      "q": "Du förstår inte priset. Vad säger du?",
+      "fr": "Pardon, vous pouvez parler plus ___ ?",
+      "options": [
+        "longtemps",
+        "lent",
+        "lentement",
+        "tard"
+      ],
+      "answer": 2,
+      "explain": "parler plus lentement = prata långsammare. lentement = långsamt (adverb). longtemps = länge, tard = sent. (Ett vanligt misstag för dig: « plus longtemps ».)"
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i rätt pronomen.",
+      "fr": "Des clémentines ? J'___ ai acheté deux kilos.",
+      "options": [
+        "les",
+        "y",
+        "en",
+        "le"
+      ],
+      "answer": 2,
+      "explain": "des clémentines + en mängd (deux kilos) → « en ». I passé composé står « en » före hjälpverbet: j'en ai acheté."
+    },
+    {
+      "type": "grammar",
+      "q": "”Äpplen? Jag köpte tre.” Vilken mening är rätt?",
+      "options": [
+        "J'en ai achetées trois.",
+        "J'en ai acheté trois.",
+        "J'ai en acheté trois.",
+        "J'en acheté trois."
+      ],
+      "answer": 1,
+      "explain": "« en » före hjälpverbet (ai), och participet böjs inte efter « en »: J'en ai acheté trois. Glöm inte hjälpverbet avoir."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i den nekande formen.",
+      "fr": "Des tomates ? Non, je ___ acheté.",
+      "options": [
+        "n'en ai pas",
+        "n'ai pas en",
+        "ne les ai pas",
+        "n'en pas ai"
+      ],
+      "answer": 0,
+      "explain": "Ordningen: ne + en + hjälpverb + pas + participle → je n'en ai pas acheté."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i frågan.",
+      "fr": "Combien ___ citrons voulez-vous ?",
+      "options": [
+        "des",
+        "de",
+        "les",
+        "en"
+      ],
+      "answer": 1,
+      "explain": "combien de + substantiv, utan artikel: combien de citrons, combien de pommes. Aldrig « combien des »."
+    },
+    {
+      "type": "grammar",
+      "q": "Rätt participle av prendre (ett vanligt misstag)?",
+      "fr": "Du fromage ? J'en ai ___ un petit morceau.",
+      "options": [
+        "prendu",
+        "prit",
+        "pris",
+        "prenu"
+      ],
+      "answer": 2,
+      "explain": "prendre → pris (oregelbundet): j'en ai pris un morceau. Samma sak: apprendre → appris, comprendre → compris."
+    },
+    {
+      "type": "grammar",
+      "q": "Här står « les », inte « en ». Fyll i participet.",
+      "fr": "Les clémentines ? Je les ai ___ ce matin.",
+      "options": [
+        "acheté",
+        "achetés",
+        "acheter",
+        "achetées"
+      ],
+      "answer": 3,
+      "explain": "« les » = les clémentines (femininum plural) står före verbet → participet böjs: achetées. Med « en » böjs det inte (j'en ai acheté)."
+    },
+    {
+      "type": "grammar",
+      "q": "Reflexivt verb i passé composé (ett vanligt misstag). Fyll i:",
+      "fr": "Samedi, nous ___ promenés au marché.",
+      "options": [
+        "avons",
+        "nous avons",
+        "sommes",
+        "nous sommes"
+      ],
+      "answer": 3,
+      "explain": "Reflexiva verb tar alltid être: nous nous sommes promenés. Pronomenet « nous » kommer två gånger, och participet får -s (plural)."
+    },
+    {
+      "type": "reading",
+      "q": "I lästexten: hur mycket klementiner tar berättaren?",
+      "options": [
+        "ett kilo",
+        "två kilo",
+        "ett halvt kilo",
+        "inga"
+      ],
+      "answer": 1,
+      "explain": "Rad 2: « j'en ai pris deux kilos » = jag tog två kilo."
+    },
+    {
+      "type": "reading",
+      "q": "Varför köper berättaren inga tomater?",
+      "options": [
+        "De är för dyra.",
+        "Det finns inga kvar.",
+        "På vintern smakar de ingenting.",
+        "Han glömde."
+      ],
+      "answer": 2,
+      "explain": "Rad 3: « en hiver, elles n'ont pas de goût » = på vintern har de ingen smak."
+    },
+    {
+      "type": "reading",
+      "q": "Nyheter: hur många hemmamatcher har Antibes vunnit den här säsongen?",
+      "options": [
+        "nio",
+        "sju",
+        "tre",
+        "elva"
+      ],
+      "answer": 0,
+      "explain": "« la neuvième victoire en neuf matchs à la maison » = nionde segern på nio hemmamatcher."
+    },
+    {
+      "type": "conversation",
+      "q": "Varför köper Karim inga citroner?",
+      "options": [
+        "De är inte goda.",
+        "Han köpte några i går.",
+        "Det finns inga.",
+        "De är för dyra."
+      ],
+      "answer": 1,
+      "explain": "« Ah non, j'en ai acheté hier ! » — en = des citrons, i passé composé."
+    },
+    {
+      "type": "conversation",
+      "q": "Karim säger « Gardez la monnaie ! ». Vad betyder det?",
+      "options": [
+        "Ge mig växel!",
+        "Behåll växeln!",
+        "Jag har inga mynt.",
+        "Kan jag betala med kort?"
+      ],
+      "answer": 1,
+      "explain": "garder = behålla; la monnaie = växel. Han betalar 6 € för 5,40 € och säljaren får behålla 60 cent."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna på priset. Hur mycket är det?",
+      "fr": "Ça fait quatre euros quatre-vingts.",
+      "listen": true,
+      "options": [
+        "4,20 €",
+        "84 €",
+        "4,90 €",
+        "4,80 €"
+      ],
+      "answer": 3,
+      "explain": "quatre euros quatre-vingts = 4,80 €. quatre-vingts = 80; quatre-vingt-dix = 90."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur skriver man 1 250 g med ord?",
+      "options": [
+        "mille deux cents cinquante grammes",
+        "mille deux cent cinquante grammes",
+        "un mille deux cent cinquante grammes",
+        "mille deux cent cinquantes grammes"
+      ],
+      "answer": 1,
+      "explain": "« mille » utan « un » framför och utan s; « cent » utan s när ett tal kommer efter; « cinquante » får aldrig s."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

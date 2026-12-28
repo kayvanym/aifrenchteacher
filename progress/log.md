@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 18 — 2026-12-28 — Chez le primeur : j'en ai acheté un kilo ! (At the greengrocer's: I bought a kilo!)
+- **Type:** daily page
+- **Week / curriculum:** Week 3 — partitive step 4: pronoun *en* in the passé composé (*j'en ai acheté deux* — no agreement; compare *je les ai achetées*), negative (*je n'en ai pas pris*) and with *combien* (*combien de citrons ?*, *vous en voulez combien ?*) — numbers: prices with cents (1,20 € – 16,50 €, incl. 70/80/90/95) + weights (300 g – 2 000 g, *une livre*)
+- **New words (10):** le primeur, la fromagerie, la pomme, la pomme de terre, la tomate, le citron, la clémentine, le fromage de chèvre, une livre (de), Et avec ceci ?
+- **Reviewed (4):** la plage, rentrer, lentement, les remparts
+- **Page:** days/2026-12-28.html (18 quiz questions: 4 vocab, 7 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: Swedish; comprehension: little story « La soupe de Mme Rossi »; 1 news item: Antibes basketball beat Levallois 81-74, 9 home wins out of 9 (BeBasket, 26 Dec) — the Antibes city and presseagence pages could not be fetched today)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–17. Quiz also practises recurring mistakes: irregular participle *pris* (Q9), reflexive → être + agreement (*nous nous sommes promenés*, Q11), *lentement* vs *longtemps* (Q4).
+- **Notes / next time:** Day 19: *en* + *il y a / il faut* at the supermarket or the fishmonger (*il en faut 500 grammes*), maybe the market vs supermarket comparison; Day 21 = review day for week 3. Still overdue in box 1: se baigner, se coucher, le coucher de soleil, then Day-6 words (la porte d'entrée, le digicode, l'interphone…) — keep reviewing the oldest.
+
 ## Day 17 — 2026-12-27 — À la boulangerie : j'en prends deux ! (At the bakery: I'll take two!)
 - **Type:** daily page
 - **Week / curriculum:** Week 3 — partitive step 3: pronoun *en* with numbers and quantities (*j'en prends deux, j'en veux 200 grammes, il n'y en a plus, je vais en acheter, j'en prends une*) — numbers: prices with cents (1,15 € – 17,45 €) + weights (250 g – 1 500 g, *cent/cents*, *mille*)

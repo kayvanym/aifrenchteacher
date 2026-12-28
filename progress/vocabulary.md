@@ -5,13 +5,9 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| la plage | beach | strand | ساحل | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| lentement | slowly | långsamt | آهسته | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | s'installer | to settle in | installera sig | مستقر شدن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
@@ -184,8 +180,22 @@ Keep the table sorted by *Next review* (earliest first).
 | le port | harbour, port | hamn | بندر، اسکله | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
 | sortir | to go out | gå ut | بیرون رفتن | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
 | fermé(e) | closed | stängd | بسته | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
+| le primeur | greengrocer | grönsakshandlare | میوه‌فروش و سبزی‌فروش | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| la fromagerie | cheese shop | ostaffär | پنیرفروشی | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| la pomme | apple | äpple | سیب | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| la pomme de terre | potato | potatis | سیب‌زمینی | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| la tomate | tomato | tomat | گوجه‌فرنگی | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| le citron | lemon | citron | لیمو | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| la clémentine | clementine | klementin | نارنگی (کلمانتین) | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| le fromage de chèvre | goat's cheese | getost | پنیر بز | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| une livre (de) | half a kilo, 500 g (of) | ett halvt kilo (500 g) | نیم کیلو (۵۰۰ گرم) | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
+| Et avec ceci ? | Anything else? (seller asks) | Något mer? (säljaren frågar) | چیز دیگری هم می‌خواهید؟ | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
 | l'ascenseur (m) | lift / elevator | hiss | آسانسور | 2 | 2026-11-24 | 2026-12-27 | 2026-12-30 |
 | la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 2 | 2026-11-28 | 2026-12-27 | 2026-12-30 |
+| la plage | beach | strand | ساحل | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
+| les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
+| rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
+| lentement | slowly | långsamt | آهسته | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
 | la boulangerie | bakery | bageri | نانوایی | 3 | 2026-11-27 | 2026-12-25 | 2027-01-01 |
 | le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |

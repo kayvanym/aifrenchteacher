@@ -5,10 +5,6 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le coucher de soleil | sunset | solnedgång | غروب آفتاب | 1 | 2026-11-28 | 2026-11-28 | 2026-11-29 |
-| le déménagement | the move (moving house) | flytten | اسباب‌کشی | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | s'installer | to settle in | installera sig | مستقر شدن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | le gardien / la gardienne | caretaker | fastighetsskötare | سرایدار | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
@@ -192,12 +188,26 @@ Keep the table sorted by *Next review* (earliest first).
 | Et avec ceci ? | Anything else? (seller asks) | Något mer? (säljaren frågar) | چیز دیگری هم می‌خواهید؟ | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
 | l'ascenseur (m) | lift / elevator | hiss | آسانسور | 2 | 2026-11-24 | 2026-12-27 | 2026-12-30 |
 | la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 2 | 2026-11-28 | 2026-12-27 | 2026-12-30 |
+| le poissonnier / la poissonnière | fishmonger | fiskhandlare | ماهی‌فروش | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| le poisson | fish | fisk | ماهی | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| les crevettes (f) | prawns, shrimps | räkor | میگو | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| les huîtres (f) | oysters | ostron | صدف خوراکی (اویستر) | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| le rayon | aisle, section (in a shop) | avdelning, hylla (i butik) | بخش، قفسه (در فروشگاه) | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| le chariot | shopping trolley | kundvagn | چرخ‌دستی خرید | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| la caisse | checkout, till | kassa | صندوق (جای پرداخت) | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| le sac | bag | påse, väska | کیسه، ساک | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| il faut… (il en faut, il me faut) | you need…, it is necessary to… | man behöver…, det behövs… | … لازم است؛ باید … | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
+| suffire (ça suffit) | to be enough (that's enough) | räcka (det räcker) | کافی بودن (کافی است) | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
 | la plage | beach | strand | ساحل | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | lentement | slowly | långsamt | آهسته | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
+| se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
+| se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
+| le coucher de soleil | sunset | solnedgång | غروب آفتاب | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
 | la boulangerie | bakery | bageri | نانوایی | 3 | 2026-11-27 | 2026-12-25 | 2027-01-01 |
 | le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
+| le déménagement | the move (moving house) | flytten | اسباب‌کشی | 3 | 2026-11-24 | 2026-12-29 | 2027-01-05 |

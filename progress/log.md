@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 19 — 2026-12-29 — Les courses du réveillon : il en faut combien ? (Shopping for New Year's Eve: how much do we need?)
+- **Type:** daily page
+- **Week / curriculum:** Week 3 — partitive step 5: pronoun *en* with impersonal verbs — *il y en a*, *il en faut*, *il m'en faut / il nous en faut*, *il en reste*, negative *il n'y en a plus* (+ *il n'y a plus de*) — numbers: prices with cents (6,75 € – 71 €, incl. 70/80/90/99) + weights (250 g – 1 500 g)
+- **New words (10):** le poissonnier / la poissonnière, le poisson, les crevettes, les huîtres, le rayon, le chariot, la caisse, le sac, il faut…, suffire (ça suffit)
+- **Reviewed (4):** se baigner, se coucher, le coucher de soleil, le déménagement
+- **Page:** days/2026-12-29.html (18 quiz questions: 4 vocab, 7 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: Persian; comprehension: a supermarket notice « Super Azur — Horaires des fêtes »; 1 news item: Cannes New Year's Eve drone show + fireworks on the bay at midnight, cinema theme for the 80th Festival (Ville de Cannes, 23 Dec) — Antibes city/presseagence pages could not be fetched)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–18. Quiz also practises recurring mistakes: reflexive → être + agreement (*Sara s'est couchée*, Q11), *de* after negation (Q10).
+- **Notes / next time:** Day 20: last new day of week 3 — e.g. comparing market and supermarket or paying/at the checkout, mixing partitive + *en* in all forms; Day 21 = review day for week 3 (20 questions). Still overdue in box 1: Day-6/voice-lesson words (la porte d'entrée, le digicode, l'interphone, le badge, la pharmacie, se reposer…) and week-2 box-2 words (emménager, s'installer, le gardien) — keep reviewing the oldest.
+
 ## Day 18 — 2026-12-28 — Chez le primeur : j'en ai acheté un kilo ! (At the greengrocer's: I bought a kilo!)
 - **Type:** daily page
 - **Week / curriculum:** Week 3 — partitive step 4: pronoun *en* in the passé composé (*j'en ai acheté deux* — no agreement; compare *je les ai achetées*), negative (*je n'en ai pas pris*) and with *combien* (*combien de citrons ?*, *vous en voulez combien ?*) — numbers: prices with cents (1,20 € – 16,50 €, incl. 70/80/90/95) + weights (300 g – 2 000 g, *une livre*)

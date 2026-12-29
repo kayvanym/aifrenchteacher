@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 19,
+  "date": "2026-12-29",
+  "week": 3,
+  "lang": "fa",
+  "theme": {
+    "fr": "Les courses du réveillon : il en faut combien ?",
+    "tr": "خرید برای شب سال نو: چقدر لازم است؟"
+  },
+  "words": [
+    {
+      "fr": "le poissonnier / la poissonnière",
+      "tr": "ماهی‌فروش",
+      "example": "Le poissonnier ouvre à sept heures le samedi.",
+      "example_tr": "ماهی‌فروشی شنبه‌ها ساعت هفت باز می‌کند."
+    },
+    {
+      "fr": "le poisson",
+      "tr": "ماهی",
+      "example": "Ce poisson est très frais : il vient du port d'Antibes.",
+      "example_tr": "این ماهی خیلی تازه است: از بندر آنتیب آمده."
+    },
+    {
+      "fr": "les crevettes (f)",
+      "tr": "میگو",
+      "example": "Des crevettes ? Il en faut cinq cents grammes.",
+      "example_tr": "میگو؟ پانصد گرم لازم است."
+    },
+    {
+      "fr": "les huîtres (f)",
+      "tr": "صدف خوراکی (اویستر)",
+      "example": "Pour le réveillon, beaucoup de Français mangent des huîtres.",
+      "example_tr": "برای شب سال نو، خیلی از فرانسوی‌ها صدف خوراکی می‌خورند."
+    },
+    {
+      "fr": "le rayon",
+      "tr": "بخش، قفسه (در فروشگاه)",
+      "example": "Le lait est au rayon frais.",
+      "example_tr": "شیر در بخش یخچالی است."
+    },
+    {
+      "fr": "le chariot",
+      "tr": "چرخ‌دستی خرید",
+      "example": "Il me faut un chariot : j'ai beaucoup de courses.",
+      "example_tr": "یک چرخ‌دستی لازم دارم: خرید زیادی دارم."
+    },
+    {
+      "fr": "la caisse",
+      "tr": "صندوق (جای پرداخت پول)",
+      "example": "Il y a beaucoup de monde à la caisse aujourd'hui.",
+      "example_tr": "امروز جلوی صندوق خیلی شلوغ است."
+    },
+    {
+      "fr": "le sac",
+      "tr": "کیسه، ساک",
+      "example": "Vous avez un sac ? — Non, il m'en faut un, s'il vous plaît.",
+      "example_tr": "کیسه دارید؟ — نه، یکی لازم دارم، لطفاً."
+    },
+    {
+      "fr": "il faut… (+ nom / + infinitif)",
+      "tr": "… لازم است؛ باید …",
+      "example": "Il faut du pain et il faut aussi acheter des fruits.",
+      "example_tr": "نان لازم است و باید میوه هم بخریم."
+    },
+    {
+      "fr": "suffire (ça suffit)",
+      "tr": "کافی بودن (کافی است)",
+      "example": "Deux kilos ? Non, un kilo, ça suffit.",
+      "example_tr": "دو کیلو؟ نه، یک کیلو کافی است."
+    },
+    {
+      "fr": "le déménagement",
+      "tr": "اسباب‌کشی",
+      "review": true,
+      "example": "Après le déménagement, c'est notre premier réveillon à Antibes.",
+      "example_tr": "بعد از اسباب‌کشی، این اولین شب سال نوی ما در آنتیب است."
+    },
+    {
+      "fr": "le coucher de soleil",
+      "tr": "غروب آفتاب",
+      "review": true,
+      "example": "Le 31, nous allons regarder le coucher de soleil sur la mer.",
+      "example_tr": "روز سی‌ویکم، می‌خواهیم غروب آفتاب را روی دریا تماشا کنیم."
+    },
+    {
+      "fr": "se coucher",
+      "tr": "به رختخواب رفتن، خوابیدن",
+      "review": true,
+      "example": "Le soir du réveillon, on se couche très tard.",
+      "example_tr": "شب سال نو، خیلی دیر می‌خوابیم."
+    },
+    {
+      "fr": "se baigner",
+      "tr": "شنا کردن، آب‌تنی کردن (در دریا)",
+      "review": true,
+      "example": "Mon voisin veut se baigner dans la mer le premier janvier !",
+      "example_tr": "همسایه‌ام می‌خواهد روز اول ژانویه در دریا شنا کند!"
+    }
+  ],
+  "grammar": {
+    "title": "« en » avec « il y a », « il faut » et « il reste »",
+    "intro": "« il y a » (هست، وجود دارد)، « il faut » (لازم است) و « il reste » (باقی مانده است) فعل‌های غیرشخصی‌اند: فاعلشان همیشه « il » است. وقتی اسم چیزی را تکرار نمی‌کنیم، « en » را درست قبل از فعل می‌گذاریم: « Des œufs ? Il y en a six. »",
+    "rules": [
+      "il y a + en ← « il y en a »: ترتیب همیشه y و بعد en است. « Du lait ? Il y en a dans le frigo. »",
+      "il faut + en ← « il en faut »: مقدار در آخر جمله می‌آید. « Des crevettes ? Il en faut cinq cents grammes. »",
+      "برای «من لازم دارم / ما لازم داریم»: me / nous قبل از en می‌آید. « Il me faut un sac. » ← « Il m'en faut un. » « Il nous en faut trois. »",
+      "منفی: ne … pas / ne … plus دور گروه « y en a » یا « en faut » می‌آید. « Il n'y en a pas. » « Du pain ? Il n'y en a plus ! » (دیگر نیست)",
+      "il reste + en ← « il en reste »: « Des huîtres ? Il en reste une douzaine. »"
+    ],
+    "table": {
+      "caption": "« en » با فعل‌های غیرشخصی",
+      "headers": [
+        "",
+        "Affirmatif",
+        "Négatif"
+      ],
+      "rows": [
+        [
+          "il y a",
+          "Il y en a deux.",
+          "Il n'y en a pas."
+        ],
+        [
+          "il faut",
+          "Il en faut un kilo.",
+          "Il n'en faut pas."
+        ],
+        [
+          "il me faut",
+          "Il m'en faut un.",
+          "Il ne m'en faut pas."
+        ],
+        [
+          "il nous faut",
+          "Il nous en faut trois.",
+          "Il ne nous en faut pas."
+        ],
+        [
+          "il reste",
+          "Il en reste un peu.",
+          "Il n'en reste plus."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Des crevettes ? Il y en a au rayon frais.",
+        "tr": "میگو؟ در بخش یخچالی هست.",
+        "note": "il y a + en ← il y en a"
+      },
+      {
+        "fr": "Des huîtres ? Il en faut deux douzaines pour six personnes.",
+        "tr": "صدف؟ برای شش نفر دو دوجین لازم است.",
+        "note": "en قبل از faut · مقدار در آخر"
+      },
+      {
+        "fr": "Un chariot ? Oui, il nous en faut un grand !",
+        "tr": "چرخ‌دستی؟ بله، یک چرخ‌دستی بزرگ لازم داریم!",
+        "note": "nous قبل از en"
+      },
+      {
+        "fr": "Du champagne ? Non, il n'y en a plus.",
+        "tr": "شامپاین؟ نه، دیگر نیست.",
+        "note": "ne … plus = دیگر … نیست"
+      },
+      {
+        "fr": "Il reste du poisson ? — Oui, il en reste un peu.",
+        "tr": "ماهی باقی مانده؟ — بله، کمی مانده.",
+        "note": "il reste + en ← il en reste"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Des œufs ? Il en y a six.",
+      "right": "Des œufs ? Il y en a six.",
+      "why": "ترتیب ثابت است: اول y، بعد en. « il y en a » را مثل یک کلمه حفظ کنید (تلفظ: ایل‌یان‌نا)."
+    }
+  },
+  "reading": {
+    "title": "Les courses du 31 décembre",
+    "lines": [
+      {
+        "fr": "Demain, c'est le 31 décembre : Sara fait les courses pour le réveillon.",
+        "tr": "فردا سی‌ویکم دسامبر است: سارا برای شب سال نو خرید می‌کند."
+      },
+      {
+        "fr": "Elle regarde dans le frigo : il y a du beurre, mais il n'y a plus d'œufs.",
+        "tr": "داخل یخچال را نگاه می‌کند: کره هست، ولی دیگر تخم‌مرغ نیست."
+      },
+      {
+        "fr": "Chez le poissonnier, elle demande des crevettes : « Il m'en faut un kilo, s'il vous plaît. »",
+        "tr": "پیش ماهی‌فروش، میگو می‌خواهد: «لطفاً یک کیلو لازم دارم.»"
+      },
+      {
+        "fr": "Au supermarché, elle cherche un chariot, mais il n'y en a plus !",
+        "tr": "در سوپرمارکت دنبال چرخ‌دستی می‌گردد، ولی دیگر هیچ چرخ‌دستی‌ای نمانده!"
+      },
+      {
+        "fr": "À la maison, elle compte ses sacs : il y en a six ! Ça suffit pour dix personnes.",
+        "tr": "در خانه کیسه‌هایش را می‌شمارد: شش تا هست! برای ده نفر کافی است."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Super Azur — Horaires des fêtes",
+    "kind": "Une affiche au supermarché",
+    "text": [
+      "Chers clients, voici nos horaires pour les fêtes de fin d'année.",
+      "Le jeudi 31 décembre, le magasin est ouvert de 8 h à 18 h.",
+      "Le vendredi 1er janvier, le magasin est fermé.",
+      "Le samedi 2 janvier, nous ouvrons à 9 h, comme d'habitude.",
+      "Au rayon poisson, il y a des huîtres et des crevettes fraîches tous les jours.",
+      "Pour les huîtres, il faut commander avant le 30 décembre à midi.",
+      "Attention : il n'y a pas de sacs gratuits aux caisses. Apportez votre sac !",
+      "Toute l'équipe vous souhaite une bonne année !"
+    ],
+    "text_tr": "سوپرمارکت «سوپر آزور» — ساعت‌های کاری تعطیلات. مشتریان عزیز، این ساعت‌های کاری ما برای تعطیلات آخر سال است. پنجشنبه ۳۱ دسامبر، فروشگاه از ساعت ۸ تا ۱۸ باز است. جمعه اول ژانویه، فروشگاه بسته است. شنبه ۲ ژانویه، مثل همیشه ساعت ۹ باز می‌کنیم. در بخش ماهی، هر روز صدف خوراکی و میگوی تازه هست. برای صدف باید تا قبل از ظهر ۳۰ دسامبر سفارش بدهید. توجه: کنار صندوق‌ها کیسهٔ مجانی نیست. کیسهٔ خودتان را بیاورید! همهٔ کارکنان سال نو را به شما تبریک می‌گویند!",
+    "questions": [
+      {
+        "q": "À quelle heure ferme le magasin le 31 décembre ?",
+        "options": [
+          "à 18 h",
+          "à 20 h",
+          "à midi",
+          "à 8 h"
+        ],
+        "answer": 0,
+        "explain": "جملهٔ ۲: « ouvert de 8 h à 18 h » — یعنی از ساعت ۸ تا ۱۸ باز است، پس ساعت ۱۸ می‌بندد."
+      },
+      {
+        "q": "Est-ce que le magasin est ouvert le 1er janvier ?",
+        "options": [
+          "Oui, de 9 h à 18 h.",
+          "Non, il est fermé.",
+          "Oui, seulement le matin."
+        ],
+        "answer": 1,
+        "explain": "جملهٔ ۳: « Le vendredi 1er janvier, le magasin est fermé. » — fermé یعنی بسته."
+      },
+      {
+        "q": "Le samedi 2 janvier, le magasin ouvre…",
+        "options": [
+          "à 8 h.",
+          "à 18 h.",
+          "à 9 h.",
+          "Il est fermé."
+        ],
+        "answer": 2,
+        "explain": "جملهٔ ۴: « nous ouvrons à 9 h, comme d'habitude » — comme d'habitude یعنی مثل همیشه."
+      },
+      {
+        "q": "Pour avoir des huîtres, qu'est-ce qu'il faut faire ?",
+        "options": [
+          "Venir le 1er janvier.",
+          "Téléphoner au poissonnier du port.",
+          "Rien, il y en a toujours.",
+          "Les commander avant le 30 décembre à midi."
+        ],
+        "answer": 3,
+        "explain": "جملهٔ ۶: « il faut commander avant le 30 décembre à midi » — il faut + مصدر یعنی «باید …»."
+      },
+      {
+        "q": "Qu'est-ce qu'il n'y a pas aux caisses ?",
+        "options": [
+          "de chariots",
+          "de sacs gratuits",
+          "de crevettes",
+          "de clients"
+        ],
+        "answer": 1,
+        "explain": "جملهٔ ۷: « il n'y a pas de sacs gratuits aux caisses » — کیسهٔ مجانی نیست، پس کیسهٔ خودتان را بیاورید."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Nouvel An à Cannes : des drones et un feu d'artifice",
+      "title_tr": "سال نو در کن: پهپادها و آتش‌بازی",
+      "place": "Cannes",
+      "date": "2026-12-23",
+      "lines": [
+        {
+          "fr": "Le jeudi 31 décembre à minuit, il y a un grand spectacle dans la baie de Cannes.",
+          "tr": "پنجشنبه ۳۱ دسامبر، نیمه‌شب، یک نمایش بزرگ در خلیج کن برگزار می‌شود."
+        },
+        {
+          "fr": "D'abord, des drones dessinent des images dans le ciel, puis il y a le feu d'artifice traditionnel.",
+          "tr": "اول پهپادها در آسمان تصویر می‌سازند، بعد آتش‌بازی سنتی اجرا می‌شود."
+        },
+        {
+          "fr": "Le thème, c'est l'histoire du cinéma, avec des musiques de films célèbres, pour le 80e Festival de Cannes.",
+          "tr": "موضوع نمایش تاریخ سینماست، با موسیقی فیلم‌های معروف، به مناسبت هشتادمین جشنوارهٔ کن."
+        },
+        {
+          "fr": "On peut le regarder devant le Palais des festivals. Le spectacle dure environ vingt minutes.",
+          "tr": "می‌شود آن را جلوی کاخ جشنواره‌ها تماشا کرد. نمایش حدود بیست دقیقه طول می‌کشد."
+        }
+      ],
+      "source": {
+        "name": "Ville de Cannes (cannes.com)",
+        "url": "https://www.cannes.com/fr/index/actualites/annee-2026/decembre/nouvel-an-a-cannes-feu-d-artifice-et-show-de-drones.html"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Chez le poissonnier",
+    "situation": "سارا برای شب سال نو پیش ماهی‌فروش بازار می‌رود. او صدف و میگو لازم دارد.",
+    "lines": [
+      {
+        "speaker": "M. Carlini",
+        "fr": "Bonjour madame ! Qu'est-ce qu'il vous faut aujourd'hui ?",
+        "tr": "سلام خانم! امروز چه لازم دارید؟"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Bonjour ! Pour le réveillon, il me faut des huîtres. Vous en avez ?",
+        "tr": "سلام! برای شب سال نو صدف لازم دارم. دارید؟"
+      },
+      {
+        "speaker": "M. Carlini",
+        "fr": "Oui, il y en a encore, mais pas beaucoup. Vous êtes combien ?",
+        "tr": "بله، هنوز هست، ولی نه زیاد. چند نفرید؟"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Nous sommes six. Il en faut combien, à votre avis ?",
+        "tr": "شش نفریم. به نظر شما چقدر لازم است؟"
+      },
+      {
+        "speaker": "M. Carlini",
+        "fr": "Pour six personnes, il en faut trois douzaines. Et avec ceci ?",
+        "tr": "برای شش نفر، سه دوجین لازم است. چیز دیگری هم می‌خواهید؟"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Des crevettes, s'il vous plaît. Cinq cents grammes, ça suffit.",
+        "tr": "میگو، لطفاً. پانصد گرم کافی است."
+      },
+      {
+        "speaker": "M. Carlini",
+        "fr": "Voilà. Ça fait quarante-deux euros quatre-vingts.",
+        "tr": "بفرمایید. می‌شود چهل‌ودو یورو و هشتاد سنت."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Je paie par carte. Merci et bonne année !",
+        "tr": "با کارت پرداخت می‌کنم. ممنون و سال نو مبارک!"
+      },
+      {
+        "speaker": "M. Carlini",
+        "fr": "Merci, bonne année à vous aussi !",
+        "tr": "ممنون، سال نوی شما هم مبارک!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 42.8,
+      "fr": "quarante-deux euros quatre-vingts",
+      "hint": "42,80 € — 80 = 4 × 20؛ « quatre-vingts » با s چون عدد دیگری بعدش نمی‌آید"
+    },
+    {
+      "n": 12.9,
+      "fr": "douze euros quatre-vingt-dix",
+      "hint": "12,90 € — 90 = 4 × 20 + 10؛ اینجا « vingt » بدون s است"
+    },
+    {
+      "n": 6.75,
+      "fr": "six euros soixante-quinze",
+      "hint": "6,75 € — 75 = 60 + 15"
+    },
+    {
+      "n": 9.99,
+      "fr": "neuf euros quatre-vingt-dix-neuf",
+      "hint": "9,99 € — 99 = 4 × 20 + 19"
+    },
+    {
+      "n": 24.5,
+      "fr": "vingt-quatre euros cinquante",
+      "hint": "24,50 € — « cinquante » = 50"
+    },
+    {
+      "n": 71,
+      "fr": "soixante et onze euros",
+      "hint": "71 € — 60 + 11، با « et »"
+    },
+    {
+      "n": 36.7,
+      "fr": "trente-six euros soixante-dix",
+      "hint": "36,70 € — 70 = 60 + 10"
+    },
+    {
+      "n": 18.6,
+      "fr": "dix-huit euros soixante",
+      "hint": "18,60 € — « dix-huit » (دیز‌ویت)"
+    },
+    {
+      "n": 250,
+      "fr": "deux cent cinquante grammes",
+      "hint": "250 g — « cent » بدون s چون عدد دیگری بعدش می‌آید"
+    },
+    {
+      "n": 400,
+      "fr": "quatre cents grammes",
+      "hint": "400 g — « cents » با s چون آخر عدد است"
+    },
+    {
+      "n": 750,
+      "fr": "sept cent cinquante grammes",
+      "hint": "750 g — سه‌چهارم کیلو"
+    },
+    {
+      "n": 1500,
+      "fr": "mille cinq cents grammes",
+      "hint": "1 500 g = un kilo et demi؛ « mille » هیچ‌وقت s نمی‌گیرد"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "« la caisse » در سوپرمارکت چیست؟",
+      "options": [
+        "جایی که پول خرید را می‌پردازیم",
+        "قفسهٔ نان",
+        "پارکینگ فروشگاه",
+        "چرخ‌دستی خرید"
+      ],
+      "answer": 0,
+      "explain": "la caisse = صندوق، جایی که پول می‌دهیم. قفسه/بخش = le rayon، چرخ‌دستی = le chariot."
+    },
+    {
+      "type": "vocab",
+      "q": "« Un kilo, ça suffit. » یعنی چه؟",
+      "fr": "Un kilo, ça suffit.",
+      "options": [
+        "یک کیلو کم است.",
+        "یک کیلو گران است.",
+        "یک کیلو کافی است.",
+        "یک کیلوی دیگر لازم است."
+      ],
+      "answer": 2,
+      "explain": "suffire = کافی بودن. « ça suffit » = کافی است. برای «یکی دیگر» می‌گوییم « encore un »."
+    },
+    {
+      "type": "vocab",
+      "q": "در سوپرمارکت، خریدها را در چه می‌گذاریم و در فروشگاه راه می‌بریم؟",
+      "options": [
+        "le rayon",
+        "le chariot",
+        "la caisse",
+        "le poisson"
+      ],
+      "answer": 1,
+      "explain": "le chariot = چرخ‌دستی خرید. le rayon = بخش/قفسه، la caisse = صندوق."
+    },
+    {
+      "type": "vocab",
+      "q": "« le coucher de soleil » یعنی چه؟",
+      "options": [
+        "طلوع آفتاب",
+        "به رختخواب رفتن",
+        "غروب آفتاب",
+        "آفتاب‌سوختگی"
+      ],
+      "answer": 2,
+      "explain": "le coucher de soleil = غروب آفتاب (خورشید «می‌خوابد»). فعل se coucher = به رختخواب رفتن: je me couche."
+    },
+    {
+      "type": "grammar",
+      "q": "جای خالی را پر کنید:",
+      "fr": "Des œufs ? Il ___ a six dans le frigo.",
+      "options": [
+        "en y",
+        "y en",
+        "en",
+        "y"
+      ],
+      "answer": 1,
+      "explain": "« il y a » + en ← « il y en a ». ترتیب همیشه y و بعد en است — هرگز « il en y a »."
+    },
+    {
+      "type": "grammar",
+      "q": "جای خالی را پر کنید:",
+      "fr": "Des crevettes ? Il ___ faut cinq cents grammes.",
+      "options": [
+        "les",
+        "y",
+        "en",
+        "de"
+      ],
+      "answer": 2,
+      "explain": "با مقدار (cinq cents grammes) از « en » استفاده می‌کنیم: « il en faut ». « les » برای چیزهای مشخص بدون مقدار است."
+    },
+    {
+      "type": "grammar",
+      "q": "«ما سه کیسه لازم داریم» — جای خالی را پر کنید:",
+      "fr": "Des sacs ? Il ___ faut trois.",
+      "options": [
+        "nous en",
+        "en nous",
+        "nous",
+        "nous y"
+      ],
+      "answer": 0,
+      "explain": "ضمیر شخص (me / nous) قبل از en می‌آید: « il nous en faut trois », « il m'en faut un »."
+    },
+    {
+      "type": "grammar",
+      "q": "جملهٔ درست کدام است؟ (نان دیگر نیست)",
+      "fr": "Du pain ? Non, il ___ plus !",
+      "options": [
+        "n'y a en",
+        "n'en y a",
+        "n'y en a",
+        "ne y en a"
+      ],
+      "answer": 2,
+      "explain": "ne … plus دور گروه « y en a » می‌آید: « il n'y en a plus ». ne قبل از y به n' تبدیل می‌شود."
+    },
+    {
+      "type": "grammar",
+      "q": "جای خالی را پر کنید:",
+      "fr": "Il reste du poisson ? — Oui, il ___ un peu.",
+      "options": [
+        "reste en",
+        "en reste",
+        "y reste",
+        "le reste"
+      ],
+      "answer": 1,
+      "explain": "« en » همیشه قبل از فعل صرف‌شده می‌آید: « il en reste un peu »."
+    },
+    {
+      "type": "grammar",
+      "q": "جای خالی را پر کنید:",
+      "fr": "Il n'y a plus ___ lait dans le frigo.",
+      "options": [
+        "du",
+        "de",
+        "le",
+        "des"
+      ],
+      "answer": 1,
+      "explain": "بعد از منفی (ne … pas / ne … plus)، du / de la / des به « de » (یا d') تبدیل می‌شود: « il n'y a plus de lait »."
+    },
+    {
+      "type": "grammar",
+      "q": "جای خالی را پر کنید (سارا زن است):",
+      "fr": "Après le réveillon, Sara s'est ___ à deux heures du matin.",
+      "options": [
+        "couché",
+        "couchée",
+        "couchés",
+        "coucher"
+      ],
+      "answer": 1,
+      "explain": "فعل بازتابی (se coucher) ← همیشه با être ← اسم مفعول با فاعل مطابقت می‌کند: Sara (مؤنث) ← couchée."
+    },
+    {
+      "type": "reading",
+      "q": "در متن، چرا سارا در سوپرمارکت چرخ‌دستی نمی‌گیرد؟",
+      "options": [
+        "چون دیگر چرخ‌دستی نمانده",
+        "چون کیسه دارد",
+        "چون سوپرمارکت بسته است",
+        "چون خریدش کم است"
+      ],
+      "answer": 0,
+      "explain": "جملهٔ ۴: « elle cherche un chariot, mais il n'y en a plus ! » — il n'y en a plus یعنی دیگر نیست."
+    },
+    {
+      "type": "reading",
+      "q": "در خانه، سارا چند کیسه دارد؟",
+      "options": [
+        "سه",
+        "ده",
+        "یک کیلو",
+        "شش"
+      ],
+      "answer": 3,
+      "explain": "جملهٔ ۵: « elle compte ses sacs : il y en a six ! » — en = des sacs."
+    },
+    {
+      "type": "reading",
+      "q": "طبق خبر، در شب سال نو در کن اول چه چیزی در آسمان دیده می‌شود؟",
+      "options": [
+        "آتش‌بازی",
+        "پهپادها",
+        "هواپیماها",
+        "بادکنک‌ها"
+      ],
+      "answer": 1,
+      "explain": "« D'abord, des drones… puis il y a le feu d'artifice » — اول پهپادها (d'abord)، بعد آتش‌بازی (puis)."
+    },
+    {
+      "type": "conversation",
+      "q": "در گفت‌وگو، سارا برای چند نفر صدف می‌خرد؟",
+      "options": [
+        "سه نفر",
+        "دوازده نفر",
+        "شش نفر",
+        "ده نفر"
+      ],
+      "answer": 2,
+      "explain": "سارا می‌گوید « Nous sommes six. » — شش نفریم. trois douzaines (سه دوجین) تعداد صدف‌هاست."
+    },
+    {
+      "type": "conversation",
+      "q": "ماهی‌فروش می‌پرسد « Et avec ceci ? ». سارا چه جواب می‌دهد؟",
+      "options": [
+        "Je paie par carte.",
+        "Des crevettes, s'il vous plaît.",
+        "Nous sommes six.",
+        "Bonne année !"
+      ],
+      "answer": 1,
+      "explain": "« Et avec ceci ? » = چیز دیگری هم می‌خواهید؟ سارا چیز دیگری می‌خواهد: « Des crevettes, s'il vous plaît. »"
+    },
+    {
+      "type": "numbers",
+      "q": "گوش کنید: این قیمت چند است؟",
+      "fr": "quarante-deux euros quatre-vingts",
+      "listen": true,
+      "options": [
+        "62,80 €",
+        "42,20 €",
+        "48,20 €",
+        "42,80 €"
+      ],
+      "answer": 3,
+      "explain": "quarante-deux = 42، quatre-vingts = 80 ← 42,80 €. مراقب باشید: soixante = 60، vingt = 20."
+    },
+    {
+      "type": "numbers",
+      "q": "« sept cent cinquante grammes » چند گرم است؟",
+      "fr": "sept cent cinquante grammes",
+      "options": [
+        "7 150 g",
+        "750 g",
+        "650 g",
+        "1 750 g"
+      ],
+      "answer": 1,
+      "explain": "sept cent = 700، cinquante = 50 ← 750 g. « cent » اینجا s ندارد چون عدد دیگری بعدش می‌آید."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

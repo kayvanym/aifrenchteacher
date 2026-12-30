@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 20 — 2026-12-30 — À la caisse : j'en ai besoin ! (At the checkout: I need it!)
+- **Type:** daily page
+- **Week / curriculum:** Week 3 — partitive step 6: pronoun *en* replacing *de* + thing after *avoir besoin de*, *avoir envie de*, *parler de* (*j'en ai besoin*, *je n'en ai pas besoin*, *je vais en avoir besoin*; not for people → *d'elle*) — numbers: prices with cents (2,99 € – 96,40 €, incl. 71/84/90/96/99) + weights (350 g, 1 200 g)
+- **New words (10):** le prix, cher / chère, la promotion (en promo), payer, la carte bancaire, sans contact, le code, le ticket de caisse, la carte de fidélité, avoir besoin de
+- **Reviewed (4):** libre, ouvrir, devant, oublier
+- **Page:** days/2026-12-30.html (18 quiz questions: 4 vocab, 7 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: Swedish; comprehension: little story « La carte oubliée » (cash only at the market); 1 news item: New Year's Eve weather — mostly dry on the Mediterranean, 12–13 °C, heavy snow in the Alps, up to 13 °C in Nice on 1 Jan (Ouest-France, 28 Dec))
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–19. Quiz also practises recurring mistakes: libre vs gratuit (Q3), reflexive → être + agreement (*Sara s'est levée*, Q11), *en* + passé composé without agreement (Q10).
+- **Notes / next time:** Day 21 = review day for week 3 (20 questions): partitive (du/de la/des), *de* after negation and quantities, *en* with numbers, passé composé, *il y en a / il faut*, *avoir besoin de*; reading text mixing market, bakery, greengrocer, fishmonger, checkout. Still overdue in box 1–2: emménager, s'installer, le gardien, se reposer, la pharmacie, la porte d'entrée, le digicode… — review several on the review day.
+
 ## Day 19 — 2026-12-29 — Les courses du réveillon : il en faut combien ? (Shopping for New Year's Eve: how much do we need?)
 - **Type:** daily page
 - **Week / curriculum:** Week 3 — partitive step 5: pronoun *en* with impersonal verbs — *il y en a*, *il en faut*, *il m'en faut / il nous en faut*, *il en reste*, negative *il n'y en a plus* (+ *il n'y a plus de*) — numbers: prices with cents (6,75 € – 71 €, incl. 70/80/90/99) + weights (250 g – 1 500 g)

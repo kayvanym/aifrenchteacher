@@ -13,14 +13,10 @@ Keep the table sorted by *Next review* (earliest first).
 | la pharmacie | pharmacy | apotek | داروخانه | 1 | 2026-11-27 | 2026-11-29 | 2026-11-30 |
 | la porte d'entrée | front door | ytterdörr, entrédörr | در ورودی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | fermer à clé | to lock | låsa | قفل کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| ouvrir | to open (p.p. ouvert) | öppna | باز کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| oublier | to forget, leave behind | glömma | فراموش کردن، جا گذاشتن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le digicode | door code keypad | portkodlås | صفحه‌کلید رمز در | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | l'interphone (m) | intercom | porttelefon | آیفون | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le badge | key fob, access badge | tagg, passerbricka | کارت یا جاکلیدی ورود | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| devant | in front of | framför | جلوی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | la banque | bank | bank | بانک | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| libre | free (available, not taken) | ledig | آزاد، خالی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | asseyez-vous | sit down (polite) | sätt er | بفرمایید بنشینید | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | gentil / gentille | kind, nice | snäll | مهربان | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | d'où | from where | varifrån | از کجا | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
@@ -203,10 +199,24 @@ Keep the table sorted by *Next review* (earliest first).
 | rentrer | to come back home, go home | komma hem, åka hem | به خانه برگشتن | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | lentement | slowly | långsamt | آهسته | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
+| le prix | price | pris | قیمت | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| cher / chère | expensive | dyr | گران | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| la promotion (en promo) | special offer (on offer) | erbjudande, extrapris | حراج، تخفیف ویژه | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| payer | to pay | betala | پرداختن، پول دادن | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| la carte bancaire | bank card | bankkort | کارت بانکی | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| sans contact | contactless | kontaktlöst | بدون تماس (پرداخت لمسی) | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| le code | PIN, code | pinkod, kod | رمز، کد | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| le ticket de caisse | receipt | kvitto | رسید خرید | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| la carte de fidélité | loyalty card | stamkundskort | کارت مشتری وفادار | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
+| avoir besoin de (j'en ai besoin) | to need (I need it) | behöva (jag behöver det) | نیاز داشتن (به آن نیاز دارم) | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
 | se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
 | la boulangerie | bakery | bageri | نانوایی | 3 | 2026-11-27 | 2026-12-25 | 2027-01-01 |
+| ouvrir | to open (p.p. ouvert) | öppna | باز کردن | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
+| oublier | to forget, leave behind | glömma | فراموش کردن، جا گذاشتن | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
+| devant | in front of | framför | جلوی | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
+| libre | free (available, not taken) | ledig | آزاد، خالی | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
 | le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |

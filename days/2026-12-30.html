@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 20,
+  "date": "2026-12-30",
+  "week": 3,
+  "lang": "sv",
+  "theme": {
+    "fr": "À la caisse : j'en ai besoin !",
+    "tr": "I kassan: jag behöver det!"
+  },
+  "words": [
+    {
+      "fr": "le prix",
+      "tr": "priset",
+      "example": "Le prix est écrit sous le produit.",
+      "example_tr": "Priset står under varan."
+    },
+    {
+      "fr": "cher / chère",
+      "tr": "dyr",
+      "example": "En décembre, les huîtres sont chères.",
+      "example_tr": "I december är ostron dyra."
+    },
+    {
+      "fr": "la promotion (en promo)",
+      "tr": "erbjudande, extrapris (på extrapris)",
+      "example": "Le café est en promotion cette semaine.",
+      "example_tr": "Kaffet är på extrapris den här veckan."
+    },
+    {
+      "fr": "payer",
+      "tr": "betala",
+      "example": "Je paie par carte ou en espèces ?",
+      "example_tr": "Ska jag betala med kort eller kontant?"
+    },
+    {
+      "fr": "la carte bancaire",
+      "tr": "bankkort",
+      "example": "J'ai oublié ma carte bancaire à la maison !",
+      "example_tr": "Jag har glömt mitt bankkort hemma!"
+    },
+    {
+      "fr": "sans contact",
+      "tr": "kontaktlöst",
+      "example": "Vous pouvez payer sans contact.",
+      "example_tr": "Du kan betala kontaktlöst."
+    },
+    {
+      "fr": "le code",
+      "tr": "pinkod, kod",
+      "example": "Tapez votre code, s'il vous plaît.",
+      "example_tr": "Slå in din pinkod, tack."
+    },
+    {
+      "fr": "le ticket de caisse",
+      "tr": "kvitto",
+      "example": "Vous voulez le ticket de caisse ?",
+      "example_tr": "Vill du ha kvittot?"
+    },
+    {
+      "fr": "la carte de fidélité",
+      "tr": "stamkundskort, medlemskort (i butiken)",
+      "example": "Vous avez la carte de fidélité du magasin ?",
+      "example_tr": "Har du butikens stamkundskort?"
+    },
+    {
+      "fr": "avoir besoin de",
+      "tr": "behöva",
+      "example": "J'ai besoin d'un sac. — Moi aussi, j'en ai besoin.",
+      "example_tr": "Jag behöver en påse. — Jag också, jag behöver en."
+    },
+    {
+      "fr": "libre",
+      "tr": "ledig",
+      "example": "La caisse numéro trois est libre.",
+      "example_tr": "Kassa nummer tre är ledig.",
+      "review": true
+    },
+    {
+      "fr": "ouvrir",
+      "tr": "öppna (perf. particip: ouvert)",
+      "example": "Attendez, la caisse cinq va ouvrir.",
+      "example_tr": "Vänta, kassa fem öppnar snart.",
+      "review": true
+    },
+    {
+      "fr": "devant",
+      "tr": "framför",
+      "example": "Il y a trois personnes devant moi.",
+      "example_tr": "Det står tre personer framför mig.",
+      "review": true
+    },
+    {
+      "fr": "oublier",
+      "tr": "glömma",
+      "example": "Zut, j'ai oublié mon sac dans la voiture !",
+      "example_tr": "Attans, jag har glömt min påse i bilen!",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Le pronom en : j'en ai besoin !",
+    "intro": "« En » ersätter också « de + sak » efter uttryck med de, till exempel avoir besoin de (behöva), avoir envie de (ha lust med) och parler de (prata om). Man använder det för att slippa upprepa ordet.",
+    "rules": [
+      "avoir besoin de + sak → en : « Vous avez besoin d'un sac ? — Oui, j'en ai besoin. »",
+      "avoir envie de + sak → en : « Tu as envie de chocolat ? — Oh oui, j'en ai envie ! »",
+      "parler de + sak → en : « La promo ? Tout le monde en parle. »",
+      "Nekande: ne + en + verb + pas : « Non merci, je n'en ai pas besoin. »",
+      "Med infinitiv står en före infinitiven : « Je vais en avoir besoin. » (Om personer säger man inte en: « J'ai besoin de ma voisine » → « j'ai besoin d'elle ».)"
+    ],
+    "table": {
+      "caption": "en ersätter « de + sak »",
+      "headers": [
+        "Fråga",
+        "Ja",
+        "Nej"
+      ],
+      "rows": [
+        [
+          "Vous avez besoin d'un sac ?",
+          "Oui, j'en ai besoin.",
+          "Non, je n'en ai pas besoin."
+        ],
+        [
+          "Tu as envie de fromage ?",
+          "Oui, j'en ai envie.",
+          "Non, je n'en ai pas envie."
+        ],
+        [
+          "Vous parlez du prix ?",
+          "Oui, on en parle.",
+          "Non, on n'en parle pas."
+        ],
+        [
+          "Tu vas avoir besoin du ticket ?",
+          "Oui, je vais en avoir besoin.",
+          "Non, je ne vais pas en avoir besoin."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Le ticket de caisse ? Non merci, je n'en ai pas besoin.",
+        "tr": "Kvittot? Nej tack, jag behöver det inte.",
+        "note": "en = du ticket de caisse · ne + en + ai + pas"
+      },
+      {
+        "fr": "Des clémentines ? Oui, j'en ai envie !",
+        "tr": "Klementiner? Ja, det har jag lust med!",
+        "note": "avoir envie de → en"
+      },
+      {
+        "fr": "Il y a une promotion sur le café ; tout le monde en parle.",
+        "tr": "Det är extrapris på kaffe; alla pratar om det.",
+        "note": "parler de la promotion → en parler"
+      },
+      {
+        "fr": "Un sac ? Oui, je vais en avoir besoin.",
+        "tr": "En påse? Ja, jag kommer att behöva en.",
+        "note": "en står före infinitiven (avoir)"
+      }
+    ],
+    "watch_out": {
+      "wrong": "J'en ai besoin de. / J'ai besoin d'en.",
+      "right": "J'en ai besoin.",
+      "why": "En ersätter hela « de + sak ». Ordet « de » försvinner, och en står före verbet."
+    }
+  },
+  "reading": {
+    "title": "Les courses de Sara",
+    "lines": [
+      {
+        "fr": "Ce matin, Sara a fait les courses pour le réveillon au supermarché.",
+        "tr": "I morse handlade Sara inför nyårsaftonen i mataffären."
+      },
+      {
+        "fr": "À la caisse, il y avait beaucoup de monde devant elle.",
+        "tr": "Vid kassan stod det många människor framför henne."
+      },
+      {
+        "fr": "La caissière a demandé : « Vous avez besoin d'un sac ? » et Sara a répondu : « Oui, j'en ai besoin, j'ai oublié mon sac à la maison ! »",
+        "tr": "Kassörskan frågade: \"Behöver du en påse?\" och Sara svarade: \"Ja, det behöver jag, jag har glömt min väska hemma!\""
+      },
+      {
+        "fr": "Le fromage était en promotion avec la carte de fidélité, mais Sara n'en a pas.",
+        "tr": "Osten var på extrapris med stamkundskortet, men Sara har inget."
+      },
+      {
+        "fr": "Elle a payé sans contact et elle a gardé le ticket de caisse pour comparer les prix avec le marché.",
+        "tr": "Hon betalade kontaktlöst och sparade kvittot för att jämföra priserna med marknaden."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "La carte oubliée",
+    "kind": "Petite histoire",
+    "text": [
+      "Samedi matin, Karim va au marché provençal d'Antibes avec sa liste de courses.",
+      "Il achète un kilo de tomates, un pot de miel et du fromage de chèvre.",
+      "Le total fait vingt-trois euros cinquante.",
+      "Karim veut payer par carte, mais le marchand dit : « Désolé, ici, on paie seulement en espèces. »",
+      "Karim n'a pas d'espèces sur lui.",
+      "Heureusement, il y a une banque avec un distributeur juste en face du marché.",
+      "Karim va au distributeur et il revient cinq minutes plus tard.",
+      "Le marchand est gentil : il donne une clémentine à Karim en cadeau.",
+      "Karim pense : « Au marché, il faut toujours avoir de la monnaie ! »"
+    ],
+    "text_tr": "Det glömda kortet. På lördagsmorgonen går Karim till den provensalska marknaden i Antibes med sin inköpslista. Han köper ett kilo tomater, en burk honung och getost. Totalt blir det tjugotre euro och femtio cent. Karim vill betala med kort, men försäljaren säger: \"Tyvärr, här betalar man bara kontant.\" Karim har inga kontanter på sig. Som tur är finns det en bank med en bankomat (un distributeur) mittemot marknaden. Karim går till bankomaten och kommer tillbaka fem minuter senare. Försäljaren är snäll: han ger Karim en klementin i present. Karim tänker: \"På marknaden måste man alltid ha växelpengar!\"",
+    "questions": [
+      {
+        "q": "Où va Karim samedi matin ?",
+        "options": [
+          "Au supermarché",
+          "Au marché",
+          "À la banque",
+          "À la boulangerie"
+        ],
+        "answer": 1,
+        "explain": "Mening 1: « Karim va au marché provençal d'Antibes »."
+      },
+      {
+        "q": "Combien coûtent ses courses ?",
+        "options": [
+          "23,50 €",
+          "13,50 €",
+          "33,50 €",
+          "23,15 €"
+        ],
+        "answer": 0,
+        "explain": "Mening 3: « vingt-trois euros cinquante » = 23,50 €."
+      },
+      {
+        "q": "Pourquoi Karim ne peut pas payer tout de suite ?",
+        "options": [
+          "Il a oublié sa liste.",
+          "Il a oublié son code.",
+          "Le marchand n'accepte pas la carte.",
+          "Le fromage n'est pas frais."
+        ],
+        "answer": 2,
+        "explain": "Mening 4: « ici, on paie seulement en espèces » – försäljaren tar bara kontanter."
+      },
+      {
+        "q": "Où est le distributeur ?",
+        "options": [
+          "À côté de la boulangerie",
+          "Dans le supermarché",
+          "Au port",
+          "En face du marché"
+        ],
+        "answer": 3,
+        "explain": "Mening 6: « juste en face du marché » = mittemot marknaden."
+      },
+      {
+        "q": "Qu'est-ce que le marchand donne à Karim ?",
+        "options": [
+          "Une clémentine",
+          "Un ticket de caisse",
+          "Un sac",
+          "Une tomate"
+        ],
+        "answer": 0,
+        "explain": "Mening 8: « il donne une clémentine à Karim en cadeau »."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Réveillon : quel temps pour le passage à 2027 ?",
+      "title_tr": "Nyårsafton: vilket väder blir det när vi går in i 2027?",
+      "place": "France / Côte d'Azur",
+      "date": "2026-12-28",
+      "lines": [
+        {
+          "fr": "Le 31 décembre, il va y avoir des averses dans une grande partie de la France.",
+          "tr": "Den 31 december blir det skurar i stora delar av Frankrike."
+        },
+        {
+          "fr": "Mais au bord de la Méditerranée, il va faire plutôt sec, avec 12 ou 13 degrés.",
+          "tr": "Men vid Medelhavet blir det mest uppehållsväder, med 12 eller 13 grader."
+        },
+        {
+          "fr": "Dans les Alpes, il va beaucoup neiger entre jeudi et vendredi.",
+          "tr": "I Alperna kommer det att snöa mycket mellan torsdag och fredag."
+        },
+        {
+          "fr": "Le 1er janvier, il va pleuvoir dans beaucoup de régions ; à Nice et à Marseille, il va faire jusqu'à 13 degrés.",
+          "tr": "Den 1 januari regnar det i många regioner; i Nice och Marseille blir det upp till 13 grader."
+        }
+      ],
+      "source": {
+        "name": "Ouest-France",
+        "url": "https://www.ouest-france.fr/meteo/pluie-vent-neige-en-montagne-quelle-meteo-pour-le-reveillon-et-le-passage-a-2027-923ba506-02c2-11f2-8655-5e6c9321deed"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "À la caisse du supermarché",
+    "situation": "Sara handlar inför nyår. Nu står hon i kassan och pratar med kassörskan.",
+    "lines": [
+      {
+        "speaker": "La caissière",
+        "fr": "Bonjour ! Vous avez la carte de fidélité ?",
+        "tr": "Hej! Har du stamkundskortet?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Non, je n'en ai pas. C'est utile ?",
+        "tr": "Nej, det har jag inte. Är det bra att ha?"
+      },
+      {
+        "speaker": "La caissière",
+        "fr": "Oui ! Avec la carte, le café est en promotion : deux paquets pour le prix d'un.",
+        "tr": "Ja! Med kortet är kaffet på extrapris: två paket för priset av ett."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Ah bon ? Alors je voudrais la carte, s'il vous plaît.",
+        "tr": "Jaså? Då vill jag gärna ha kortet, tack."
+      },
+      {
+        "speaker": "La caissière",
+        "fr": "Voilà. Vous avez besoin d'un sac ?",
+        "tr": "Varsågod. Behöver du en påse?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Non merci, je n'en ai pas besoin : j'ai mon panier.",
+        "tr": "Nej tack, det behöver jag inte: jag har min korg."
+      },
+      {
+        "speaker": "La caissière",
+        "fr": "Ça fait quarante-sept euros quatre-vingt-dix. Vous payez comment ?",
+        "tr": "Det blir fyrtiosju euro och nittio cent. Hur vill du betala?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Par carte. Je peux payer sans contact ?",
+        "tr": "Med kort. Kan jag betala kontaktlöst?"
+      },
+      {
+        "speaker": "La caissière",
+        "fr": "Oui, bien sûr. Vous voulez le ticket de caisse ?",
+        "tr": "Ja, självklart. Vill du ha kvittot?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Oui, merci. Bonne fin d'année !",
+        "tr": "Ja, tack. Gott slut på året!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 47.9,
+      "fr": "quarante-sept euros quatre-vingt-dix",
+      "hint": "47,90 € — 90 = 4 × 20 + 10; « vingt » utan s här"
+    },
+    {
+      "n": 23.5,
+      "fr": "vingt-trois euros cinquante",
+      "hint": "23,50 € — man säger inte « cents », bara talet efter « euros »"
+    },
+    {
+      "n": 2.99,
+      "fr": "deux euros quatre-vingt-dix-neuf",
+      "hint": "2,99 € — 99 = 4 × 20 + 19"
+    },
+    {
+      "n": 71.2,
+      "fr": "soixante et onze euros vingt",
+      "hint": "71,20 € — 71 = 60 + 11, med « et »"
+    },
+    {
+      "n": 84.15,
+      "fr": "quatre-vingt-quatre euros quinze",
+      "hint": "84,15 € — 84 = 4 × 20 + 4"
+    },
+    {
+      "n": 15.75,
+      "fr": "quinze euros soixante-quinze",
+      "hint": "15,75 € — 75 = 60 + 15"
+    },
+    {
+      "n": 96.4,
+      "fr": "quatre-vingt-seize euros quarante",
+      "hint": "96,40 € — 96 = 4 × 20 + 16"
+    },
+    {
+      "n": 50,
+      "fr": "cinquante euros",
+      "hint": "50 € — gränsen för kontaktlös betalning i Frankrike"
+    },
+    {
+      "n": 350,
+      "fr": "trois cent cinquante grammes",
+      "hint": "350 g — « cent » utan s när ett tal följer"
+    },
+    {
+      "n": 1200,
+      "fr": "mille deux cents grammes",
+      "hint": "1 200 g — « mille » får aldrig s; « deux cents » får s i slutet"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad är « le ticket de caisse » ?",
+      "options": [
+        "kvittot",
+        "kassan",
+        "bankkortet",
+        "prislappen"
+      ],
+      "answer": 0,
+      "explain": "le ticket de caisse = kvittot. Kassan = la caisse, bankkortet = la carte bancaire, priset = le prix."
+    },
+    {
+      "type": "vocab",
+      "q": "Vad betyder « Je peux payer sans contact ? »",
+      "fr": "Je peux payer sans contact ?",
+      "options": [
+        "Kan jag betala kontant?",
+        "Kan jag betala senare?",
+        "Kan jag betala kontaktlöst?",
+        "Kan jag betala utan kvitto?"
+      ],
+      "answer": 2,
+      "explain": "sans contact = kontaktlöst (man håller kortet mot terminalen). Kontant = en espèces."
+    },
+    {
+      "type": "vocab",
+      "q": "« La caisse trois est libre. » Vad betyder « libre » här?",
+      "fr": "La caisse trois est libre.",
+      "options": [
+        "stängd",
+        "ledig",
+        "gratis",
+        "full"
+      ],
+      "answer": 1,
+      "explain": "libre = ledig, ingen står där. Gratis = gratuit. Kom ihåg: « cette place est libre » (inte « gratuite »)."
+    },
+    {
+      "type": "vocab",
+      "q": "« Le café est en promotion. » Vad betyder det?",
+      "fr": "Le café est en promotion.",
+      "options": [
+        "Kaffet är dyrt.",
+        "Kaffet är slut.",
+        "Kaffet är på extrapris.",
+        "Kaffet är gott."
+      ],
+      "answer": 2,
+      "explain": "en promotion / en promo = på erbjudande, billigare än vanligt. Dyrt = cher."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Vous avez besoin d'un sac ? — Oui, j'___ ai besoin. »",
+      "fr": "Vous avez besoin d'un sac ? — Oui, j'___ ai besoin.",
+      "options": [
+        "en",
+        "le",
+        "y",
+        "de"
+      ],
+      "answer": 0,
+      "explain": "avoir besoin DE + sak → en ersätter « d'un sac ». J'en ai besoin."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Le ticket ? Non merci, je ___ besoin. »",
+      "fr": "Le ticket ? Non merci, je ___ besoin.",
+      "options": [
+        "n'ai pas en",
+        "en n'ai pas",
+        "n'en ai pas",
+        "ne l'ai pas"
+      ],
+      "answer": 2,
+      "explain": "Nekande: ne + en + verb + pas → je n'en ai pas besoin. En sitter alltid direkt före verbet."
+    },
+    {
+      "type": "grammar",
+      "q": "Vilken mening är rätt?",
+      "options": [
+        "J'ai besoin d'en.",
+        "J'en ai besoin de.",
+        "J'ai en besoin.",
+        "J'en ai besoin."
+      ],
+      "answer": 3,
+      "explain": "En ersätter hela « de + sak », så « de » försvinner, och en står före verbet: j'en ai besoin."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Une promotion sur les huîtres ? Tout le monde ___ parle ! »",
+      "fr": "Une promotion sur les huîtres ? Tout le monde ___ parle !",
+      "options": [
+        "la",
+        "en",
+        "les",
+        "lui"
+      ],
+      "answer": 1,
+      "explain": "parler DE quelque chose → en: tout le monde en parle. « La » används för ett direkt objekt utan de."
+    },
+    {
+      "type": "grammar",
+      "q": "Vilken mening är rätt? (Jag kommer att behöva en påse.)",
+      "options": [
+        "J'en vais avoir besoin.",
+        "Je vais avoir en besoin.",
+        "Je vais en avoir besoin.",
+        "Je en vais avoir besoin."
+      ],
+      "answer": 2,
+      "explain": "Med aller + infinitiv står en före infinitiven: je vais EN avoir besoin."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Des clémentines ? Oui, j'___ deux kilos. »",
+      "fr": "Des clémentines ? Oui, j'___ deux kilos.",
+      "options": [
+        "en ai acheté",
+        "ai acheté",
+        "les ai achetées",
+        "en ai achetées"
+      ],
+      "answer": 0,
+      "explain": "Mängd (deux kilos) → en. Med en böjs participet inte: j'en ai acheté (inget -es)."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Ce matin, Sara s'est ___ tôt pour aller au marché. »",
+      "fr": "Ce matin, Sara s'est ___ tôt pour aller au marché.",
+      "options": [
+        "levé",
+        "levée",
+        "levés",
+        "lever"
+      ],
+      "answer": 1,
+      "explain": "Reflexivt verb → être → participet böjs efter subjektet. Sara är feminin: s'est levée."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: varför behöver Sara en påse?",
+      "options": [
+        "Kassörskan säger att det är obligatoriskt.",
+        "Hon har glömt sin väska hemma.",
+        "Påsarna är gratis.",
+        "Hon köper mycket fisk."
+      ],
+      "answer": 1,
+      "explain": "Mening 3: « j'ai oublié mon sac à la maison » – hon har glömt sin väska hemma."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: varför får Sara inte osten till extrapris?",
+      "options": [
+        "Osten är slut.",
+        "Hon betalar kontant.",
+        "Hon har inget stamkundskort.",
+        "Erbjudandet är slut."
+      ],
+      "answer": 2,
+      "explain": "Mening 4: erbjudandet gäller med stamkundskortet, « mais Sara n'en a pas » (en = de carte de fidélité)."
+    },
+    {
+      "type": "reading",
+      "q": "Nyheten: vilket väder väntas vid Medelhavet på nyårsafton?",
+      "options": [
+        "Storm och kraftigt regn",
+        "Snö vid kusten",
+        "25 grader och sol",
+        "Mest uppehåll, 12–13 grader"
+      ],
+      "answer": 3,
+      "explain": "« au bord de la Méditerranée, il va faire plutôt sec, avec 12 ou 13 degrés » – mest torrt."
+    },
+    {
+      "type": "conversation",
+      "q": "Dialogen: varför tar Sara stamkundskortet?",
+      "options": [
+        "Med kortet är kaffet två för ett.",
+        "Kortet är obligatoriskt.",
+        "Hon får en gratis påse.",
+        "Hon kan betala kontaktlöst med det."
+      ],
+      "answer": 0,
+      "explain": "Kassörskan: « le café est en promotion : deux paquets pour le prix d'un » – två paket för priset av ett."
+    },
+    {
+      "type": "conversation",
+      "q": "Dialogen: hur betalar Sara?",
+      "options": [
+        "Kontant",
+        "Kontaktlöst med kort",
+        "Med check",
+        "Hon betalar inte än"
+      ],
+      "answer": 1,
+      "explain": "Sara: « Par carte. Je peux payer sans contact ? » – Kassörskan: « Oui, bien sûr. »"
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna: vilket pris hör du?",
+      "fr": "quarante-sept euros quatre-vingt-dix",
+      "listen": true,
+      "options": [
+        "67,90 €",
+        "47,19 €",
+        "47,90 €",
+        "40,79 €"
+      ],
+      "answer": 2,
+      "explain": "quarante-sept = 47, quatre-vingt-dix = 90 (4 × 20 + 10) → 47,90 €."
+    },
+    {
+      "type": "numbers",
+      "q": "« soixante et onze euros vingt » – vilket pris?",
+      "fr": "soixante et onze euros vingt",
+      "options": [
+        "61,20 €",
+        "71,20 €",
+        "71,02 €",
+        "91,20 €"
+      ],
+      "answer": 1,
+      "explain": "soixante et onze = 60 + 11 = 71; vingt = 20 → 71,20 €. 91 = quatre-vingt-onze."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

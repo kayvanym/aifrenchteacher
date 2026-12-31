@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 21,
+  "date": "2026-12-31",
+  "week": 3,
+  "lang": "sv",
+  "theme": {
+    "fr": "Révision : le marché et les courses",
+    "tr": "Repetition: marknaden och att handla"
+  },
+  "words": [
+    {
+      "fr": "le marchand / la marchande",
+      "tr": "försäljare (på marknaden)",
+      "example": "La marchande m'a fait goûter son fromage.",
+      "example_tr": "Försäljerskan lät mig smaka på hennes ost.",
+      "review": true
+    },
+    {
+      "fr": "frais / fraîche",
+      "tr": "färsk",
+      "example": "Le poisson est très frais ce matin.",
+      "example_tr": "Fisken är väldigt färsk i morse.",
+      "review": true
+    },
+    {
+      "fr": "la bouteille",
+      "tr": "flaska",
+      "example": "Je prends une bouteille d'huile d'olive.",
+      "example_tr": "Jag tar en flaska olivolja.",
+      "review": true
+    },
+    {
+      "fr": "ne… plus",
+      "tr": "inte längre, inte … kvar",
+      "example": "Désolé, il n'y a plus de baguettes.",
+      "example_tr": "Tyvärr, det finns inga baguetter kvar.",
+      "review": true
+    },
+    {
+      "fr": "la monnaie",
+      "tr": "växel, småpengar",
+      "example": "Vous avez de la monnaie sur vingt euros ?",
+      "example_tr": "Har du växel på tjugo euro?",
+      "review": true
+    },
+    {
+      "fr": "une livre (de)",
+      "tr": "ett halvkilo (500 g)",
+      "example": "Une livre de tomates, s'il vous plaît.",
+      "example_tr": "Ett halvkilo tomater, tack.",
+      "review": true
+    },
+    {
+      "fr": "Et avec ceci ?",
+      "tr": "Något mer? (i affären)",
+      "example": "Et avec ceci ? — Ce sera tout, merci.",
+      "example_tr": "Något mer? — Det var allt, tack.",
+      "review": true
+    },
+    {
+      "fr": "il faut… (il en faut)",
+      "tr": "det behövs, man behöver",
+      "example": "Pour la soupe, il faut des pommes de terre : il en faut un kilo.",
+      "example_tr": "Till soppan behövs potatis: det behövs ett kilo.",
+      "review": true
+    },
+    {
+      "fr": "cher / chère",
+      "tr": "dyr",
+      "example": "Au marché, le fromage de chèvre n'est pas cher.",
+      "example_tr": "På marknaden är getosten inte dyr.",
+      "review": true
+    },
+    {
+      "fr": "avoir besoin de",
+      "tr": "behöva",
+      "example": "J'ai besoin d'un sac pour les légumes.",
+      "example_tr": "Jag behöver en påse till grönsakerna.",
+      "review": true
+    },
+    {
+      "fr": "emménager",
+      "tr": "flytta in",
+      "example": "Sara a emménagé à Antibes en novembre.",
+      "example_tr": "Sara flyttade till Antibes i november.",
+      "review": true
+    },
+    {
+      "fr": "s'installer",
+      "tr": "installera sig, komma i ordning",
+      "example": "Elle s'est bien installée dans son appartement.",
+      "example_tr": "Hon har installerat sig bra i sin lägenhet.",
+      "review": true
+    },
+    {
+      "fr": "le gardien / la gardienne",
+      "tr": "fastighetsskötare",
+      "example": "La gardienne m'a aidé à porter mes courses.",
+      "example_tr": "Fastighetsskötaren hjälpte mig att bära mina matkassar.",
+      "review": true
+    },
+    {
+      "fr": "la pharmacie",
+      "tr": "apotek",
+      "example": "La pharmacie est à côté du supermarché.",
+      "example_tr": "Apoteket ligger bredvid mataffären.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Révision : du, de la, des, de… et le pronom en",
+    "intro": "I dag repeterar vi hela veckans grammatik: hur man säger en obestämd mängd (du, de la, des), när det bara blir de, och hur pronomenet en ersätter en mängd eller « de + sak ».",
+    "rules": [
+      "Obestämd mängd (lite, några) → du / de la / de l' / des : « J'achète du pain, de la salade et des œufs. »",
+      "Efter nekande och efter mängdord → bara de / d' : « Je n'ai pas de lait. » · « un kilo de tomates » · « beaucoup d'huîtres ».",
+      "Efter aimer, adorer, détester → le / la / les (saken i allmänhet) : « J'adore le fromage. »",
+      "En ersätter « du / de la / des + sak » eller « de + sak », och ett tal eller mängdord står sist : « Du pain ? J'en prends deux. » · « Il en faut un kilo. » · « J'en ai besoin. »",
+      "En står före verbet; i passé composé före avoir, och participet böjs inte; med infinitiv före infinitiven : « J'en ai acheté deux. » · « Il n'y en a plus. » · « Je vais en prendre. »"
+    ],
+    "table": {
+      "caption": "Fråga och svar med en",
+      "headers": [
+        "Fråga",
+        "Svar med en"
+      ],
+      "rows": [
+        [
+          "Vous voulez du fromage ?",
+          "Oui, j'en veux. / Non, je n'en veux pas."
+        ],
+        [
+          "Combien de citrons ?",
+          "J'en prends trois."
+        ],
+        [
+          "Il y a encore des baguettes ?",
+          "Non, il n'y en a plus."
+        ],
+        [
+          "Il faut combien de pommes de terre ?",
+          "Il en faut un kilo."
+        ],
+        [
+          "Tu as acheté des huîtres ?",
+          "Oui, j'en ai acheté douze."
+        ],
+        [
+          "Tu as besoin d'un sac ?",
+          "Non, je n'en ai pas besoin."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Je voudrais de l'huile d'olive et du miel.",
+        "tr": "Jag skulle vilja ha olivolja och honung.",
+        "note": "obestämd mängd: de l' före vokal, du för maskulinum"
+      },
+      {
+        "fr": "Il n'y a plus de crevettes.",
+        "tr": "Det finns inga räkor kvar.",
+        "note": "efter ne… plus → de"
+      },
+      {
+        "fr": "Des clémentines ? J'en ai acheté deux kilos.",
+        "tr": "Klementiner? Jag har köpt två kilo.",
+        "note": "en + passé composé: « acheté » utan -es"
+      },
+      {
+        "fr": "Le ticket de caisse ? Non merci, je n'en ai pas besoin.",
+        "tr": "Kvittot? Nej tack, det behöver jag inte.",
+        "note": "avoir besoin de → en · ne + en + ai + pas"
+      },
+      {
+        "fr": "J'adore le fromage, mais je n'en mange pas tous les jours.",
+        "tr": "Jag älskar ost, men jag äter det inte varje dag.",
+        "note": "adorer → le; en mängd → en"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Je n'ai pas du lait.",
+      "right": "Je n'ai pas de lait.",
+      "why": "Efter nekande blir du / de la / des → de (d'). Undantag med être: « Ce n'est pas du beurre. »"
+    }
+  },
+  "reading": {
+    "title": "Une matinée de courses",
+    "lines": [
+      {
+        "fr": "Samedi, Sara est allée au marché provençal avec son panier.",
+        "tr": "I lördags gick Sara till den provensalska marknaden med sin korg."
+      },
+      {
+        "fr": "Chez le primeur, elle a acheté une livre de tomates et des citrons, mais il n'y avait plus de clémentines.",
+        "tr": "Hos grönsakshandlaren köpte hon ett halvkilo tomater och några citroner, men det fanns inga klementiner kvar."
+      },
+      {
+        "fr": "Le poissonnier avait des crevettes très fraîches, alors elle en a pris 300 grammes.",
+        "tr": "Fiskhandlaren hade väldigt färska räkor, så hon tog 300 gram."
+      },
+      {
+        "fr": "À la boulangerie, elle a pris deux croissants et une baguette, et elle a payé avec de la monnaie.",
+        "tr": "På bageriet tog hon två croissanter och en baguette, och hon betalade med småpengar."
+      },
+      {
+        "fr": "Au supermarché, l'huile d'olive était trop chère, alors elle n'en a pas acheté.",
+        "tr": "I mataffären var olivoljan för dyr, så hon köpte ingen."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Le repas du 1er janvier",
+    "kind": "Un e-mail",
+    "text": [
+      "Chère Sara, demain, je prépare un repas du Nouvel An avec quelques voisins.",
+      "Tu es invitée, bien sûr ! Le repas est à midi et demi, chez moi, au troisième étage.",
+      "Ce matin, je vais au marché pour faire les courses.",
+      "Il me faut des légumes pour la soupe, du fromage et des fruits.",
+      "Pour le dessert, Paul, le voisin du dessus, apporte une tarte aux pommes.",
+      "Est-ce que tu peux apporter du pain ? Il en faut trois baguettes.",
+      "Ne prends pas de vin : j'en ai déjà acheté deux bouteilles.",
+      "Bonne fin d'année et à demain ! Gisèle Rossi"
+    ],
+    "text_tr": "Nyårsdagens lunch. Kära Sara, i morgon lagar jag en nyårsmåltid med några grannar. Du är förstås bjuden! Måltiden är halv ett, hemma hos mig, på tredje våningen. I förmiddag går jag till marknaden och handlar. Jag behöver grönsaker till soppan, ost och frukt. Till efterrätt tar Paul, grannen ovanför, med sig en äppelpaj. Kan du ta med bröd? Det behövs tre baguetter. Ta inte med vin: jag har redan köpt två flaskor. Gott slut på året och vi ses i morgon! Gisèle Rossi",
+    "questions": [
+      {
+        "q": "Quand est le repas ?",
+        "options": [
+          "Le 31 décembre au soir",
+          "Le 1er janvier à midi et demi",
+          "Le 1er janvier au soir",
+          "Le 2 janvier à midi"
+        ],
+        "answer": 1,
+        "explain": "Mening 1–2: « demain » (= 1 januari) och « à midi et demi » (halv ett)."
+      },
+      {
+        "q": "Où habite Mme Rossi ?",
+        "options": [
+          "Au rez-de-chaussée",
+          "Au premier étage",
+          "Au troisième étage",
+          "Au-dessus de Paul"
+        ],
+        "answer": 2,
+        "explain": "Mening 2: « chez moi, au troisième étage ». Paul är « le voisin du dessus » – han bor ovanför henne."
+      },
+      {
+        "q": "Qu'est-ce que Paul apporte ?",
+        "options": [
+          "Du pain",
+          "Une tarte aux pommes",
+          "Du vin",
+          "De la soupe"
+        ],
+        "answer": 1,
+        "explain": "Mening 5: « Paul … apporte une tarte aux pommes »."
+      },
+      {
+        "q": "Qu'est-ce que Sara doit apporter ?",
+        "options": [
+          "Trois baguettes",
+          "Deux bouteilles de vin",
+          "Du fromage",
+          "Des fruits"
+        ],
+        "answer": 0,
+        "explain": "Mening 6: « Est-ce que tu peux apporter du pain ? Il en faut trois baguettes. »"
+      },
+      {
+        "q": "Pourquoi Sara ne doit pas prendre de vin ?",
+        "options": [
+          "Mme Rossi n'aime pas le vin.",
+          "Le vin est trop cher.",
+          "Mme Rossi en a déjà acheté.",
+          "Il n'y a plus de vin au supermarché."
+        ],
+        "answer": 2,
+        "explain": "Mening 7: « j'en ai déjà acheté deux bouteilles » – en = du vin."
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Antibes : un bain de mer pour le Nouvel An",
+      "title_tr": "Antibes: ett nyårsdopp i havet",
+      "place": "Antibes / Golfe-Juan",
+      "date": "2026-12-27",
+      "lines": [
+        {
+          "fr": "À Antibes, il y a un bain de mer pour le Nouvel An, le vendredi 1er janvier 2027, à partir de 11 heures.",
+          "tr": "I Antibes blir det ett nyårsdopp i havet fredagen den 1 januari 2027, från klockan 11."
+        },
+        {
+          "fr": "Il a lieu à la plage de la Salis, et c'est gratuit.",
+          "tr": "Det äger rum på stranden La Salis, och det är gratis."
+        },
+        {
+          "fr": "L'année dernière, presque 700 personnes sont entrées dans l'eau !",
+          "tr": "Förra året gick nästan 700 personer i vattnet!"
+        },
+        {
+          "fr": "À Golfe-Juan, à côté d'Antibes, il y a aussi un bain à la plage Picasso, avec du vin chaud et du chocolat chaud pour les nageurs.",
+          "tr": "I Golfe-Juan, bredvid Antibes, finns det också ett dopp på stranden Picasso, med glögg och varm choklad till simmarna."
+        }
+      ],
+      "source": {
+        "name": "Mediaterranee",
+        "url": "https://www.mediaterranee.com/2772026-ou-participer-au-bain-du-1er-janvier-en-provence-et-sur-la-cote-dazur.html"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Au stand de fruits et légumes",
+    "situation": "Det är nyårsafton. Sara handlar på marknaden i Antibes hos en försäljerska.",
+    "lines": [
+      {
+        "speaker": "La marchande",
+        "fr": "Bonjour madame ! Qu'est-ce qu'il vous faut ?",
+        "tr": "Hej! Vad behöver du?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Bonjour ! Je voudrais des clémentines, s'il vous plaît.",
+        "tr": "Hej! Jag skulle vilja ha klementiner, tack."
+      },
+      {
+        "speaker": "La marchande",
+        "fr": "Désolée, il n'y en a plus. Mais j'ai des oranges très fraîches.",
+        "tr": "Tyvärr, det finns inga kvar. Men jag har väldigt färska apelsiner."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "D'accord, j'en prends un kilo. Et une livre de tomates.",
+        "tr": "Okej, jag tar ett kilo. Och ett halvkilo tomater."
+      },
+      {
+        "speaker": "La marchande",
+        "fr": "Voilà. Et avec ceci ?",
+        "tr": "Varsågod. Något mer?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Vous avez du fromage de chèvre ?",
+        "tr": "Har du getost?"
+      },
+      {
+        "speaker": "La marchande",
+        "fr": "Non, je n'en ai pas. Allez à la fromagerie, juste en face.",
+        "tr": "Nej, det har jag inte. Gå till ostaffären, precis mittemot."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Merci. Ça fait combien ?",
+        "tr": "Tack. Hur mycket blir det?"
+      },
+      {
+        "speaker": "La marchande",
+        "fr": "Six euros quatre-vingts. Vous avez de la monnaie ?",
+        "tr": "Sex euro och åttio cent. Har du småpengar?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Oui, voilà sept euros. Bonnes fêtes !",
+        "tr": "Ja, här är sju euro. God fortsättning!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 6.8,
+      "fr": "six euros quatre-vingts",
+      "hint": "6,80 € — « quatre-vingts » med s när inget tal följer"
+    },
+    {
+      "n": 3.75,
+      "fr": "trois euros soixante-quinze",
+      "hint": "3,75 € — 75 = 60 + 15"
+    },
+    {
+      "n": 9.99,
+      "fr": "neuf euros quatre-vingt-dix-neuf",
+      "hint": "9,99 € — 99 = 4 × 20 + 19"
+    },
+    {
+      "n": 17.45,
+      "fr": "dix-sept euros quarante-cinq",
+      "hint": "17,45 € — dix-sept = 10 + 7"
+    },
+    {
+      "n": 71.9,
+      "fr": "soixante et onze euros quatre-vingt-dix",
+      "hint": "71,90 € — 71 = 60 + 11 (med « et »); 90 = 4 × 20 + 10"
+    },
+    {
+      "n": 85.6,
+      "fr": "quatre-vingt-cinq euros soixante",
+      "hint": "85,60 € — 85 = 4 × 20 + 5; « vingt » utan s här"
+    },
+    {
+      "n": 12,
+      "fr": "une douzaine (douze)",
+      "hint": "12 st. — une douzaine d'œufs, une douzaine d'huîtres"
+    },
+    {
+      "n": 250,
+      "fr": "deux cent cinquante grammes",
+      "hint": "250 g — « cent » utan s när ett tal följer"
+    },
+    {
+      "n": 500,
+      "fr": "cinq cents grammes (une livre)",
+      "hint": "500 g = une livre; « cents » med s"
+    },
+    {
+      "n": 1500,
+      "fr": "mille cinq cents grammes",
+      "hint": "1 500 g = un kilo et demi; « mille » får aldrig s"
+    },
+    {
+      "n": 2000,
+      "fr": "deux mille grammes (deux kilos)",
+      "hint": "2 000 g — « deux mille », utan s"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "Vad betyder « Et avec ceci ? » i en affär?",
+      "fr": "Et avec ceci ?",
+      "options": [
+        "Något mer?",
+        "Hur mycket kostar det?",
+        "Vill du ha en påse?",
+        "Har du växel?"
+      ],
+      "answer": 0,
+      "explain": "« Et avec ceci ? » = Något mer? Försäljaren frågar om du vill ha något annat. Svar: « Ce sera tout, merci. » (Det var allt, tack.)"
+    },
+    {
+      "type": "vocab",
+      "q": "Vilket ord betyder ”växel, småpengar”?",
+      "options": [
+        "le prix",
+        "la moitié",
+        "la monnaie",
+        "la caisse"
+      ],
+      "answer": 2,
+      "explain": "la monnaie = växel, småpengar. le prix = priset, la moitié = hälften, la caisse = kassan."
+    },
+    {
+      "type": "vocab",
+      "q": "« Une livre de tomates » – hur mycket är det?",
+      "fr": "Une livre de tomates, s'il vous plaît.",
+      "options": [
+        "1 kilo",
+        "500 gram",
+        "250 gram",
+        "454 gram (ett engelskt pund)"
+      ],
+      "answer": 1,
+      "explain": "I Frankrike är « une livre » ett halvkilo = 500 gram. Man hör det ofta på marknaden."
+    },
+    {
+      "type": "vocab",
+      "q": "Fyll i: « Sara s'est bien ___ dans son appartement à Antibes. »",
+      "fr": "Sara s'est bien ___ dans son appartement à Antibes.",
+      "options": [
+        "emménagé",
+        "installée",
+        "installé",
+        "déménagée"
+      ],
+      "answer": 1,
+      "explain": "s'installer är reflexivt → être → participet böjs efter subjektet: Sara (fem.) → installée. « Emménager » är inte reflexivt (Sara a emménagé)."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Je voudrais ___ huile d'olive, s'il vous plaît. »",
+      "fr": "Je voudrais ___ huile d'olive, s'il vous plaît.",
+      "options": [
+        "de l'",
+        "du",
+        "de la",
+        "l'"
+      ],
+      "answer": 0,
+      "explain": "Obestämd mängd → partitiv. « Huile » börjar på vokal → de l'huile."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Désolé, nous n'avons plus ___ crevettes. »",
+      "fr": "Désolé, nous n'avons plus ___ crevettes.",
+      "options": [
+        "des",
+        "de",
+        "les",
+        "du"
+      ],
+      "answer": 1,
+      "explain": "Efter nekande (ne… plus, ne… pas) blir des → de: plus de crevettes."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Je voudrais un kilo ___ pommes de terre. »",
+      "fr": "Je voudrais un kilo ___ pommes de terre.",
+      "options": [
+        "des",
+        "du",
+        "de",
+        "les"
+      ],
+      "answer": 2,
+      "explain": "Efter ett mängdord (un kilo, une livre, une bouteille, beaucoup) står bara de: un kilo de pommes de terre."
+    },
+    {
+      "type": "grammar",
+      "q": "« Des citrons ? Oui, ___ trois. » Välj rätt svar.",
+      "fr": "Des citrons ? Oui, ___ trois.",
+      "options": [
+        "je les prends",
+        "je prends en",
+        "j'en prends des",
+        "j'en prends"
+      ],
+      "answer": 3,
+      "explain": "Med ett tal använder man en, och talet står sist: j'en prends trois. « Les » används för bestämda saker utan tal."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Il y a encore des baguettes ? — Non, il n'y ___ a plus. »",
+      "fr": "Il y a encore des baguettes ? — Non, il n'y ___ a plus.",
+      "options": [
+        "les",
+        "de",
+        "en",
+        "y"
+      ],
+      "answer": 2,
+      "explain": "il y a des baguettes → il y en a; nekande: il n'y en a plus (det finns inga kvar)."
+    },
+    {
+      "type": "grammar",
+      "q": "Vilken mening är rätt? (Jag har köpt två kilo klementiner.)",
+      "options": [
+        "Des clémentines ? J'en ai achetées deux kilos.",
+        "Des clémentines ? J'en ai acheté deux kilos.",
+        "Des clémentines ? J'ai en acheté deux kilos.",
+        "Des clémentines ? Je les ai acheté deux kilos."
+      ],
+      "answer": 1,
+      "explain": "En står före avoir, och med en böjs participet inte: j'en ai acheté (inget -es)."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « Un sac ? Non merci, je n'___ besoin. »",
+      "fr": "Un sac ? Non merci, je n'___ besoin.",
+      "options": [
+        "ai pas en",
+        "en ai pas",
+        "y ai pas",
+        "ai pas de"
+      ],
+      "answer": 1,
+      "explain": "avoir besoin de + sak → en. Nekande: ne + en + verb + pas → je n'en ai pas besoin."
+    },
+    {
+      "type": "grammar",
+      "q": "Fyll i: « J'adore ___ fromage de chèvre ! »",
+      "fr": "J'adore ___ fromage de chèvre !",
+      "options": [
+        "du",
+        "de",
+        "le",
+        "en"
+      ],
+      "answer": 2,
+      "explain": "Efter aimer / adorer / détester talar man om saken i allmänhet → le / la / les: j'adore le fromage. Men: j'achète du fromage (en mängd)."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: varför köpte Sara inga klementiner?",
+      "options": [
+        "De var för dyra.",
+        "Hon glömde dem.",
+        "De var inte mogna.",
+        "Det fanns inga kvar."
+      ],
+      "answer": 3,
+      "explain": "Mening 2: « il n'y avait plus de clémentines » – det fanns inga kvar."
+    },
+    {
+      "type": "reading",
+      "q": "Läsetexten: hur mycket räkor tog Sara?",
+      "options": [
+        "300 gram",
+        "500 gram",
+        "ett kilo",
+        "en livre"
+      ],
+      "answer": 0,
+      "explain": "Mening 3: « elle en a pris 300 grammes » (en = des crevettes)."
+    },
+    {
+      "type": "reading",
+      "q": "Nyheten: var är nyårsdoppet i Antibes?",
+      "options": [
+        "I hamnen",
+        "På stranden Picasso",
+        "På stranden La Salis",
+        "I Nice"
+      ],
+      "answer": 2,
+      "explain": "« Il a lieu à la plage de la Salis ». Stranden Picasso ligger i Golfe-Juan."
+    },
+    {
+      "type": "conversation",
+      "q": "Dialogen: varför köper Sara apelsiner?",
+      "options": [
+        "Det finns inga klementiner kvar.",
+        "Apelsinerna är på extrapris.",
+        "Hon behöver dem till en paj.",
+        "Försäljerskan ger henne dem gratis."
+      ],
+      "answer": 0,
+      "explain": "Försäljerskan: « Désolée, il n'y en a plus » (en = des clémentines). Hon föreslår apelsiner i stället."
+    },
+    {
+      "type": "conversation",
+      "q": "Dialogen: var kan Sara köpa getost?",
+      "options": [
+        "Hos samma försäljerska",
+        "På ostaffären mittemot",
+        "I mataffären",
+        "Hos fiskhandlaren"
+      ],
+      "answer": 1,
+      "explain": "« Allez à la fromagerie, juste en face. » – ostaffären precis mittemot."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna: vilket pris hör du?",
+      "fr": "six euros quatre-vingts",
+      "listen": true,
+      "options": [
+        "6,20 €",
+        "86 €",
+        "6,90 €",
+        "6,80 €"
+      ],
+      "answer": 3,
+      "explain": "six euros = 6 €, quatre-vingts = 4 × 20 = 80 → 6,80 €. 90 skulle vara « quatre-vingt-dix »."
+    },
+    {
+      "type": "numbers",
+      "q": "Lyssna: vilket pris hör du?",
+      "fr": "soixante et onze euros quatre-vingt-dix",
+      "listen": true,
+      "options": [
+        "61,90 €",
+        "71,90 €",
+        "71,10 €",
+        "91,70 €"
+      ],
+      "answer": 1,
+      "explain": "soixante et onze = 60 + 11 = 71; quatre-vingt-dix = 4 × 20 + 10 = 90 → 71,90 €."
+    },
+    {
+      "type": "numbers",
+      "q": "Hur skriver man 500 g på franska?",
+      "options": [
+        "cinq cents grammes",
+        "cinq cent grammes",
+        "cinq-cent grammes"
+      ],
+      "answer": 0,
+      "explain": "« Cents » får s när inget tal följer: cinq cents. Men: cinq cent cinquante (550). 500 g = une livre."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

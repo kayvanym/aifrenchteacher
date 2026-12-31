@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 21 — 2026-12-31 — Révision : le marché et les courses (Review: market and shopping)
+- **Type:** review day
+- **Week / curriculum:** Week 3 — partitive + *en* review: *du/de la/de l'/des*, *de* after negation and quantities, *le/la/les* after aimer/adorer, *en* with numbers/quantities, *il n'y en a plus / il en faut*, *en* + passé composé (no agreement), *avoir besoin de → en* (+ reflexive → être + agreement) — numbers: prices with cents (3,75 € – 85,60 €, incl. 71/80/85/90/99) + weights (250 g – 2 000 g, *une livre*, *une douzaine*)
+- **New words (0):** — (review day)
+- **Reviewed (14):** le marchand / la marchande, frais / fraîche, la bouteille, ne… plus, la monnaie, une livre (de), Et avec ceci ?, il faut…, cher / chère, avoir besoin de, emménager, s'installer, le gardien / la gardienne, la pharmacie
+- **Page:** days/2026-12-31.html (20 quiz questions: 4 vocab, 8 grammar, 3 reading incl. 1 news, 2 conversation, 3 numbers; help language: Swedish; comprehension: an e-mail from Mme Rossi — invitation to a New Year's Day lunch; 1 news item: Antibes New Year's sea swim at la Salis beach on 1 Jan from 11:00, free, ~700 swimmers last year + Golfe-Juan swim at plage Picasso (Mediaterranee, 27 Dec))
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–20. Quiz also practises recurring mistakes: reflexive → être + agreement (*Sara s'est installée*, Q4), *de* after negation (Q6, watch_out).
+- **Notes / next time:** Week 4 starts Day 22: Les démarches : banque, poste, mairie — polite requests (*je voudrais*, *pourriez-vous*), phone numbers and postcodes (06 / 06600 Antibes). Still overdue: Day-5/6 and voice-lesson words (la porte d'entrée, le digicode, l'interphone, le badge, la banque, se reposer…) — *la banque* fits week 4 well; keep reviewing the oldest.
+
 ## Day 20 — 2026-12-30 — À la caisse : j'en ai besoin ! (At the checkout: I need it!)
 - **Type:** daily page
 - **Week / curriculum:** Week 3 — partitive step 6: pronoun *en* replacing *de* + thing after *avoir besoin de*, *avoir envie de*, *parler de* (*j'en ai besoin*, *je n'en ai pas besoin*, *je vais en avoir besoin*; not for people → *d'elle*) — numbers: prices with cents (2,99 € – 96,40 €, incl. 71/84/90/96/99) + weights (350 g, 1 200 g)

@@ -5,12 +5,8 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
-| s'installer | to settle in | installera sig | مستقر شدن | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
-| le gardien / la gardienne | caretaker | fastighetsskötare | سرایدار | 2 | 2026-11-24 | 2026-11-27 | 2026-11-30 |
 | se reposer | to rest | vila sig | استراحت کردن | 1 | 2026-11-25 | 2026-11-29 | 2026-11-30 |
 | le rendez-vous | appointment | tid, möte | وقت (ملاقات)، قرار | 2 | 2026-11-26 | 2026-11-27 | 2026-11-30 |
-| la pharmacie | pharmacy | apotek | داروخانه | 1 | 2026-11-27 | 2026-11-29 | 2026-11-30 |
 | la porte d'entrée | front door | ytterdörr, entrédörr | در ورودی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | fermer à clé | to lock | låsa | قفل کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le digicode | door code keypad | portkodlås | صفحه‌کلید رمز در | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
@@ -121,14 +117,12 @@ Keep the table sorted by *Next review* (earliest first).
 | au coin de | at the corner of | i hörnet av | سرِ نبشِ | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | se perdre | to get lost | gå vilse | گم شدن | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
 | en espèces | in cash | kontant | نقدی | 2 | 2026-11-27 | 2026-12-23 | 2026-12-26 |
-| le marchand / la marchande | stallholder, seller | försäljare, handlare | فروشنده | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | les légumes (m) | vegetables | grönsaker | سبزیجات | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | les fruits (m) | fruit | frukt | میوه‌ها | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | le fromage | cheese | ost | پنیر | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | l'huile d'olive (f) | olive oil | olivolja | روغن زیتون | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | le miel | honey | honung | عسل | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | le panier | basket | korg | سبد | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
-| frais / fraîche | fresh | färsk | تازه | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | mûr / mûre | ripe | mogen | رسیده | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | goûter | to taste, to try (food) | smaka | چشیدن، مزه کردن | 1 | 2026-12-25 | 2026-12-25 | 2026-12-26 |
 | l'indice (m) | clue, hint; index (figure) | ledtråd; index | سرنخ، شاخص | 2 | 2026-11-27 | 2026-12-24 | 2026-12-27 |
@@ -150,12 +144,10 @@ Keep the table sorted by *Next review* (earliest first).
 | le lait | milk | mjölk | شیر | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | le beurre | butter | smör | کره | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | l'œuf (m) / les œufs | egg / eggs | ägg | تخم‌مرغ | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
-| la bouteille | bottle | flaska | بطری | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | le paquet | packet, pack | paket | بسته | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | le pot | jar, pot (honey, yoghurt) | burk | شیشه، ظرف (عسل، ماست) | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | la tranche | slice | skiva | برش، ورقه | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | une douzaine (de) | a dozen | ett dussin | یک دوجین، دوازده تا | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
-| ne… plus | no more, not any more | inte längre, inte mer | دیگر … نه | 1 | 2026-12-26 | 2026-12-26 | 2026-12-27 |
 | le marché | market | marknad, torghandel | بازار | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
 | le supermarché | supermarket | stormarknad, mataffär | سوپرمارکت | 2 | 2026-11-28 | 2026-12-25 | 2026-12-28 |
 | combien coûte… ? / ça coûte… | how much does … cost? / it costs… | hur mycket kostar…? / det kostar… | … چند است؟ / قیمتش … است | 2 | 2026-11-29 | 2026-12-25 | 2026-12-28 |
@@ -166,7 +158,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le morceau | piece | bit | تکه | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
 | la moitié | half | hälften | نصف، نیمه | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
 | entier / entière | whole | hel | کامل، درسته | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
-| la monnaie | change (money given back); coins | växel, växelpengar | پول خرد، باقی پول | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
 | peser | to weigh | väga | وزن کردن | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
 | il reste… / il en reste… | there is / there are … left | det finns … kvar | … باقی مانده است | 1 | 2026-12-27 | 2026-12-27 | 2026-12-28 |
 | le port | harbour, port | hamn | بندر، اسکله | 2 | 2026-11-28 | 2026-12-26 | 2026-12-29 |
@@ -180,8 +171,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le citron | lemon | citron | لیمو | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
 | la clémentine | clementine | klementin | نارنگی (کلمانتین) | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
 | le fromage de chèvre | goat's cheese | getost | پنیر بز | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
-| une livre (de) | half a kilo, 500 g (of) | ett halvt kilo (500 g) | نیم کیلو (۵۰۰ گرم) | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
-| Et avec ceci ? | Anything else? (seller asks) | Något mer? (säljaren frågar) | چیز دیگری هم می‌خواهید؟ | 1 | 2026-12-28 | 2026-12-28 | 2026-12-29 |
 | l'ascenseur (m) | lift / elevator | hiss | آسانسور | 2 | 2026-11-24 | 2026-12-27 | 2026-12-30 |
 | la vieille ville | old town | gamla stan | شهر قدیمی، بافت قدیم | 2 | 2026-11-28 | 2026-12-27 | 2026-12-30 |
 | le poissonnier / la poissonnière | fishmonger | fiskhandlare | ماهی‌فروش | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
@@ -192,7 +181,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le chariot | shopping trolley | kundvagn | چرخ‌دستی خرید | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
 | la caisse | checkout, till | kassa | صندوق (جای پرداخت) | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
 | le sac | bag | påse, väska | کیسه، ساک | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
-| il faut… (il en faut, il me faut) | you need…, it is necessary to… | man behöver…, det behövs… | … لازم است؛ باید … | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
 | suffire (ça suffit) | to be enough (that's enough) | räcka (det räcker) | کافی بودن (کافی است) | 1 | 2026-12-29 | 2026-12-29 | 2026-12-30 |
 | la plage | beach | strand | ساحل | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | les remparts (m) | city walls, ramparts | stadsmurar | باروهای شهر | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
@@ -200,7 +188,6 @@ Keep the table sorted by *Next review* (earliest first).
 | lentement | slowly | långsamt | آهسته | 2 | 2026-11-28 | 2026-12-28 | 2026-12-31 |
 | la semaine prochaine | next week | nästa vecka | هفتهٔ آینده | 3 | 2026-11-27 | 2026-12-24 | 2026-12-31 |
 | le prix | price | pris | قیمت | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
-| cher / chère | expensive | dyr | گران | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | la promotion (en promo) | special offer (on offer) | erbjudande, extrapris | حراج، تخفیف ویژه | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | payer | to pay | betala | پرداختن، پول دادن | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | la carte bancaire | bank card | bankkort | کارت بانکی | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
@@ -208,7 +195,6 @@ Keep the table sorted by *Next review* (earliest first).
 | le code | PIN, code | pinkod, kod | رمز، کد | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | le ticket de caisse | receipt | kvitto | رسید خرید | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | la carte de fidélité | loyalty card | stamkundskort | کارت مشتری وفادار | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
-| avoir besoin de (j'en ai besoin) | to need (I need it) | behöva (jag behöver det) | نیاز داشتن (به آن نیاز دارم) | 1 | 2026-12-30 | 2026-12-30 | 2026-12-31 |
 | se baigner | to swim, bathe (in the sea) | bada | شنا کردن، آب‌تنی کردن | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
 | se coucher | to go to bed | gå och lägga sig | به رختخواب رفتن، خوابیدن | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
 | le coucher de soleil | sunset | solnedgång | غروب آفتاب | 2 | 2026-11-28 | 2026-12-29 | 2027-01-01 |
@@ -218,6 +204,20 @@ Keep the table sorted by *Next review* (earliest first).
 | devant | in front of | framför | جلوی | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
 | libre | free (available, not taken) | ledig | آزاد، خالی | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
 | le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |
+| la pharmacie | pharmacy | apotek | داروخانه | 2 | 2026-11-27 | 2026-12-31 | 2027-01-03 |
+| le marchand / la marchande | stallholder, seller | försäljare, handlare | فروشنده | 2 | 2026-12-25 | 2026-12-31 | 2027-01-03 |
+| frais / fraîche | fresh | färsk | تازه | 2 | 2026-12-25 | 2026-12-31 | 2027-01-03 |
+| la bouteille | bottle | flaska | بطری | 2 | 2026-12-26 | 2026-12-31 | 2027-01-03 |
+| ne… plus | no more, not any more | inte längre, inte mer | دیگر … نه | 2 | 2026-12-26 | 2026-12-31 | 2027-01-03 |
+| la monnaie | change (money given back); coins | växel, växelpengar | پول خرد، باقی پول | 2 | 2026-12-27 | 2026-12-31 | 2027-01-03 |
+| une livre (de) | half a kilo, 500 g (of) | ett halvt kilo (500 g) | نیم کیلو (۵۰۰ گرم) | 2 | 2026-12-28 | 2026-12-31 | 2027-01-03 |
+| Et avec ceci ? | Anything else? (seller asks) | Något mer? (säljaren frågar) | چیز دیگری هم می‌خواهید؟ | 2 | 2026-12-28 | 2026-12-31 | 2027-01-03 |
+| il faut… (il en faut, il me faut) | you need…, it is necessary to… | man behöver…, det behövs… | … لازم است؛ باید … | 2 | 2026-12-29 | 2026-12-31 | 2027-01-03 |
+| cher / chère | expensive | dyr | گران | 2 | 2026-12-30 | 2026-12-31 | 2027-01-03 |
+| avoir besoin de (j'en ai besoin) | to need (I need it) | behöva (jag behöver det) | نیاز داشتن (به آن نیاز دارم) | 2 | 2026-12-30 | 2026-12-31 | 2027-01-03 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 3 | 2026-11-24 | 2026-12-29 | 2027-01-05 |
+| emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 3 | 2026-11-24 | 2026-12-31 | 2027-01-07 |
+| s'installer | to settle in | installera sig | مستقر شدن | 3 | 2026-11-24 | 2026-12-31 | 2027-01-07 |
+| le gardien / la gardienne | caretaker | fastighetsskötare | سرایدار | 3 | 2026-11-24 | 2026-12-31 | 2027-01-07 |

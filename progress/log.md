@@ -2,6 +2,15 @@
 
 Newest entry first. Format: see CLAUDE.md §4.
 
+## Day 22 — 2027-01-01 — À la banque : je voudrais ouvrir un compte (At the bank: I'd like to open an account)
+- **Type:** daily page
+- **Week / curriculum:** Week 4 — polite requests step 1: *je voudrais / j'aimerais* + noun or infinitive (vs direct *je veux*), conditional of *vouloir* (voudrais… voudraient), reflexive pronoun after *je voudrais* (*je voudrais me reposer*) — numbers: phone numbers read in pairs (04 93 12 34 56; 12–97 incl. 61/71/78/80/93/97) + postcodes (06600 Antibes, 06160 Juan-les-Pins)
+- **New words (10):** le compte (bancaire), ouvrir un compte, le conseiller / la conseillère, le guichet, la pièce d'identité, le justificatif de domicile, le RIB, le distributeur (de billets), retirer (de l'argent), le virement
+- **Reviewed (4):** la banque, le rendez-vous, la porte d'entrée, se reposer
+- **Page:** days/2027-01-01.html (17 quiz questions: 4 vocab, 6 grammar, 3 reading incl. 1 news, 2 conversation, 2 numbers; help language: English; comprehension: an e-mail from the bank confirming an appointment + documents to bring; 2 news items: La Poste prices +6.73% on 1 Jan, lettre verte 1,52 € → 1,67 €; winter sales 6 Jan – 9 Feb 2027, one week longer (info.gouv.fr, 28 Dec) — no local Antibes/Nice news found for the last days)
+- **Results:** no new feedback (no open issues; nothing new in feedback.md). No results yet for Days 7–21. Quiz also practises recurring mistakes: *je voudrais se…* → *me* (Q8, watch_out), reflexive → être + agreement (*Sara s'est renseignée*, Q10).
+- **Notes / next time:** Day 23: *pourriez-vous / pouvez-vous* + infinitive, *est-ce que je pourrais…?* — at the post office (stamps, parcels, *le recommandé*), spelling out a phone number. Still overdue: fermer à clé, le digicode, l'interphone, le badge, asseyez-vous, gentil, d'où… — keep reviewing the oldest.
+
 ## Day 21 — 2026-12-31 — Révision : le marché et les courses (Review: market and shopping)
 - **Type:** review day
 - **Week / curriculum:** Week 3 — partitive + *en* review: *du/de la/de l'/des*, *de* after negation and quantities, *le/la/les* after aimer/adorer, *en* with numbers/quantities, *il n'y en a plus / il en faut*, *en* + passé composé (no agreement), *avoir besoin de → en* (+ reflexive → être + agreement) — numbers: prices with cents (3,75 € – 85,60 €, incl. 71/80/85/90/99) + weights (250 g – 2 000 g, *une livre*, *une douzaine*)

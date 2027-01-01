@@ -5,14 +5,10 @@ Keep the table sorted by *Next review* (earliest first).
 
 | French | English | Svenska | فارسی | Box | First seen | Last review | Next review |
 |--------|---------|---------|-------|-----|------------|-------------|-------------|
-| se reposer | to rest | vila sig | استراحت کردن | 1 | 2026-11-25 | 2026-11-29 | 2026-11-30 |
-| le rendez-vous | appointment | tid, möte | وقت (ملاقات)، قرار | 2 | 2026-11-26 | 2026-11-27 | 2026-11-30 |
-| la porte d'entrée | front door | ytterdörr, entrédörr | در ورودی | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | fermer à clé | to lock | låsa | قفل کردن | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le digicode | door code keypad | portkodlås | صفحه‌کلید رمز در | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | l'interphone (m) | intercom | porttelefon | آیفون | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | le badge | key fob, access badge | tagg, passerbricka | کارت یا جاکلیدی ورود | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
-| la banque | bank | bank | بانک | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | asseyez-vous | sit down (polite) | sätt er | بفرمایید بنشینید | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | gentil / gentille | kind, nice | snäll | مهربان | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
 | d'où | from where | varifrån | از کجا | 1 | 2026-11-29 | 2026-11-29 | 2026-11-30 |
@@ -204,6 +200,16 @@ Keep the table sorted by *Next review* (earliest first).
 | devant | in front of | framför | جلوی | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
 | libre | free (available, not taken) | ledig | آزاد، خالی | 2 | 2026-11-29 | 2026-12-30 | 2027-01-02 |
 | le quartier | neighbourhood | kvarter, område | محله | 3 | 2026-11-24 | 2026-12-26 | 2027-01-02 |
+| le compte (bancaire) | (bank) account | (bank)konto | حساب (بانکی) | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| ouvrir un compte | to open an account | öppna ett konto | حساب باز کردن | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| le conseiller / la conseillère | (bank) adviser | rådgivare | مشاور (بانک) | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| le guichet | counter, window (bank, post office) | disk, lucka | باجه | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| la pièce d'identité | ID (passport, ID card) | id-handling | مدرک شناسایی | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| le justificatif de domicile | proof of address | adressbevis | مدرک اثبات محل سکونت | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| le RIB | bank details (IBAN document) | bankuppgifter (IBAN) | مشخصات حساب بانکی (شبا) | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| le distributeur (de billets) | cash machine, ATM | bankomat, uttagsautomat | دستگاه خودپرداز | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| retirer (de l'argent) | to withdraw (money) | ta ut (pengar) | برداشت کردن (پول) | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
+| le virement | bank transfer | banköverföring | انتقال وجه، حواله | 1 | 2027-01-01 | 2027-01-01 | 2027-01-02 |
 | la pharmacie | pharmacy | apotek | داروخانه | 2 | 2026-11-27 | 2026-12-31 | 2027-01-03 |
 | le marchand / la marchande | stallholder, seller | försäljare, handlare | فروشنده | 2 | 2026-12-25 | 2026-12-31 | 2027-01-03 |
 | frais / fraîche | fresh | färsk | تازه | 2 | 2026-12-25 | 2026-12-31 | 2027-01-03 |
@@ -217,7 +223,11 @@ Keep the table sorted by *Next review* (earliest first).
 | avoir besoin de (j'en ai besoin) | to need (I need it) | behöva (jag behöver det) | نیاز داشتن (به آن نیاز دارم) | 2 | 2026-12-30 | 2026-12-31 | 2027-01-03 |
 | les charges (f) | service charges | avgifter | هزینه‌های مشترک ساختمان (شارژ) | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
 | le syndic | building management company | förvaltare | شرکت مدیریت ساختمان | 3 | 2026-11-24 | 2026-12-27 | 2027-01-03 |
+| se reposer | to rest | vila sig | استراحت کردن | 2 | 2026-11-25 | 2027-01-01 | 2027-01-04 |
+| la porte d'entrée | front door | ytterdörr, entrédörr | در ورودی | 2 | 2026-11-29 | 2027-01-01 | 2027-01-04 |
+| la banque | bank | bank | بانک | 2 | 2026-11-29 | 2027-01-01 | 2027-01-04 |
 | le déménagement | the move (moving house) | flytten | اسباب‌کشی | 3 | 2026-11-24 | 2026-12-29 | 2027-01-05 |
 | emménager | to move in | flytta in | به خانهٔ جدید نقل مکان کردن | 3 | 2026-11-24 | 2026-12-31 | 2027-01-07 |
 | s'installer | to settle in | installera sig | مستقر شدن | 3 | 2026-11-24 | 2026-12-31 | 2027-01-07 |
 | le gardien / la gardienne | caretaker | fastighetsskötare | سرایدار | 3 | 2026-11-24 | 2026-12-31 | 2027-01-07 |
+| le rendez-vous | appointment | tid, möte | وقت (ملاقات)، قرار | 3 | 2026-11-26 | 2027-01-01 | 2027-01-08 |

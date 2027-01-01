@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon de français</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<script>
+/* ==========================================================================
+   LESSON DATA — the teacher replaces ONLY the object between the markers.
+   All texts for the learner (tr, intro, rules, notes, quiz questions, explanations)
+   are written in ONE help language, given in `lang`.
+   Schema:
+   {
+     day: Number, date: "YYYY-MM-DD", week: Number,
+     lang: "en" | "sv" | "fa",                        // today's help language (chosen at random)
+     theme: { fr: String, tr: String },
+     words: [ { fr, tr, example, example_tr, review?: true } ],        // 10–14 items
+     grammar: {
+       title: String,                                 // in French, e.g. "Le passé composé : avoir ou être ?"
+       intro: String,                                 // 1–2 sentences: what it is, when to use it
+       rules: [String],                               // 2–5 short rules, each with a French mini-example
+       table?: { caption?: String, headers: [String], rows: [[String]] },  // conjugation/forms (French)
+       examples: [ { fr, tr, note? } ],               // 3–5 example sentences; note = why (short)
+       watch_out?: { wrong, right, why }              // one typical mistake (French wrong/right)
+     },
+     reading: { title: String, lines: [ { fr, tr } ] },                 // exactly 5 short sentences
+     comprehension: {                                                   // reading comprehension
+       title: String,                                 // French title
+       kind: String,                                  // e.g. "Petite histoire", "Le saviez-vous ?", "Un e-mail", "Une annonce"
+       text: [String],                                // 6–10 simple French sentences
+       text_tr: String,                               // full translation (help language), hidden until clicked
+       questions: [ { q, options, answer, explain } ] // 4–5 questions: q + options in simple French, explain in help language
+     },
+     news: [ {                                                          // 1–3 REAL news items (or [] if none found)
+       title: String, title_tr: String,               // French headline + translation
+       place: String, date?: "YYYY-MM-DD",            // e.g. "Nice", "Antibes", "France"
+       lines: [ { fr, tr } ],                         // 2–4 simple French sentences, own words
+       source: { name: String, url: String }          // where the news comes from
+     } ],
+     conversation: { title: String, situation: String,
+                     lines: [ { speaker, fr, tr } ] },                  // 6–10 lines
+     numbers: [ { n: Number, fr: String, hint: String } ],              // 8–12 items
+     quiz: [ {                                                          // 10–20 questions
+       type: "vocab" | "grammar" | "reading" | "conversation" | "numbers",
+       q: String,              // the question (help language)
+       fr?: String,            // optional French sentence shown with a 🔊 button
+       listen?: true,          // if true, fr is NOT shown — only played (listening question)
+       options: [String],      // 3–4 options
+       answer: Number,         // index of the correct option in `options` (0-based)
+       explain: String         // short explanation (help language)
+     } ]
+   }
+   ========================================================================== */
+const LESSON = /*LESSON_DATA_START*/{
+  "day": 22,
+  "date": "2027-01-01",
+  "week": 4,
+  "lang": "en",
+  "theme": {
+    "fr": "À la banque : je voudrais ouvrir un compte",
+    "tr": "At the bank: I'd like to open an account"
+  },
+  "words": [
+    {
+      "fr": "le compte (bancaire)",
+      "tr": "(bank) account",
+      "example": "J'ai un compte dans une banque suédoise.",
+      "example_tr": "I have an account at a Swedish bank."
+    },
+    {
+      "fr": "ouvrir un compte",
+      "tr": "to open an account",
+      "example": "Je voudrais ouvrir un compte à Antibes.",
+      "example_tr": "I'd like to open an account in Antibes."
+    },
+    {
+      "fr": "le conseiller / la conseillère",
+      "tr": "(bank) adviser",
+      "example": "La conseillère s'appelle Mme Garcia.",
+      "example_tr": "The adviser is called Mrs Garcia."
+    },
+    {
+      "fr": "le guichet",
+      "tr": "counter, window (in a bank, post office…)",
+      "example": "Il y a beaucoup de monde au guichet.",
+      "example_tr": "There are a lot of people at the counter."
+    },
+    {
+      "fr": "la pièce d'identité",
+      "tr": "ID (passport, ID card)",
+      "example": "Vous avez une pièce d'identité, s'il vous plaît ?",
+      "example_tr": "Do you have some ID, please?"
+    },
+    {
+      "fr": "le justificatif de domicile",
+      "tr": "proof of address (e.g. a bill)",
+      "example": "Une facture d'électricité, c'est un justificatif de domicile.",
+      "example_tr": "An electricity bill is a proof of address."
+    },
+    {
+      "fr": "le RIB",
+      "tr": "bank details (IBAN document)",
+      "example": "Le syndic me demande mon RIB.",
+      "example_tr": "The syndic is asking me for my bank details."
+    },
+    {
+      "fr": "le distributeur (de billets)",
+      "tr": "cash machine, ATM",
+      "example": "Il y a un distributeur devant la poste.",
+      "example_tr": "There's a cash machine in front of the post office."
+    },
+    {
+      "fr": "retirer (de l'argent)",
+      "tr": "to withdraw (money)",
+      "example": "Je voudrais retirer cent euros.",
+      "example_tr": "I'd like to withdraw a hundred euros."
+    },
+    {
+      "fr": "le virement",
+      "tr": "bank transfer",
+      "example": "J'ai payé les charges par virement.",
+      "example_tr": "I paid the service charges by bank transfer."
+    },
+    {
+      "fr": "la banque",
+      "tr": "bank",
+      "example": "La banque est fermée le 1er janvier.",
+      "example_tr": "The bank is closed on 1 January.",
+      "review": true
+    },
+    {
+      "fr": "le rendez-vous",
+      "tr": "appointment",
+      "example": "J'ai rendez-vous avec la conseillère mardi à dix heures.",
+      "example_tr": "I have an appointment with the adviser on Tuesday at ten.",
+      "review": true
+    },
+    {
+      "fr": "la porte d'entrée",
+      "tr": "front door, entrance door",
+      "example": "La porte d'entrée de la banque est à gauche.",
+      "example_tr": "The bank's entrance door is on the left.",
+      "review": true
+    },
+    {
+      "fr": "se reposer",
+      "tr": "to rest",
+      "example": "Aujourd'hui, c'est férié : je voudrais me reposer.",
+      "example_tr": "Today is a public holiday: I'd like to rest.",
+      "review": true
+    }
+  ],
+  "grammar": {
+    "title": "Demander poliment : « je voudrais » et « j'aimerais »",
+    "intro": "To ask for something politely in a bank, a shop or an office, the French don't say « je veux » (I want) — it sounds too direct. They say « je voudrais » or « j'aimerais » (I would like), followed by a noun or an infinitive.",
+    "rules": [
+      "je voudrais + noun: « Je voudrais un rendez-vous, s'il vous plaît. »",
+      "je voudrais + infinitive: « Je voudrais ouvrir un compte. » (the second verb stays in the infinitive)",
+      "j'aimerais = the same meaning, a little softer: « J'aimerais parler à une conseillère. »",
+      "« je veux » is for your own decisions, not for requests to strangers: « Je veux apprendre le français. » is fine; « Je veux un RIB. » at the counter sounds rude.",
+      "With a reflexive verb, the pronoun matches the subject: « Je voudrais me reposer. » / « Nous voudrions nous renseigner. »"
+    ],
+    "table": {
+      "caption": "vouloir: direct (present) vs polite (conditional)",
+      "headers": [
+        "",
+        "direct (présent)",
+        "polite (conditionnel)"
+      ],
+      "rows": [
+        [
+          "je",
+          "veux",
+          "voudrais"
+        ],
+        [
+          "tu",
+          "veux",
+          "voudrais"
+        ],
+        [
+          "il / elle",
+          "veut",
+          "voudrait"
+        ],
+        [
+          "nous",
+          "voulons",
+          "voudrions"
+        ],
+        [
+          "vous",
+          "voulez",
+          "voudriez"
+        ],
+        [
+          "ils / elles",
+          "veulent",
+          "voudraient"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "fr": "Bonjour, je voudrais ouvrir un compte, s'il vous plaît.",
+        "tr": "Hello, I'd like to open an account, please.",
+        "note": "voudrais + infinitive (ouvrir)"
+      },
+      {
+        "fr": "J'aimerais prendre rendez-vous avec un conseiller.",
+        "tr": "I'd like to make an appointment with an adviser.",
+        "note": "aimerais = softer « I'd like »"
+      },
+      {
+        "fr": "Nous voudrions payer les charges par virement.",
+        "tr": "We would like to pay the service charges by bank transfer.",
+        "note": "nous → voudrions"
+      },
+      {
+        "fr": "Vous voudriez un café ?",
+        "tr": "Would you like a coffee?",
+        "note": "offering politely → vous voudriez"
+      },
+      {
+        "fr": "Je voudrais me renseigner sur les cartes bancaires.",
+        "tr": "I'd like some information about bank cards.",
+        "note": "je … me (reflexive pronoun matches je)"
+      }
+    ],
+    "watch_out": {
+      "wrong": "Je voudrais se renseigner.",
+      "right": "Je voudrais me renseigner.",
+      "why": "After « je voudrais », a reflexive verb takes « me », not « se »: je … me, nous … nous, vous … vous."
+    }
+  },
+  "reading": {
+    "title": "Un compte à Antibes",
+    "lines": [
+      {
+        "fr": "Sara voudrait ouvrir un compte dans une banque d'Antibes.",
+        "tr": "Sara would like to open an account at a bank in Antibes."
+      },
+      {
+        "fr": "Elle a besoin d'un RIB français pour payer les charges au syndic.",
+        "tr": "She needs French bank details to pay the service charges to the syndic."
+      },
+      {
+        "fr": "Au guichet, elle dit : « Bonjour, j'aimerais prendre rendez-vous avec un conseiller. »",
+        "tr": "At the counter she says: \"Hello, I'd like to make an appointment with an adviser.\""
+      },
+      {
+        "fr": "L'employé lui donne un rendez-vous pour mardi à dix heures.",
+        "tr": "The employee gives her an appointment for Tuesday at ten o'clock."
+      },
+      {
+        "fr": "Pour le rendez-vous, elle doit apporter une pièce d'identité et un justificatif de domicile.",
+        "tr": "For the appointment she has to bring ID and a proof of address."
+      }
+    ]
+  },
+  "comprehension": {
+    "title": "Confirmation de votre rendez-vous",
+    "kind": "Un e-mail",
+    "text": [
+      "Objet : Confirmation de votre rendez-vous",
+      "Madame, nous confirmons votre rendez-vous du mardi 5 janvier à 10 h avec Mme Garcia, conseillère.",
+      "Le rendez-vous a lieu à l'agence d'Antibes, 12 boulevard Albert-Ier.",
+      "Il dure environ quarante-cinq minutes.",
+      "Pour ouvrir votre compte, merci d'apporter une pièce d'identité et un justificatif de domicile de moins de trois mois.",
+      "Une facture d'électricité ou d'internet, par exemple, est acceptée.",
+      "Si vous ne pouvez pas venir, merci de nous prévenir au 04 93 12 34 56.",
+      "L'agence est fermée le samedi après-midi et le dimanche.",
+      "Cordialement, votre agence"
+    ],
+    "text_tr": "Subject: Confirmation of your appointment. Madam, we confirm your appointment on Tuesday 5 January at 10 a.m. with Mrs Garcia, adviser. The appointment takes place at the Antibes branch, 12 boulevard Albert-Ier. It lasts about forty-five minutes. To open your account, please bring ID and a proof of address less than three months old. An electricity or internet bill, for example, is accepted. If you cannot come, please let us know on 04 93 12 34 56. The branch is closed on Saturday afternoons and on Sundays. Kind regards, your branch.",
+    "questions": [
+      {
+        "q": "Le rendez-vous est quel jour ?",
+        "options": [
+          "mardi 5 janvier",
+          "samedi 9 janvier",
+          "mardi 12 janvier",
+          "lundi 4 janvier"
+        ],
+        "answer": 0,
+        "explain": "Sentence 2: « votre rendez-vous du mardi 5 janvier à 10 h »."
+      },
+      {
+        "q": "Combien de temps dure le rendez-vous ?",
+        "options": [
+          "un quart d'heure",
+          "une demi-heure",
+          "environ quarante-cinq minutes",
+          "deux heures"
+        ],
+        "answer": 2,
+        "explain": "Sentence 4: « Il dure environ quarante-cinq minutes. »"
+      },
+      {
+        "q": "Quel document est accepté comme justificatif de domicile ?",
+        "options": [
+          "une carte de fidélité",
+          "un passeport",
+          "une facture d'internet",
+          "un ticket de caisse"
+        ],
+        "answer": 2,
+        "explain": "Sentence 6: « Une facture d'électricité ou d'internet, par exemple, est acceptée. »"
+      },
+      {
+        "q": "Qu'est-ce qu'il faut faire si on ne peut pas venir ?",
+        "options": [
+          "aller au guichet samedi après-midi",
+          "rien",
+          "envoyer un courrier",
+          "téléphoner à l'agence"
+        ],
+        "answer": 3,
+        "explain": "Sentence 7: « merci de nous prévenir au 04 93 12 34 56 » — call the branch (prévenir = let someone know)."
+      },
+      {
+        "q": "Quand est-ce que l'agence est fermée ?",
+        "options": [
+          "le samedi après-midi et le dimanche",
+          "tous les après-midi",
+          "le mardi",
+          "le lundi matin"
+        ],
+        "answer": 0,
+        "explain": "Sentence 8: « L'agence est fermée le samedi après-midi et le dimanche. »"
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Le timbre coûte plus cher en 2027",
+      "title_tr": "Stamps cost more in 2027",
+      "place": "France",
+      "date": "2026-12-28",
+      "lines": [
+        {
+          "fr": "Depuis le 1er janvier 2027, envoyer une lettre ou un colis coûte plus cher.",
+          "tr": "Since 1 January 2027, sending a letter or a parcel costs more."
+        },
+        {
+          "fr": "En moyenne, les prix de La Poste augmentent de 6,73 %.",
+          "tr": "On average, La Poste's prices go up by 6.73%."
+        },
+        {
+          "fr": "Le timbre « lettre verte » passe de 1,52 € à 1,67 €.",
+          "tr": "The \"lettre verte\" stamp goes from €1.52 to €1.67."
+        }
+      ],
+      "source": {
+        "name": "info.gouv.fr — Ce qui change en janvier 2027",
+        "url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027"
+      }
+    },
+    {
+      "title": "Les soldes d'hiver commencent le 6 janvier",
+      "title_tr": "The winter sales start on 6 January",
+      "place": "France",
+      "date": "2026-12-28",
+      "lines": [
+        {
+          "fr": "Cette année, les soldes d'hiver commencent le mercredi 6 janvier.",
+          "tr": "This year the winter sales start on Wednesday 6 January."
+        },
+        {
+          "fr": "Dans la plupart des départements, ils durent jusqu'au mardi 9 février.",
+          "tr": "In most departments they last until Tuesday 9 February."
+        },
+        {
+          "fr": "C'est une semaine de plus que d'habitude.",
+          "tr": "That's one week longer than usual."
+        }
+      ],
+      "source": {
+        "name": "info.gouv.fr — Ce qui change en janvier 2027",
+        "url": "https://www.info.gouv.fr/actualite/ce-qui-change-en-janvier-2027"
+      }
+    }
+  ],
+  "conversation": {
+    "title": "Au guichet de la banque",
+    "situation": "Sara goes to a bank in Antibes. She speaks to the employee at the counter.",
+    "lines": [
+      {
+        "speaker": "L'employé",
+        "fr": "Bonjour, madame. Je peux vous aider ?",
+        "tr": "Hello, madam. Can I help you?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Bonjour. Je voudrais ouvrir un compte, s'il vous plaît.",
+        "tr": "Hello. I'd like to open an account, please."
+      },
+      {
+        "speaker": "L'employé",
+        "fr": "Très bien. Pour ça, il faut prendre rendez-vous avec un conseiller.",
+        "tr": "Fine. For that you need to make an appointment with an adviser."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "D'accord. J'aimerais un rendez-vous cette semaine, si possible.",
+        "tr": "All right. I'd like an appointment this week, if possible."
+      },
+      {
+        "speaker": "L'employé",
+        "fr": "Cette semaine, c'est complet. Mardi prochain à dix heures, ça vous va ?",
+        "tr": "This week is fully booked. Next Tuesday at ten, does that suit you?"
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Oui, parfait. Qu'est-ce que je dois apporter ?",
+        "tr": "Yes, perfect. What do I need to bring?"
+      },
+      {
+        "speaker": "L'employé",
+        "fr": "Une pièce d'identité et un justificatif de domicile, par exemple une facture d'électricité.",
+        "tr": "ID and a proof of address, for example an electricity bill."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Très bien. Et je voudrais aussi retirer de l'argent. Le distributeur est où ?",
+        "tr": "Fine. And I'd also like to withdraw some money. Where is the cash machine?"
+      },
+      {
+        "speaker": "L'employé",
+        "fr": "Il est dehors, à droite de la porte d'entrée.",
+        "tr": "It's outside, to the right of the entrance door."
+      },
+      {
+        "speaker": "Sara",
+        "fr": "Merci beaucoup. Bonne journée !",
+        "tr": "Thank you very much. Have a nice day!"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "n": 12,
+      "fr": "douze",
+      "hint": "DOOZ — phone numbers are read in pairs: 04 93 12… = zéro quatre, quatre-vingt-treize, douze…"
+    },
+    {
+      "n": 17,
+      "fr": "dix-sept",
+      "hint": "dee-SET"
+    },
+    {
+      "n": 34,
+      "fr": "trente-quatre",
+      "hint": "trahnt-KAT-ruh"
+    },
+    {
+      "n": 56,
+      "fr": "cinquante-six",
+      "hint": "san-kahnt-SEES"
+    },
+    {
+      "n": 61,
+      "fr": "soixante et un",
+      "hint": "swa-SAHNT ay UN (with « et »)"
+    },
+    {
+      "n": 71,
+      "fr": "soixante et onze",
+      "hint": "swa-SAHNT ay ONZ (60 + 11)"
+    },
+    {
+      "n": 78,
+      "fr": "soixante-dix-huit",
+      "hint": "swa-sahnt-deez-WEET (60 + 18)"
+    },
+    {
+      "n": 80,
+      "fr": "quatre-vingts",
+      "hint": "kat-ruh-VAN (4 × 20, with -s)"
+    },
+    {
+      "n": 93,
+      "fr": "quatre-vingt-treize",
+      "hint": "kat-ruh-van-TREZ (80 + 13) — 04 93 is a typical landline start in the Alpes-Maritimes"
+    },
+    {
+      "n": 97,
+      "fr": "quatre-vingt-dix-sept",
+      "hint": "kat-ruh-van-dee-SET (80 + 17)"
+    },
+    {
+      "n": 160,
+      "fr": "cent soixante",
+      "hint": "sahn swa-SAHNT — postcode 06160 Juan-les-Pins = « zéro six, cent soixante »"
+    },
+    {
+      "n": 600,
+      "fr": "six cents",
+      "hint": "see SAHN — postcode 06600 Antibes = « zéro six, six cents »"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "vocab",
+      "q": "What is « le guichet » in a bank?",
+      "options": [
+        "the counter",
+        "the adviser",
+        "the account",
+        "the cash machine"
+      ],
+      "answer": 0,
+      "explain": "« Le guichet » = the counter/window where an employee serves you (bank, post office, station). The cash machine is « le distributeur »."
+    },
+    {
+      "type": "vocab",
+      "q": "The syndic asks for your « RIB ». What do you give?",
+      "options": [
+        "your ID card",
+        "your bank details (IBAN)",
+        "a proof of address",
+        "your PIN code"
+      ],
+      "answer": 1,
+      "explain": "« Le RIB » (relevé d'identité bancaire) is the document with your IBAN — people ask for it to pay you or take direct debits."
+    },
+    {
+      "type": "vocab",
+      "q": "Complete the sentence:",
+      "fr": "Je n'ai pas d'espèces, je vais ___ de l'argent au distributeur.",
+      "options": [
+        "payer",
+        "retirer",
+        "virer",
+        "ouvrir"
+      ],
+      "answer": 1,
+      "explain": "« Retirer de l'argent » = to withdraw money. « Le virement » is a transfer, not cash."
+    },
+    {
+      "type": "vocab",
+      "q": "Which document is « un justificatif de domicile »?",
+      "options": [
+        "a bank card",
+        "a receipt from the supermarket",
+        "a passport",
+        "an electricity bill with your address"
+      ],
+      "answer": 3,
+      "explain": "A « justificatif de domicile » proves where you live — usually a recent bill (electricity, internet) or a rent receipt."
+    },
+    {
+      "type": "grammar",
+      "q": "At the bank counter, which sentence is polite?",
+      "options": [
+        "Je voudrais ouvrir un compte.",
+        "Je voudrais ouvre un compte.",
+        "Je veux que ouvrir un compte.",
+        "Je veux ouvrir un compte."
+      ],
+      "answer": 0,
+      "explain": "« Je voudrais » (I would like) + infinitive is the polite form. « Je veux » sounds too direct with strangers, and after « voudrais » the verb stays in the infinitive (ouvrir)."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right form:",
+      "fr": "Nous ___ payer les charges par virement.",
+      "options": [
+        "voudrais",
+        "voulons",
+        "voudrions",
+        "voudriez"
+      ],
+      "answer": 2,
+      "explain": "Polite form with nous → « nous voudrions ». « Voulons » is the direct present; « voudriez » goes with vous."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right form:",
+      "fr": "J'aimerais ___ rendez-vous avec une conseillère.",
+      "options": [
+        "prenez",
+        "prends",
+        "prendre",
+        "pris"
+      ],
+      "answer": 2,
+      "explain": "After « j'aimerais / je voudrais » the second verb is in the infinitive: j'aimerais prendre rendez-vous."
+    },
+    {
+      "type": "grammar",
+      "q": "Choose the right pronoun:",
+      "fr": "C'est férié aujourd'hui : je voudrais ___ reposer.",
+      "options": [
+        "te",
+        "nous",
+        "se",
+        "me"
+      ],
+      "answer": 3,
+      "explain": "The reflexive pronoun matches the subject: je … me reposer. « Je voudrais se reposer » is a typical mistake."
+    },
+    {
+      "type": "grammar",
+      "q": "You offer a coffee to your adviser. What do you say?",
+      "options": [
+        "Vous voudriez un café ?",
+        "Vous voudrions un café ?",
+        "Vous voudrais un café ?",
+        "Vous voulez un café ?"
+      ],
+      "answer": 0,
+      "explain": "« Vous voudriez… ? » is the polite way to offer. « Vous voulez » is correct but more direct; the other forms don't match vous."
+    },
+    {
+      "type": "grammar",
+      "q": "Review (passé composé of a reflexive verb):",
+      "fr": "Hier, Sara s'est ___ à la banque.",
+      "options": [
+        "renseigné",
+        "renseignée",
+        "renseigner",
+        "renseignés"
+      ],
+      "answer": 1,
+      "explain": "Reflexive verbs take « être », so the participle agrees with the subject: Sara (feminine) → renseignée."
+    },
+    {
+      "type": "reading",
+      "q": "Why does Sara need a French RIB?",
+      "options": [
+        "to pay at the market",
+        "to buy a car",
+        "to pay the service charges to the syndic",
+        "to withdraw money"
+      ],
+      "answer": 2,
+      "explain": "Line 2: « Elle a besoin d'un RIB français pour payer les charges au syndic. »"
+    },
+    {
+      "type": "reading",
+      "q": "When is Sara's appointment?",
+      "options": [
+        "Tuesday at two",
+        "Saturday morning",
+        "Monday at nine",
+        "Tuesday at ten"
+      ],
+      "answer": 3,
+      "explain": "Line 4: « un rendez-vous pour mardi à dix heures »."
+    },
+    {
+      "type": "reading",
+      "q": "News: how much is the « lettre verte » stamp in 2027?",
+      "options": [
+        "1,67 €",
+        "1,76 €",
+        "6,73 €",
+        "1,52 €"
+      ],
+      "answer": 0,
+      "explain": "The stamp goes from 1,52 € to 1,67 €. 6,73 % is the average price increase."
+    },
+    {
+      "type": "conversation",
+      "q": "Why can't Sara have an appointment this week?",
+      "options": [
+        "The bank is closed.",
+        "It's fully booked.",
+        "The adviser is ill.",
+        "She has no ID."
+      ],
+      "answer": 1,
+      "explain": "« Cette semaine, c'est complet » = this week is fully booked."
+    },
+    {
+      "type": "conversation",
+      "q": "Where is the cash machine?",
+      "options": [
+        "on the first floor",
+        "inside, next to the counter",
+        "outside, to the right of the entrance door",
+        "in front of the post office"
+      ],
+      "answer": 2,
+      "explain": "« Il est dehors, à droite de la porte d'entrée. » dehors = outside."
+    },
+    {
+      "type": "numbers",
+      "q": "Listen and choose the phone number you hear.",
+      "fr": "zéro quatre, quatre-vingt-treize, douze, trente-quatre, cinquante-six",
+      "listen": true,
+      "options": [
+        "04 93 02 34 56",
+        "04 93 12 24 66",
+        "04 93 12 34 56",
+        "04 73 12 34 56"
+      ],
+      "answer": 2,
+      "explain": "French phone numbers are read in pairs: quatre-vingt-treize = 93 (80 + 13), douze = 12, trente-quatre = 34, cinquante-six = 56."
+    },
+    {
+      "type": "numbers",
+      "q": "How do you say the postcode of Antibes, 06600?",
+      "options": [
+        "zéro six, soixante",
+        "six mille six",
+        "zéro six, six cent six",
+        "zéro six, six cents"
+      ],
+      "answer": 3,
+      "explain": "Postcodes are often read « zéro six » + the last three digits: 600 = six cents → « zéro six, six cents »."
+    }
+  ]
+}/*LESSON_DATA_END*/;
+</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
